@@ -23,6 +23,7 @@
 
 ---
 
+
 ## ⚡ What is FlowState?
 
 Most productivity applications rely on willpower. When motivation inevitably dips, opening social media, infinite scrolls, or unrelated browser tabs requires zero friction. The outcome is fragmented attention, unfinished goals, and broken consistency streaks.
