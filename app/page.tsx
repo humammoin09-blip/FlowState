@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sidebar, NavTab } from "@/components/Sidebar";
 import { Header } from "@/components/Header";
@@ -46,6 +47,8 @@ import {
 } from "@/lib/user-service";
 
 export default function FlowStateDashboard() {
+  const router = useRouter();
+  const [authChecked, setAuthChecked] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<NavTab>("dashboard");
   const [timerActive, setTimerActive] = useState<boolean>(false);
   const [timerTime, setTimerTime] = useState<string>("25:00");
@@ -201,6 +204,14 @@ export default function FlowStateDashboard() {
   useEffect(() => {
     let mounted = true;
     (async () => {
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("launch") !== "1") {
+          router.replace("/landing");
+          return;
+        }
+      }
+
       try {
         setStatsLoading(true);
         const { data: sessionData } = await supabase.auth.getSession();
@@ -213,6 +224,7 @@ export default function FlowStateDashboard() {
       }
 
       if (!mounted) return;
+      setAuthChecked(true);
 
       try {
         const profile = await resolveActiveUserProfile();
@@ -655,6 +667,10 @@ export default function FlowStateDashboard() {
       transition: { duration: 0.4, ease: "easeOut" as const },
     },
   };
+
+  if (!authChecked) {
+    return <div className="min-h-screen bg-slate-950" />;
+  }
 
   return (
     <div className="flex min-h-screen bg-slate-950 text-slate-100 font-sans relative overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
