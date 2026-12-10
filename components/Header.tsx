@@ -13,6 +13,9 @@ import {
   Trash2,
   Menu,
   HelpCircle,
+  ListChecks,
+  Keyboard,
+  Mail,
 } from "lucide-react";
 import { calculateUserXP, calculateUserLevel } from "@/lib/user-service";
 import {
@@ -52,7 +55,10 @@ export function Header({
   const [greeting, setGreeting] = useState("Good Afternoon");
   const [currentDateStr, setCurrentDateStr] = useState("");
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showHelpMenu, setShowHelpMenu] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const helpDropdownRef = useRef<HTMLDivElement>(null);
 
   const {
     notifications,
@@ -67,15 +73,19 @@ export function Header({
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setShowNotifications(false);
       }
+      if (helpDropdownRef.current && !helpDropdownRef.current.contains(event.target as Node)) {
+        setShowHelpMenu(false);
+        setShowShortcuts(false);
+      }
     }
 
-    if (showNotifications) {
+    if (showNotifications || showHelpMenu) {
       document.addEventListener("mousedown", handleClickOutside);
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [showNotifications]);
+  }, [showNotifications, showHelpMenu]);
 
   const toggleNotifications = () => {
     const nextState = !showNotifications;
@@ -171,19 +181,95 @@ export function Header({
             </kbd>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                window.dispatchEvent(new CustomEvent("flowstate_open_welcome_modal"));
-              }
-            }}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.06] bg-zinc-900/50 text-slate-300 transition hover:text-white"
-            aria-label="Welcome Guide"
-            title="Open Welcome Guide"
-          >
-            <HelpCircle className="h-4 w-4" />
-          </button>
+          <div ref={helpDropdownRef} className="relative flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setShowHelpMenu((prev) => !prev);
+                setShowShortcuts(false);
+              }}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.06] bg-zinc-900/50 text-slate-300 transition hover:text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
+              aria-label="Help menu"
+              aria-expanded={showHelpMenu}
+              title="Help & Support"
+            >
+              <HelpCircle className="h-4 w-4" />
+            </button>
+
+            <AnimatePresence>
+              {showHelpMenu && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                  transition={{ duration: 0.14, ease: "easeOut" }}
+                  className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl bg-zinc-900 border border-white/10 shadow-xl p-1.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof window !== "undefined") {
+                        window.dispatchEvent(
+                          new CustomEvent("flowstate_open_getting_started")
+                        );
+                      }
+                      setShowHelpMenu(false);
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <ListChecks className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>Getting Started</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowShortcuts((prev) => !prev)}
+                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Keyboard className="h-3.5 w-3.5 text-zinc-400" />
+                      <span>Keyboard Shortcuts</span>
+                    </span>
+                    <span className="text-[10px] text-zinc-400">
+                      {showShortcuts ? "Hide" : "View"}
+                    </span>
+                  </button>
+
+                  {showShortcuts && (
+                    <div className="mx-1.5 my-1 rounded-lg bg-zinc-950/80 border border-white/[0.06] p-2 space-y-1.5 text-[11px]">
+                      <div className="flex items-center justify-between text-zinc-300">
+                        <span>Search</span>
+                        <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+                          ⌘K
+                        </kbd>
+                      </div>
+                      <div className="flex items-center justify-between text-zinc-300">
+                        <span>Start / Pause</span>
+                        <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+                          Space
+                        </kbd>
+                      </div>
+                      <div className="flex items-center justify-between text-zinc-300">
+                        <span>Close modal</span>
+                        <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+                          Esc
+                        </kbd>
+                      </div>
+                    </div>
+                  )}
+
+                  <a
+                    href="mailto:humammoin09@gmail.com"
+                    onClick={() => setShowHelpMenu(false)}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-zinc-400" />
+                    <span>Contact Support</span>
+                  </a>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <div ref={dropdownRef} className="relative flex-shrink-0">
             <button

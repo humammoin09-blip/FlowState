@@ -27,7 +27,7 @@ import {
   migrateGuestDataToAuthenticatedUser,
   forceSyncUserDataFromSupabase,
 } from "@/lib/auth-service";
-import { WelcomeModal, STORAGE_KEY_WELCOME_SEEN } from "@/components/WelcomeModal";
+import { GettingStartedChecklist } from "@/components/GettingStartedChecklist";
 import { evaluateStreakStatus, calculateConsistencyAnalytics } from "@/lib/discipline-service";
 import { checkAndSendEveningStreakAlert } from "@/lib/streak-protection";
 import {
@@ -72,40 +72,7 @@ export default function FlowStateDashboard() {
   const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [extensionRequiredModalOpen, setExtensionRequiredModalOpen] = useState<boolean>(false);
-  const [welcomeForceState, setWelcomeForceState] = useState<boolean | null>(null);
-  const isWelcomeDismissed = useSyncExternalStore(
-    (callback) => {
-      window.addEventListener("storage", callback);
-      return () => window.removeEventListener("storage", callback);
-    },
-    () => (typeof window !== "undefined" ? localStorage.getItem(STORAGE_KEY_WELCOME_SEEN) === "true" : true),
-    () => true
-  );
-  const welcomeModalOpen = welcomeForceState ?? !isWelcomeDismissed;
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-
-  // Global listener to re-trigger Welcome modal on demand
-  useEffect(() => {
-    const handleOpenWelcome = () => setWelcomeForceState(true);
-    window.addEventListener("flowstate_open_welcome_modal", handleOpenWelcome);
-    return () => {
-      window.removeEventListener("flowstate_open_welcome_modal", handleOpenWelcome);
-    };
-  }, []);
-
-  const handleOpenBlueprintFromWelcome = () => {
-    setActiveTab("timer");
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("flowstate_auto_open_blueprint", "true");
-      setTimeout(() => {
-        window.dispatchEvent(new CustomEvent("flowstate_open_blueprint"));
-      }, 150);
-    }
-  };
-
-  const handleGoToFocusTimerFromWelcome = () => {
-    setActiveTab("timer");
-  };
 
   // Mount global extension detection listener & DOM attribute fallback on dashboard mount
   useSyncExternalStore(
@@ -783,8 +750,21 @@ export default function FlowStateDashboard() {
                     </motion.section>
                   </div>
 
-                  {/* Sticky Right Rail: AI Discipline Coach Directive Card */}
-                  <motion.aside variants={itemVariants} className="xl:col-span-1 xl:sticky xl:top-6">
+                  {/* Sticky Right Rail: Getting Started Checklist + AI Discipline Coach */}
+                  <motion.aside variants={itemVariants} className="xl:col-span-1 xl:sticky xl:top-6 space-y-4">
+                    <GettingStartedChecklist
+                      tasksCount={tasks.length}
+                      focusHours={focusHours}
+                      onStartSession={() => {
+                        if (!isExtensionInstalled()) {
+                          setExtensionRequiredModalOpen(true);
+                          return;
+                        }
+                        if (typeof window !== "undefined") {
+                          window.dispatchEvent(new CustomEvent("flowstate_start_timer"));
+                        }
+                      }}
+                    />
                     <AIDisciplineCoach
                       focusHours={focusHours}
                       dailyGoal={Number(dailyGoal)}
@@ -964,14 +944,6 @@ export default function FlowStateDashboard() {
             }, 100);
           }
         }}
-      />
-
-      {/* Welcome Onboarding Modal (First visit only, tracked in localStorage) */}
-      <WelcomeModal
-        isOpen={welcomeModalOpen}
-        onClose={() => setWelcomeForceState(false)}
-        onOpenBlueprint={handleOpenBlueprintFromWelcome}
-        onGoToFocusTimer={handleGoToFocusTimerFromWelcome}
       />
     </div>
   );

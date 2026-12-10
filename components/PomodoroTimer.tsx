@@ -90,7 +90,7 @@ const STORAGE_KEY_GRACE_PERIOD = "flowstate_pomodoro_grace_period_secs";
 const STORAGE_KEY_SESSION_START_TIME = "flowstate_session_start_time";
 
 export const DEFAULT_GRACE_PERIOD_SECS = 10;
-export const DEFAULT_ALLOWED_DOMAINS: string[] = ["localhost", "youtube.com"];
+export const DEFAULT_ALLOWED_DOMAINS: string[] = ["youtube.com"];
 export const DEFAULT_BLOCKED_PATHS: string[] = [
   "/shorts",
   "/shorts/*",
@@ -2110,18 +2110,20 @@ export function PomodoroTimer({
             )}
 
             {/* Allowlist & Settings Trigger */}
-            <button
-              onClick={() => setShowAllowlistModal(true)}
-              className={`p-1.5 px-2 rounded-lg border text-xs transition-all flex items-center gap-1.5 ${
-                showAllowlistModal
-                  ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-                  : "bg-zinc-900/50 border-white/[0.06] text-slate-300 hover:text-white hover:bg-slate-800"
-              }`}
-              title="Configure Settings: Study Allowlist"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-[11px] font-semibold hidden sm:inline">Allowlist</span>
-            </button>
+            {!heroLayout && (
+              <button
+                onClick={() => setShowAllowlistModal(true)}
+                className={`p-1.5 px-2 rounded-lg border text-xs transition-all flex items-center gap-1.5 ${
+                  showAllowlistModal
+                    ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
+                    : "bg-zinc-900/50 border-white/[0.06] text-slate-300 hover:text-white hover:bg-slate-800"
+                }`}
+                title="Configure Settings: Study Allowlist"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-[11px] font-semibold hidden sm:inline">Allowlist</span>
+              </button>
+            )}
 
             <button
               onClick={toggleFullscreen}
@@ -2235,7 +2237,7 @@ export function PomodoroTimer({
         </div>
 
         {/* Pre-session Setup Bar: Study Allowlist Quick Status */}
-        {!timerActive && mode === "focus" && (
+        {!heroLayout && !timerActive && mode === "focus" && (
           <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-zinc-900/50 border border-white/5 text-xs text-slate-400">
             <div className="flex items-center gap-1.5 overflow-hidden">
               <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1 shrink-0">
