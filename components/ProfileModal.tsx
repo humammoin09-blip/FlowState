@@ -4,6 +4,10 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { User, X, Check, Target, Sparkles, Database, Upload, ShieldCheck, LogOut, Cloud, AlertCircle } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import {
+  isUserSettingsTableMissing,
+  markUserSettingsTableMissingIf404,
+} from "@/lib/streak-service";
 
 type ProfileModalProps = {
   isOpen: boolean;
@@ -238,20 +242,24 @@ export function ProfileModal({
         if (metaError) throw metaError;
 
         // Upsert user_settings table safely with onConflict: id
-        try {
-          const { error: settingsError } = await supabase.from("user_settings").upsert(
-            {
-              id: user.id,
-              user_id: user.id,
-              updated_at: new Date().toISOString(),
-            },
-            { onConflict: "id" }
-          );
-          if (settingsError) {
-            console.warn("user_settings upsert notice:", settingsError);
+        if (!isUserSettingsTableMissing()) {
+          try {
+            const { error: settingsError } = await supabase.from("user_settings").upsert(
+              {
+                id: user.id,
+                user_id: user.id,
+                updated_at: new Date().toISOString(),
+              },
+              { onConflict: "id" }
+            );
+            if (settingsError) {
+              markUserSettingsTableMissingIf404(settingsError);
+              console.warn("user_settings upsert notice:", settingsError);
+            }
+          } catch (settingsCatchErr) {
+            markUserSettingsTableMissingIf404(settingsCatchErr);
+            console.warn("user_settings upsert notice:", settingsCatchErr);
           }
-        } catch (settingsCatchErr) {
-          console.warn("user_settings upsert notice:", settingsCatchErr);
         }
       }
 

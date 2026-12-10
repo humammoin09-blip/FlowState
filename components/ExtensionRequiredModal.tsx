@@ -71,6 +71,23 @@ export function ExtensionRequiredModal({
   useEffect(() => {
     if (!isOpen) return;
 
+    // Fallback check: DOM attribute injected by extension content.js or active detector state
+    const domDetected =
+      typeof document !== "undefined" &&
+      document.documentElement?.getAttribute("data-flowstate-extension-installed") === "true";
+
+    if (domDetected || isExtensionInstalled()) {
+      detectedRef.current = true;
+      setVerified(true);
+      autoCloseTimeoutRef.current = setTimeout(() => {
+        if (onSuccess) onSuccess();
+        onClose();
+      }, 400);
+      return () => {
+        if (autoCloseTimeoutRef.current) clearTimeout(autoCloseTimeoutRef.current);
+      };
+    }
+
     const handleMessage = (event: MessageEvent) => {
       if (!event.data) return;
       const { source, type } = event.data;
@@ -146,7 +163,10 @@ export function ExtensionRequiredModal({
       }
       setIsChecking(false);
 
-      const isDetected = detectedRef.current || isExtensionInstalled();
+      const domDetected =
+        typeof document !== "undefined" &&
+        document.documentElement?.getAttribute("data-flowstate-extension-installed") === "true";
+      const isDetected = detectedRef.current || isExtensionInstalled() || domDetected;
 
       if (isDetected) {
         setVerified(true);

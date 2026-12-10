@@ -22,12 +22,28 @@ function notifySubscribers() {
   });
 }
 
+function hasDomExtensionFlag(): boolean {
+  if (typeof document === "undefined" || !document.documentElement) return false;
+  try {
+    return (
+      document.documentElement.getAttribute("data-flowstate-extension-installed") === "true"
+    );
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Returns whether the FlowState Blocker extension is currently active and confirmed via ping/pong.
- * Strictly in-memory: NEVER reads from localStorage or Supabase to prevent false positives across browsers.
+ * Returns whether the FlowState Blocker extension is currently active and confirmed via ping/pong
+ * or via the DOM attribute injected by extension content.js.
  */
 export function isExtensionInstalled(): boolean {
-  return _isExtensionActive;
+  if (_isExtensionActive) return true;
+  if (hasDomExtensionFlag()) {
+    _isExtensionActive = true;
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -43,13 +59,10 @@ export function resetExtensionState(): void {
   const wasActive = _isExtensionActive;
   _isExtensionActive = false;
 
-  // Ensure no stale flags linger in localStorage or document attributes
+  // Ensure no stale flags linger in localStorage
   if (typeof window !== "undefined") {
     try {
       localStorage.removeItem(STORAGE_KEY_EXTENSION_INSTALLED);
-      if (document.documentElement) {
-        document.documentElement.removeAttribute("data-flowstate-extension-installed");
-      }
     } catch {}
   }
 
@@ -93,16 +106,13 @@ export function pingExtension(): void {
   _pingTimeoutId = setTimeout(() => {
     _pingTimeoutId = null;
 
-    if (!_hasPongBeenReceived) {
+    if (!_hasPongBeenReceived && !hasDomExtensionFlag()) {
       const wasActive = _isExtensionActive;
       _isExtensionActive = false;
 
-      // Strictly purge any legacy cached flags
+      // Strictly purge any legacy cached localStorage flag
       try {
         localStorage.removeItem(STORAGE_KEY_EXTENSION_INSTALLED);
-        if (typeof document !== "undefined" && document.documentElement) {
-          document.documentElement.removeAttribute("data-flowstate-extension-installed");
-        }
       } catch {}
 
       if (wasActive) {
@@ -123,6 +133,15 @@ export function initExtensionDetection(): void {
   try {
     localStorage.removeItem(STORAGE_KEY_EXTENSION_INSTALLED);
   } catch {}
+
+  // Fallback: check DOM attribute injected by extension content.js on mount
+  if (hasDomExtensionFlag()) {
+    _hasPongBeenReceived = true;
+    if (!_isExtensionActive) {
+      _isExtensionActive = true;
+      notifySubscribers();
+    }
+  }
 
   const handleMessage = (event: MessageEvent) => {
     if (!event.data) return;

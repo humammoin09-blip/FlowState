@@ -351,11 +351,42 @@ export function getUserStreakKey(baseKey: string, userId?: string): string {
   return `${baseKey}_${uid}`;
 }
 
+let _userSettingsTableMissing = false;
+
+export function isUserSettingsTableMissing(): boolean {
+  return _userSettingsTableMissing;
+}
+
+export function markUserSettingsTableMissingIf404(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const e = err as { code?: string; status?: number; message?: string };
+  const msg = (e.message || "").toLowerCase();
+  if (
+    e.status === 404 ||
+    e.code === "PGRST205" ||
+    e.code === "42P01" ||
+    msg.includes("404") ||
+    msg.includes("does not exist") ||
+    msg.includes("could not find the table")
+  ) {
+    _userSettingsTableMissing = true;
+    return true;
+  }
+  return false;
+}
+
 /**
  * Loads user settings from Supabase (with localStorage fallback)
  */
 export async function fetchUserSettingsFromDB(userId?: string): Promise<Partial<UserStreakData>> {
-  const localData: Partial<UserStreakData> = {};
+  const localData: Partial<UserStreakData> = {
+    lastActiveDate: null,
+    currentStreak: 0,
+    maxStreak: 0,
+    lastBreakDate: null,
+    lastStreakSaverUsed: null,
+    isStreakBroken: false,
+  };
   const activeUid =
     userId ||
     (typeof window !== "undefined"
@@ -363,21 +394,29 @@ export async function fetchUserSettingsFromDB(userId?: string): Promise<Partial<
       : "guest_default");
 
   if (typeof window !== "undefined") {
-    const sDate = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.LAST_ACTIVE_DATE, activeUid));
-    const sStreak = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.CURRENT_STREAK, activeUid));
-    const sMax = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.MAX_STREAK, activeUid));
-    const sBreak = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.LAST_BREAK_DATE, activeUid));
-    const sPrev = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.PREVIOUS_STREAK, activeUid));
-    const sSaver = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.LAST_STREAK_SAVER_USED, activeUid));
-    const sBroken = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.IS_STREAK_BROKEN, activeUid));
+    try {
+      const sDate = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.LAST_ACTIVE_DATE, activeUid));
+      const sStreak = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.CURRENT_STREAK, activeUid));
+      const sMax = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.MAX_STREAK, activeUid));
+      const sBreak = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.LAST_BREAK_DATE, activeUid));
+      const sPrev = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.PREVIOUS_STREAK, activeUid));
+      const sSaver = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.LAST_STREAK_SAVER_USED, activeUid));
+      const sBroken = localStorage.getItem(getUserStreakKey(STORAGE_KEYS.IS_STREAK_BROKEN, activeUid));
 
-    if (sDate) localData.lastActiveDate = sDate;
-    if (sStreak) localData.currentStreak = parseInt(sStreak, 10);
-    if (sMax) localData.maxStreak = parseInt(sMax, 10);
-    if (sBreak) localData.lastBreakDate = sBreak;
-    if (sPrev) localData.previousStreak = parseInt(sPrev, 10);
-    if (sSaver) localData.lastStreakSaverUsed = sSaver;
-    if (sBroken) localData.isStreakBroken = sBroken === "true";
+      if (sDate) localData.lastActiveDate = sDate;
+      if (sStreak) localData.currentStreak = parseInt(sStreak, 10) || 0;
+      if (sMax) localData.maxStreak = parseInt(sMax, 10) || 0;
+      if (sBreak) localData.lastBreakDate = sBreak;
+      if (sPrev) localData.previousStreak = parseInt(sPrev, 10) || 0;
+      if (sSaver) localData.lastStreakSaverUsed = sSaver;
+      if (sBroken) localData.isStreakBroken = sBroken === "true";
+    } catch (localErr) {
+      console.warn("Notice: localStorage read fallback in fetchUserSettingsFromDB:", localErr);
+    }
+  }
+
+  if (_userSettingsTableMissing) {
+    return localData;
   }
 
   try {
@@ -387,7 +426,12 @@ export async function fetchUserSettingsFromDB(userId?: string): Promise<Partial<
       .eq("id", activeUid)
       .maybeSingle();
 
-    if (!error && data) {
+    if (error) {
+      markUserSettingsTableMissingIf404(error);
+      return localData;
+    }
+
+    if (data) {
       return {
         lastActiveDate: data.last_active_date || localData.lastActiveDate || null,
         currentStreak: data.current_streak ?? localData.currentStreak ?? 0,
@@ -399,6 +443,7 @@ export async function fetchUserSettingsFromDB(userId?: string): Promise<Partial<
       };
     }
   } catch (err) {
+    markUserSettingsTableMissingIf404(err);
     console.warn("Notice: user_settings remote fetch fallback to local:", err);
   }
 
@@ -448,8 +493,10 @@ export async function persistStreakSettings(
   }
 
   // Sync to Supabase user_settings table
+  if (_userSettingsTableMissing) return;
+
   try {
-    await supabase.from("user_settings").upsert({
+    const { error } = await supabase.from("user_settings").upsert({
       id: activeUid,
       last_active_date: data.lastActiveDate,
       current_streak: data.currentStreak,
@@ -458,7 +505,11 @@ export async function persistStreakSettings(
       last_streak_saver_used: data.lastStreakSaverUsed || null,
       updated_at: new Date().toISOString(),
     });
+    if (error) {
+      markUserSettingsTableMissingIf404(error);
+    }
   } catch (err) {
+    markUserSettingsTableMissingIf404(err);
     console.warn("Supabase user_settings sync notice (persisted locally):", err);
   }
 }

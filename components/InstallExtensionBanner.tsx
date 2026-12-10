@@ -9,6 +9,7 @@ import {
   STORAGE_KEY_EXTENSION_INSTALLED,
   pingExtension,
   subscribeToExtension,
+  initExtensionDetection,
 } from "@/lib/extension-detector";
 
 export {
@@ -16,6 +17,7 @@ export {
   STORAGE_KEY_EXTENSION_INSTALLED,
   pingExtension,
   subscribeToExtension,
+  initExtensionDetection,
 };
 export const STORAGE_KEY_BANNER_DISMISSED = "flowstate_extension_banner_dismissed";
 

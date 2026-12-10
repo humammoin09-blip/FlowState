@@ -17,6 +17,8 @@ import { TodaysBlueprintCard } from "@/components/TodaysBlueprintCard";
 import {
   InstallExtensionBanner,
   isExtensionInstalled,
+  subscribeToExtension,
+  initExtensionDetection,
   ExtensionRequiredModal,
 } from "@/components/InstallExtensionBanner";
 import { SaveProgressBanner } from "@/components/SaveProgressBanner";
@@ -105,6 +107,17 @@ export default function FlowStateDashboard() {
   const handleGoToFocusTimerFromWelcome = () => {
     setActiveTab("timer");
   };
+
+  // Mount global extension detection listener & DOM attribute fallback on dashboard mount
+  useSyncExternalStore(
+    subscribeToExtension,
+    () => isExtensionInstalled(),
+    () => false
+  );
+
+  useEffect(() => {
+    initExtensionDetection();
+  }, []);
 
   // Listen for global extension required events
   useEffect(() => {

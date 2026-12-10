@@ -13,6 +13,8 @@ import {
   getLocalDateString,
   calculateStreakState,
   getUserStreakKey,
+  isUserSettingsTableMissing,
+  markUserSettingsTableMissingIf404,
   FocusSessionRecord,
   UserStreakData,
 } from "./streak-service";
@@ -291,25 +293,36 @@ export async function forceSyncUserDataFromSupabase(userId: string): Promise<{
     }
 
     // 3. Fetch user_settings from Supabase for streak saver cooldown & metadata
-    let userSettings: Partial<UserStreakData> = {};
-    try {
-      const { data: settingsRow } = await supabase
-        .from("user_settings")
-        .select("*")
-        .eq("id", userId)
-        .maybeSingle();
+    let userSettings: Partial<UserStreakData> = {
+      lastActiveDate: null,
+      currentStreak: 0,
+      maxStreak: 0,
+      lastBreakDate: null,
+      lastStreakSaverUsed: null,
+    };
+    if (!isUserSettingsTableMissing()) {
+      try {
+        const { data: settingsRow, error: settingsError } = await supabase
+          .from("user_settings")
+          .select("*")
+          .eq("id", userId)
+          .maybeSingle();
 
-      if (settingsRow) {
-        userSettings = {
-          lastActiveDate: settingsRow.last_active_date,
-          currentStreak: settingsRow.current_streak,
-          maxStreak: settingsRow.max_streak,
-          lastBreakDate: settingsRow.last_break_date,
-          lastStreakSaverUsed: settingsRow.last_streak_saver_used,
-        };
+        if (settingsError) {
+          markUserSettingsTableMissingIf404(settingsError);
+        } else if (settingsRow) {
+          userSettings = {
+            lastActiveDate: settingsRow.last_active_date,
+            currentStreak: settingsRow.current_streak,
+            maxStreak: settingsRow.max_streak,
+            lastBreakDate: settingsRow.last_break_date,
+            lastStreakSaverUsed: settingsRow.last_streak_saver_used,
+          };
+        }
+      } catch (err) {
+        markUserSettingsTableMissingIf404(err);
+        console.warn("Notice: Failed fetching user_settings during force-sync:", err);
       }
-    } catch (err) {
-      console.warn("Notice: Failed fetching user_settings during force-sync:", err);
     }
 
     // 4. Strictly calculate streak using the focus_sessions from Supabase
@@ -339,19 +352,25 @@ export async function forceSyncUserDataFromSupabase(userId: string): Promise<{
     }
 
     // Persist updated streak to Supabase user_settings so database is in sync with sessions
-    try {
-      await supabase.from("user_settings").upsert({
-        id: userId,
-        user_id: userId,
-        current_streak: streakState.currentStreak,
-        max_streak: streakState.maxStreak,
-        last_active_date: streakState.lastActiveDate,
-        last_break_date: streakState.lastBreakDate || null,
-        last_streak_saver_used: streakState.lastStreakSaverUsed || null,
-        updated_at: new Date().toISOString(),
-      });
-    } catch (err) {
-      console.warn("Notice: Failed saving calculated streak to Supabase user_settings:", err);
+    if (!isUserSettingsTableMissing()) {
+      try {
+        const { error: upsertErr } = await supabase.from("user_settings").upsert({
+          id: userId,
+          user_id: userId,
+          current_streak: streakState.currentStreak,
+          max_streak: streakState.maxStreak,
+          last_active_date: streakState.lastActiveDate,
+          last_break_date: streakState.lastBreakDate || null,
+          last_streak_saver_used: streakState.lastStreakSaverUsed || null,
+          updated_at: new Date().toISOString(),
+        });
+        if (upsertErr) {
+          markUserSettingsTableMissingIf404(upsertErr);
+        }
+      } catch (err) {
+        markUserSettingsTableMissingIf404(err);
+        console.warn("Notice: Failed saving calculated streak to Supabase user_settings:", err);
+      }
     }
 
     // 5. Fetch tasks from Supabase
