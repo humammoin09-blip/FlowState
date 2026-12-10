@@ -745,61 +745,71 @@ export default function FlowStateDashboard() {
                   <SaveProgressBanner onOpenAuth={() => setIsAuthModalOpen(true)} />
                 </motion.section>
 
-                {/* TOP ROW: 3 Dynamic Stat Cards (Today's Focus, Active Streak, Task Completion) */}
-                <motion.section variants={itemVariants}>
-                  <StatCards
-                    totalFocusHours={focusHours}
-                    streakDays={streakDays}
-                    completedTasks={completedCount}
-                    totalTasks={tasks.length}
-                    dailyGoalHours={Number(dailyGoal)}
-                    loading={statsLoading}
-                    isStreakBroken={isStreakBroken}
-                    daysSinceLastActive={daysSinceLastActive}
-                    canUseStreakSaver={canUseStreakSaver}
-                    onUseStreakSaver={handleUseStreakSaver}
-                    onOpenStreakLossModal={() => setStreakLossModalOpen(true)}
-                  />
-                </motion.section>
+                {/* MAIN DASHBOARD GRID: Main Column + Sticky Right Rail */}
+                <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+                  {/* Main Column: FocusHero, StatCards Strip, and TaskList */}
+                  <div className="xl:col-span-2 space-y-6 min-w-0">
+                    <motion.section variants={itemVariants}>
+                      <FocusHero
+                        timerActive={timerActive}
+                        setTimerActive={setTimerActive}
+                        timerTime={timerTime}
+                        setTimerTime={setTimerTime}
+                        onFocusComplete={() => {
+                          fetchAnalyticsAndStreak();
+                        }}
+                      />
+                    </motion.section>
 
-                {/* FOCUS HERO: MERGED TIMER & TODAY'S BLUEPRINT */}
-                <motion.section variants={itemVariants}>
-                  <FocusHero
-                    timerActive={timerActive}
-                    setTimerActive={setTimerActive}
-                    timerTime={timerTime}
-                    setTimerTime={setTimerTime}
-                    onFocusComplete={() => {
-                      fetchAnalyticsAndStreak();
-                    }}
-                  />
-                </motion.section>
+                    <motion.section variants={itemVariants}>
+                      <StatCards
+                        totalFocusHours={focusHours}
+                        streakDays={streakDays}
+                        completedTasks={completedCount}
+                        totalTasks={tasks.length}
+                        dailyGoalHours={Number(dailyGoal)}
+                        loading={statsLoading}
+                        isStreakBroken={isStreakBroken}
+                        daysSinceLastActive={daysSinceLastActive}
+                        canUseStreakSaver={canUseStreakSaver}
+                        onUseStreakSaver={handleUseStreakSaver}
+                        onOpenStreakLossModal={() => setStreakLossModalOpen(true)}
+                      />
+                    </motion.section>
 
-                {/* AI DISCIPLINE COACH & REALITY CHECK WIDGET */}
-                <motion.section variants={itemVariants}>
-                  <AIDisciplineCoach
-                    focusHours={focusHours}
-                    dailyGoal={Number(dailyGoal)}
-                    streakDays={streakDays}
-                    completedTasks={completedCount}
-                    totalTasks={tasks.length}
-                    userName={userName}
-                    isStreakBroken={isStreakBroken}
-                    onStartFocusSession={() => {
-                      if (!isExtensionInstalled()) {
-                        setExtensionRequiredModalOpen(true);
-                        return;
-                      }
-                      setActiveTab("timer");
-                      if (typeof window !== "undefined") {
-                        setTimeout(() => {
-                          window.dispatchEvent(new CustomEvent("flowstate_start_timer"));
-                        }, 100);
-                      }
-                    }}
-                    onOpenStreakLossModal={() => setStreakLossModalOpen(true)}
-                  />
-                </motion.section>
+                    <motion.section variants={itemVariants}>
+                      <div className="h-[520px]">
+                        <TaskList tasks={tasks} setTasks={setTasks} isFocusActive={timerActive} />
+                      </div>
+                    </motion.section>
+                  </div>
+
+                  {/* Sticky Right Rail: AI Discipline Coach Directive Card */}
+                  <motion.aside variants={itemVariants} className="xl:col-span-1 xl:sticky xl:top-6">
+                    <AIDisciplineCoach
+                      focusHours={focusHours}
+                      dailyGoal={Number(dailyGoal)}
+                      streakDays={streakDays}
+                      completedTasks={completedCount}
+                      totalTasks={tasks.length}
+                      userName={userName}
+                      isStreakBroken={isStreakBroken}
+                      onStartFocusSession={() => {
+                        if (!isExtensionInstalled()) {
+                          setExtensionRequiredModalOpen(true);
+                          return;
+                        }
+                        setActiveTab("timer");
+                        if (typeof window !== "undefined") {
+                          setTimeout(() => {
+                            window.dispatchEvent(new CustomEvent("flowstate_start_timer"));
+                          }, 100);
+                        }
+                      }}
+                      onOpenStreakLossModal={() => setStreakLossModalOpen(true)}
+                    />
+                  </motion.aside>
+                </div>
               </motion.div>
             )}
 
