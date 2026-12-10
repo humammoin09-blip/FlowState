@@ -117,7 +117,7 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
@@ -131,14 +131,14 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
       </div>
 
       {/* Sticky Header */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-slate-100 hover:text-white transition group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px]">
+              <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
               </div>
             </div>
@@ -150,7 +150,7 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 hover:border-emerald-500/30 transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/[0.06] hover:border-emerald-500/30 transition shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
@@ -206,7 +206,7 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
               What {comp.name} Does Well
             </h2>
 
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed space-y-4">
               <p>{comp.whatItDoesWell}</p>
             </div>
           </section>
@@ -235,11 +235,11 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
               </p>
             </div>
 
-            <div className="border border-white/10 rounded-2xl overflow-hidden bg-slate-900/60 backdrop-blur-sm shadow-xl">
+            <div className="border border-white/[0.06] rounded-2xl overflow-hidden bg-slate-900/60 backdrop-blur-sm shadow-xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-white/10 bg-slate-950/80">
+                    <tr className="border-b border-white/[0.06] bg-zinc-950/80">
                       <th className="py-4 px-5 font-semibold text-slate-300 w-1/3">
                         Feature
                       </th>
@@ -338,7 +338,7 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
           </section>
 
           {/* Call to Action Banner */}
-          <section className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-indigo-950/50 border border-white/10 text-center space-y-6">
+          <section className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-indigo-950/50 border border-white/[0.06] text-center space-y-6">
             <div className="max-w-xl mx-auto space-y-3">
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
                 Experience Real Deep Work with FlowState

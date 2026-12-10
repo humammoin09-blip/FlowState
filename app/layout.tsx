@@ -56,7 +56,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className="min-h-full bg-slate-950 font-sans text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200"
+        className="min-h-full bg-zinc-950 font-sans text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200"
         suppressHydrationWarning
       >
         <NotificationProvider>

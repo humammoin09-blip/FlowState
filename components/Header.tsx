@@ -123,7 +123,7 @@ export function Header({
         .slice(0, 2);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/80 px-3 py-3 backdrop-blur-xl sm:px-6">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-zinc-950/80 px-3 py-3 backdrop-blur-xl sm:px-6">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
@@ -143,7 +143,7 @@ export function Header({
               >
                 {greeting}, {userName.split(" ")[0]}
               </h1>
-              <span className="inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.9)]" />
+              <span className="inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-emerald-400" />
             </div>
             <p
               className="mt-1 flex items-center gap-2 truncate text-[10px] font-medium text-slate-400 sm:text-xs"
@@ -214,7 +214,7 @@ export function Header({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute right-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-slate-800 bg-slate-950/95 p-4 shadow-2xl"
+                  className="absolute right-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-slate-800 bg-zinc-950/95 p-4 shadow-2xl"
                 >
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                     <div className="flex items-center gap-2">
@@ -303,7 +303,7 @@ export function Header({
                             </p>
                             <p className="mt-1 text-[10px] text-slate-400">{n.time}</p>
                           </div>
-                          {!n.read && <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />}
+                          {!n.read && <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-emerald-400" />}
                         </div>
                       ))
                     )}
@@ -320,7 +320,7 @@ export function Header({
           >
             <div className="relative">
               <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 p-[1px]">
-                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-[10px] bg-slate-950 text-xs font-semibold text-slate-100">
+                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-[10px] bg-zinc-950 text-xs font-semibold text-slate-100">
                   {userAvatar && (userAvatar.startsWith("data:image/") || userAvatar.startsWith("http")) ? (
                     <img src={userAvatar} alt={userName} className="h-full w-full object-cover" />
                   ) : userAvatar ? (

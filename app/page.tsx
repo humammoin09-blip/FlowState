@@ -682,11 +682,11 @@ export default function FlowStateDashboard() {
   };
 
   if (!authChecked) {
-    return <div className="min-h-screen bg-slate-950" />;
+    return <div className="min-h-screen bg-zinc-950" />;
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-950 text-slate-100 font-sans relative overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="flex min-h-screen bg-zinc-950 text-slate-100 font-sans relative overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Background Radial Neon Mesh Gradient */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[140px] opacity-70" />

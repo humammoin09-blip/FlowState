@@ -125,9 +125,9 @@ export function RecentBlueprints({
   };
 
   return (
-    <div className="glass-card rounded-3xl border border-white/10 p-5 sm:p-6 shadow-2xl relative overflow-hidden space-y-4">
+    <div className="glass-card rounded-3xl border border-white/[0.06] p-5 sm:p-6 shadow-2xl relative overflow-hidden space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between pb-2 border-b border-white/10">
+      <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
             <Layers className="w-4 h-4" />
@@ -135,7 +135,7 @@ export function RecentBlueprints({
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               Recent Blueprints
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/[0.06] text-slate-300">
                 Last 5
               </span>
             </h3>
@@ -147,7 +147,7 @@ export function RecentBlueprints({
 
         <button
           onClick={() => fetchRecentBlueprints()}
-          className="p-1.5 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:bg-slate-900 transition-colors"
+          className="p-1.5 rounded-xl border border-white/[0.06] text-slate-400 hover:text-white hover:bg-slate-900 transition-colors"
           title="Refresh Blueprints"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -190,7 +190,7 @@ export function RecentBlueprints({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-slate-300 font-bold">
+                  <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/[0.06] text-[10px] font-mono text-slate-300 font-bold">
                     {bp.session_duration || 25}m
                   </span>
                   <div className="p-1 rounded-lg bg-[#00ff88]/10 text-[#00ff88] opacity-0 group-hover:opacity-100 transition-opacity">
@@ -209,7 +209,7 @@ export function RecentBlueprints({
                   {bp.allowlist?.slice(0, 3).map((domain, dIdx) => (
                     <span
                       key={`${domain}-${dIdx}`}
-                      className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/10 text-[10px] font-mono text-slate-300 shrink-0"
+                      className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-[10px] font-mono text-slate-300 shrink-0"
                     >
                       {domain}
                     </span>

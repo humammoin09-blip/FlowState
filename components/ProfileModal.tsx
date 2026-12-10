@@ -290,7 +290,7 @@ export function ProfileModal({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="w-full max-w-lg p-6 sm:p-7 rounded-3xl bg-slate-900 border border-white/10 shadow-2xl relative text-white space-y-6 overflow-hidden"
+        className="w-full max-w-lg p-6 sm:p-7 rounded-3xl bg-slate-900 border border-white/[0.06] shadow-2xl relative text-white space-y-6 overflow-hidden"
       >
         {/* Close Button inside motion.div */}
         <button
@@ -341,7 +341,7 @@ export function ProfileModal({
                   onClose();
                   onOpenAuth();
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] transition shadow-[0_0_10px_rgba(16,185,129,0.3)] shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] transition shrink-0 cursor-pointer"
               >
                 <Cloud className="w-3 h-3" />
                 <span>Save Progress</span>
@@ -382,8 +382,8 @@ export function ProfileModal({
                   onClick={() => setSelectedAvatar(av)}
                   className={`w-10 h-10 rounded-xl text-lg flex items-center justify-center border transition cursor-pointer ${
                     selectedAvatar === av
-                      ? "bg-emerald-500/20 border-emerald-500 text-white shadow-[0_0_10px_rgba(16,185,129,0.3)]"
-                      : "bg-slate-950 border-white/10 text-slate-400 hover:border-white/30"
+                      ? "bg-emerald-500/20 border-emerald-500 text-white"
+                      : "bg-zinc-950 border-white/[0.06] text-slate-400 hover:border-white/30"
                   }`}
                 >
                   {av}
@@ -394,8 +394,8 @@ export function ProfileModal({
               <label
                 className={`w-10 h-10 rounded-xl flex items-center justify-center border transition cursor-pointer relative ${
                   isCustomImage(selectedAvatar)
-                    ? "bg-emerald-500/20 border-emerald-500 text-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.3)]"
-                    : "bg-slate-950 border-white/10 text-slate-400 hover:border-white/30 hover:text-white"
+                    ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
+                    : "bg-zinc-950 border-white/[0.06] text-slate-400 hover:border-white/30 hover:text-white"
                 }`}
                 title="Upload image from device"
               >
@@ -411,7 +411,7 @@ export function ProfileModal({
               {/* Custom Image Preview */}
               {isCustomImage(selectedAvatar) && (
                 <div
-                  className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]"
+                  className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-emerald-500"
                   title="Uploaded Avatar Preview"
                 >
                   <img
@@ -436,7 +436,7 @@ export function ProfileModal({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-slate-950 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 text-white"
+                className="w-full bg-zinc-950 border border-white/[0.06] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 text-white"
                 placeholder="e.g. John Doe"
                 required
               />
@@ -450,7 +450,7 @@ export function ProfileModal({
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full bg-slate-950 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 text-white"
+                className="w-full bg-zinc-950 border border-white/[0.06] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 text-white"
                 placeholder="e.g. Software Engineer"
                 required
               />
@@ -464,7 +464,7 @@ export function ProfileModal({
             <select
               value={dailyGoal}
               onChange={(e) => setDailyGoal(e.target.value)}
-              className="w-full bg-slate-950 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 text-slate-300 font-mono"
+              className="w-full bg-zinc-950 border border-white/[0.06] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 text-slate-300 font-mono"
             >
               <option value="4">4 Hours (Light Execution)</option>
               <option value="6">6 Hours (Optimal Deep Work)</option>
@@ -473,7 +473,7 @@ export function ProfileModal({
             </select>
           </div>
 
-          <div className="pt-3 flex items-center justify-between border-t border-white/10">
+          <div className="pt-3 flex items-center justify-between border-t border-white/[0.06]">
             <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
               <Database className="w-3 h-3" /> Synced with Local & Supabase Cloud
             </span>
@@ -489,7 +489,7 @@ export function ProfileModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition shadow-[0_0_15px_rgba(16,185,129,0.3)] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition disabled:opacity-50 cursor-pointer"
               >
                 <Check className="w-4 h-4" /> {saving ? "Saving..." : "Save Changes"}
               </button>

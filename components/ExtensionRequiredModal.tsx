@@ -306,7 +306,7 @@ export function ExtensionRequiredModal({
                 <div className="absolute -bottom-10 left-10 w-48 h-24 bg-indigo-500/10 blur-3xl pointer-events-none" />
 
                 {/* Shield Icon with glowing ring */}
-                <div className="relative mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.3)] mb-4">
+                <div className="relative mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-4">
                   <ShieldAlert className="w-8 h-8 text-emerald-400 animate-pulse" />
                   <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -320,7 +320,7 @@ export function ExtensionRequiredModal({
                 </h2>
 
                 {/* High-visibility alert requirement card */}
-                <div className="my-4 p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/30 text-slate-200 text-sm sm:text-base leading-relaxed text-center shadow-inner space-y-2">
+                <div className="my-4 p-4 rounded-2xl bg-zinc-950/80 border border-emerald-500/30 text-slate-200 text-sm sm:text-base leading-relaxed text-center shadow-inner space-y-2">
                   <p className="font-bold text-white text-base">
                     To block distracting sites, you must install the FlowState Blocker.
                   </p>
@@ -343,7 +343,7 @@ export function ExtensionRequiredModal({
                     <button
                       type="button"
                       onClick={handleOpenInstall}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 shadow-[0_0_25px_rgba(16,185,129,0.45)] hover:shadow-[0_0_35px_rgba(16,185,129,0.65)] hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                     >
                       <Download className="w-5 h-5 text-slate-950" />
                       <span>Click here to install</span>
@@ -355,7 +355,7 @@ export function ExtensionRequiredModal({
                         href={EDGE_STORE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-950/70 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/10 hover:border-emerald-500/40 transition-all cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-zinc-950/70 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/[0.06] hover:border-emerald-500/40 transition-all cursor-pointer"
                       >
                         <span>Install for Edge (1-Click)</span>
                         <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
@@ -364,7 +364,7 @@ export function ExtensionRequiredModal({
                       <button
                         type="button"
                         onClick={() => setIsGuideOpen(true)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-950/70 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/10 hover:border-emerald-500/40 transition-all cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-zinc-950/70 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/[0.06] hover:border-emerald-500/40 transition-all cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5 text-emerald-400" />
                         <span>Get for Chrome / Brave</span>
@@ -372,7 +372,7 @@ export function ExtensionRequiredModal({
                     </div>
 
                     {/* Verification Check & Dismiss */}
-                    <div className="flex flex-col gap-2 pt-3 border-t border-white/10 text-xs">
+                    <div className="flex flex-col gap-2 pt-3 border-t border-white/[0.06] text-xs">
                       <div className="flex items-center justify-between gap-3">
                         <button
                           type="button"
@@ -380,7 +380,7 @@ export function ExtensionRequiredModal({
                           disabled={isChecking}
                           className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
                             isChecking
-                              ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)] opacity-80 cursor-wait"
+                              ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 opacity-80 cursor-wait"
                               : "bg-white/5 hover:bg-white/10 text-emerald-400 hover:text-emerald-300 border border-emerald-500/20 hover:border-emerald-500/40"
                           }`}
                         >

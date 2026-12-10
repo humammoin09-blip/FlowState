@@ -2027,8 +2027,8 @@ export function PomodoroTimer({
       ref={chamberRef}
       className={`glass-card relative p-4 sm:p-6 rounded-2xl sm:rounded-3xl border shadow-2xl flex flex-col justify-between h-full overflow-hidden group transition-all duration-500 ${
         timerActive && mode === "focus"
-          ? "border-emerald-500/40 shadow-[0_0_35px_rgba(16,185,129,0.18)] ring-1 ring-emerald-500/30"
-          : "border-white/10"
+          ? "border-emerald-500/40 ring-1 ring-emerald-500/30"
+          : "border-white/[0.06]"
       }`}
     >
       {/* Background glow orb */}
@@ -2041,7 +2041,7 @@ export function PomodoroTimer({
       <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 sm:p-2 rounded-xl bg-white/[0.05] border border-white/10 text-emerald-400">
+            <div className="p-1.5 sm:p-2 rounded-xl bg-white/[0.05] border border-white/[0.06] text-emerald-400">
               <Timer className="w-4 h-4" />
             </div>
             <div>
@@ -2058,7 +2058,7 @@ export function PomodoroTimer({
             {/* Focus Lockdown Visual State Pill */}
             {timerActive && mode === "focus" && (
               <div className="flex items-center gap-1.5">
-                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
                   <Lock className="w-3 h-3 text-emerald-400 animate-pulse" />
                   <span className="hidden sm:inline">Focus Lockdown</span> Active
                 </div>
@@ -2079,14 +2079,14 @@ export function PomodoroTimer({
             {/* Minimal Tab Switched Indicator */}
             {timerActive && mode === "focus" && (
               <div
-                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-900/60 border border-white/10 text-[10px] font-medium text-slate-300"
+                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-zinc-900/50 border border-white/[0.06] text-[10px] font-medium text-slate-300"
                 title={isTabActive ? "FlowState tab active" : "FlowState tab in background"}
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     isTabActive
-                      ? "bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]"
-                      : "bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]"
+                      ? "bg-emerald-400"
+                      : "bg-amber-400"
                   }`}
                 />
                 <span className="hidden sm:inline">{isTabActive ? "Active" : "Away"}</span>
@@ -2099,7 +2099,7 @@ export function PomodoroTimer({
               className={`p-1.5 px-2 rounded-lg border text-xs transition-all flex items-center gap-1.5 ${
                 showAllowlistModal
                   ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-                  : "bg-slate-900/60 border-white/10 text-slate-300 hover:text-white hover:bg-slate-800"
+                  : "bg-zinc-900/50 border-white/[0.06] text-slate-300 hover:text-white hover:bg-slate-800"
               }`}
               title="Configure Settings: Study Allowlist"
             >
@@ -2109,7 +2109,7 @@ export function PomodoroTimer({
 
             <button
               onClick={toggleFullscreen}
-              className="p-1.5 rounded-lg border border-white/10 text-slate-400 hover:text-white bg-slate-900/60 transition-all"
+              className="p-1.5 rounded-lg border border-white/[0.06] text-slate-400 hover:text-white bg-zinc-900/50 transition-all"
               title={isFullscreen ? "Exit Fullscreen Chamber" : "Enter Fullscreen Chamber"}
             >
               {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -2121,7 +2121,7 @@ export function PomodoroTimer({
                 className={`p-1.5 rounded-lg border text-xs transition-all flex items-center gap-1 ${
                   showCustomDuration
                     ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-                    : "bg-slate-900/60 border-white/10 text-slate-400 hover:text-slate-200"
+                    : "bg-zinc-900/50 border-white/[0.06] text-slate-400 hover:text-slate-200"
                 }`}
                 title="Customize Focus Duration"
               >
@@ -2149,7 +2149,7 @@ export function PomodoroTimer({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="p-3 rounded-2xl bg-slate-900/90 border border-white/10 backdrop-blur-xl space-y-2 overflow-hidden"
+              className="p-3 rounded-2xl bg-zinc-900/50 border border-white/[0.06] backdrop-blur-xl space-y-2 overflow-hidden"
             >
               <div className="flex items-center justify-between text-xs text-slate-300">
                 <span className="font-semibold flex items-center gap-1.5">
@@ -2188,7 +2188,7 @@ export function PomodoroTimer({
         </AnimatePresence>
 
         {/* Mode Selector Tabs */}
-        <div className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-white/10">
+        <div className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-xl sm:rounded-2xl bg-zinc-900/50 border border-white/[0.06]">
           {(["focus", "shortBreak", "longBreak"] as TimerMode[]).map(
             (m) => (
               <button
@@ -2203,7 +2203,7 @@ export function PomodoroTimer({
                 {mode === m && (
                   <motion.div
                     layoutId="timerModeIndicator"
-                    className="absolute inset-0 rounded-lg sm:rounded-xl bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+                    className="absolute inset-0 rounded-lg sm:rounded-xl bg-white/10 border border-white/20 backdrop-blur-md"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -2221,7 +2221,7 @@ export function PomodoroTimer({
 
         {/* Pre-session Setup Bar: Study Allowlist Quick Status */}
         {!timerActive && mode === "focus" && (
-          <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-900/60 border border-white/5 text-xs text-slate-400">
+          <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-zinc-900/50 border border-white/5 text-xs text-slate-400">
             <div className="flex items-center gap-1.5 overflow-hidden">
               <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1 shrink-0">
                 <ShieldCheck className="w-3 h-3 text-emerald-400" />
@@ -2231,7 +2231,7 @@ export function PomodoroTimer({
                 {allowedDomains.slice(0, 2).map((d, i) => (
                   <span
                     key={`${d}-${i}`}
-                    className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[10px] font-mono text-slate-200"
+                    className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.06] text-[10px] font-mono text-slate-200"
                   >
                     {d}
                   </span>
@@ -2272,7 +2272,7 @@ export function PomodoroTimer({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="absolute inset-4 z-30 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-amber-500/30 p-5 flex flex-col justify-center items-center text-center space-y-4 shadow-2xl"
+            className="absolute inset-4 z-30 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-amber-500/30 p-5 flex flex-col justify-center items-center text-center space-y-4 shadow-2xl"
           >
             <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
               <AlertTriangle className="w-6 h-6 animate-pulse" />
@@ -2286,7 +2286,7 @@ export function PomodoroTimer({
             <div className="flex items-center gap-3 w-full max-w-xs">
               <button
                 onClick={() => setPendingModeSwitch(null)}
-                className="flex-1 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-white/10 transition-all"
+                className="flex-1 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-white/[0.06] transition-all"
               >
                 Keep Active
               </button>
@@ -2309,11 +2309,11 @@ export function PomodoroTimer({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-2 sm:inset-4 z-40 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-white/15 p-4 sm:p-5 flex flex-col justify-between shadow-2xl overflow-y-auto"
+            className="absolute inset-2 sm:inset-4 z-40 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-white/15 p-4 sm:p-5 flex flex-col justify-between shadow-2xl overflow-y-auto"
           >
             <div className="space-y-3.5">
               {/* Header */}
-              <div className="flex items-center justify-between pb-2 border-b border-white/10">
+              <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
                 <div className="flex items-center gap-2">
                   <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
@@ -2330,7 +2330,7 @@ export function PomodoroTimer({
                     setShowAllowlistModal(false);
                     setAllowlistFeedback(null);
                   }}
-                  className="p-1.5 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="p-1.5 rounded-lg border border-white/[0.06] text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2354,7 +2354,7 @@ export function PomodoroTimer({
                         }
                       }}
                       placeholder="e.g. github.com, stackoverflow.com"
-                      className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50 font-mono"
+                      className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-900 border border-white/[0.06] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50 font-mono"
                     />
                   </div>
                   <button
@@ -2398,7 +2398,7 @@ export function PomodoroTimer({
                         className={`px-2 py-0.5 rounded-lg text-[10px] font-mono transition-all flex items-center gap-1 border ${
                           isAlreadyAdded
                             ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 opacity-60 cursor-default"
-                            : "bg-slate-900 border-white/10 text-slate-300 hover:text-white hover:border-emerald-500/40 hover:bg-slate-800"
+                            : "bg-slate-900 border-white/[0.06] text-slate-300 hover:text-white hover:border-emerald-500/40 hover:bg-slate-800"
                         }`}
                       >
                         {isAlreadyAdded ? <Check className="w-2.5 h-2.5 text-emerald-400" /> : <Plus className="w-2.5 h-2.5 text-slate-400" />}
@@ -2423,13 +2423,13 @@ export function PomodoroTimer({
                     return (
                       <div
                         key={`${domain}-${dIdx}`}
-                        className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/5"
+                        className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-zinc-900/50 border border-white/5"
                       >
                         <div className="flex items-center gap-2">
                           <Globe className="w-3.5 h-3.5 text-emerald-400" />
                           <span className="text-xs font-mono text-slate-200">{domain}</span>
                           {isDefault && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/5 border border-white/10 text-slate-400">
+                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/5 border border-white/[0.06] text-slate-400">
                               Default
                             </span>
                           )}
@@ -2448,7 +2448,7 @@ export function PomodoroTimer({
               </div>
 
               {/* Blocked Paths (Bonus Path Matching) */}
-              <div className="space-y-1.5 text-left pt-2 border-t border-white/10">
+              <div className="space-y-1.5 text-left pt-2 border-t border-white/[0.06]">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-semibold text-rose-300">
                     Blocked Paths / Routes ({blockedPaths.length})
@@ -2470,7 +2470,7 @@ export function PomodoroTimer({
                         }
                       }}
                       placeholder="e.g. /shorts/*, youtube.com/shorts/*"
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 font-mono"
+                      className="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-white/[0.06] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 font-mono"
                     />
                   </div>
                   <button
@@ -2518,7 +2518,7 @@ export function PomodoroTimer({
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-between pt-2.5 border-t border-white/10 mt-3">
+            <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.06] mt-3">
               <button
                 onClick={handleResetAllowlist}
                 className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
@@ -2547,10 +2547,10 @@ export function PomodoroTimer({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="absolute inset-4 z-40 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-rose-500/40 p-5 flex flex-col justify-center items-center text-center space-y-3.5 shadow-2xl"
+            className="absolute inset-4 z-40 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-rose-500/40 p-5 flex flex-col justify-center items-center text-center space-y-3.5 shadow-2xl"
           >
             <div className="relative">
-              <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.25)]">
+              <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400">
                 <ShieldAlert className="w-7 h-7 animate-pulse text-rose-400" />
               </div>
               <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-900 border border-rose-500/50 text-[10px] font-mono font-bold text-rose-400 flex items-center justify-center">
@@ -2570,7 +2570,7 @@ export function PomodoroTimer({
               </p>
             </div>
 
-            <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
+            <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/[0.06] text-xs font-mono text-slate-300">
               <span className="text-slate-400">Time Remaining:</span>
               <span className="text-emerald-400 font-bold">{timerTime}</span>
               <span className="text-slate-600">|</span>
@@ -2580,7 +2580,7 @@ export function PomodoroTimer({
             <div className="flex items-center gap-3 w-full max-w-xs pt-1">
               <button
                 onClick={() => setShowDistractionOverlay(false)}
-                className="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
               >
                 <Lock className="w-3.5 h-3.5 fill-slate-950" />
                 <span>Recommit & Lock In</span>
@@ -2653,7 +2653,7 @@ export function PomodoroTimer({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -25, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-[#00ff88]/40 shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(0,255,136,0.3)] flex items-center gap-3 text-white text-xs font-bold pointer-events-auto"
+            className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-[#00ff88]/40 shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(0,255,136,0.3)] flex items-center gap-3 text-white text-xs font-bold pointer-events-auto"
           >
             <div className="w-2.5 h-2.5 rounded-full bg-[#00ff88] animate-ping" />
             <span className="text-sm">🎯</span>
@@ -2694,7 +2694,7 @@ export function PomodoroTimer({
 
           {/* Time Display inside Ring */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight font-mono text-white drop-shadow-md">
+            <span className="text-3xl sm:text-4xl md:text-5xl font-black tabular-nums tracking-tight font-mono text-white">
               {timerTime}
             </span>
             <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-0.5 sm:mt-1 flex items-center gap-1">
@@ -2724,8 +2724,8 @@ export function PomodoroTimer({
               key={s}
               className={`w-2 h-2 rounded-full transition-all ${
                 s <= completedSessions
-                  ? "bg-emerald-400 shadow-[0_0_8px_#10b981]"
-                  : "bg-slate-800 border border-white/10"
+                  ? "bg-emerald-400"
+                  : "bg-slate-800 border border-white/[0.06]"
               }`}
             />
           ))}
@@ -2745,7 +2745,7 @@ export function PomodoroTimer({
           ) : (
             <button
               onClick={handleReset}
-              className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
+              className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
               title="Reset Timer"
             >
               <RotateCcw className="w-4 h-4" />
@@ -2758,8 +2758,8 @@ export function PomodoroTimer({
             onClick={toggleTimer}
             className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm text-slate-950 transition-all shadow-xl cursor-pointer ${
               timerActive
-                ? "bg-gradient-to-r from-amber-400 to-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.4)]"
-                : "bg-gradient-to-r from-emerald-400 to-teal-300 shadow-[0_0_25px_rgba(16,185,129,0.5)]"
+                ? "bg-gradient-to-r from-amber-400 to-amber-300"
+                : "bg-gradient-to-r from-emerald-400 to-teal-300"
             }`}
           >
             {timerActive ? (
@@ -2777,7 +2777,7 @@ export function PomodoroTimer({
 
           <button
             onClick={handleSkip}
-            className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
+            className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
             title="Skip Session"
           >
             <SkipForward className="w-4 h-4" />
@@ -2798,8 +2798,8 @@ export function PomodoroTimer({
                 onClick={() => handleSoundSelect(s.name)}
                 className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
                   selectedSound === s.name && soundPlaying
-                    ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shadow-[0_0_8px_rgba(99,102,241,0.3)]"
-                    : "bg-slate-900/40 text-slate-400 hover:bg-slate-800"
+                    ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
+                    : "bg-zinc-900/50 text-slate-400 hover:bg-slate-800"
                 }`}
               >
                 <span>{s.icon}</span>{" "}

@@ -68,7 +68,7 @@ export default function ColdTurkeyAlternativePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Article Schema for SEO */}
       <script
         type="application/ld+json"
@@ -82,14 +82,14 @@ export default function ColdTurkeyAlternativePage() {
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-slate-100 hover:text-white transition group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px]">
+              <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
               </div>
             </div>
@@ -101,7 +101,7 @@ export default function ColdTurkeyAlternativePage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 hover:border-emerald-500/30 transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/[0.06] hover:border-emerald-500/30 transition shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
@@ -133,7 +133,7 @@ export default function ColdTurkeyAlternativePage() {
             </h1>
 
             {/* Intro Problem Statement */}
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-3">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-3">
               <p>
                 Ask anyone on productivity forums what the harshest website blocker in existence is, and they will invariably point you to Cold Turkey. Cold Turkey is famous for its uncompromising philosophy: when you activate a lockdown session, there is virtually no backdoor. You cannot kill it in Task Manager, you cannot uninstall it mid-session, and rebooting your machine changes nothing.
               </p>
@@ -198,7 +198,7 @@ export default function ColdTurkeyAlternativePage() {
                 FlowState was created from first principles to solve the exact dilemma student researchers face every day. Instead of forcing you to build endless blacklists of thousands of distracting domains, FlowState embraces a precision allowlist and targeted path-blocking approach.
               </p>
               <div className="grid gap-4 sm:grid-cols-2 pt-2">
-                <div className="p-5 rounded-2xl bg-slate-900/50 border border-white/10 space-y-2">
+                <div className="p-5 rounded-2xl bg-slate-900/50 border border-white/[0.06] space-y-2">
                   <div className="flex items-center gap-2 text-emerald-400 font-bold text-base">
                     <Sparkles className="w-4 h-4" />
                     <span>Surgical Path Blocking</span>
@@ -208,7 +208,7 @@ export default function ColdTurkeyAlternativePage() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-slate-900/50 border border-white/10 space-y-2">
+                <div className="p-5 rounded-2xl bg-slate-900/50 border border-white/[0.06] space-y-2">
                   <div className="flex items-center gap-2 text-indigo-400 font-bold text-base">
                     <Layers className="w-4 h-4" />
                     <span>Dynamic Allowlist Profiles</span>
@@ -233,7 +233,7 @@ export default function ColdTurkeyAlternativePage() {
               </p>
               
               <div className="space-y-3">
-                <div className="flex items-start gap-3 bg-slate-900/40 border border-white/10 rounded-xl p-4">
+                <div className="flex items-start gap-3 bg-slate-900/40 border border-white/[0.06] rounded-xl p-4">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-semibold text-white text-base">The Daily Blueprint</h3>
@@ -243,7 +243,7 @@ export default function ColdTurkeyAlternativePage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 bg-slate-900/40 border border-white/10 rounded-xl p-4">
+                <div className="flex items-start gap-3 bg-slate-900/40 border border-white/[0.06] rounded-xl p-4">
                   <BrainCircuit className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-semibold text-white text-base">The AI Focus Coach</h3>
@@ -261,10 +261,10 @@ export default function ColdTurkeyAlternativePage() {
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
               Cold Turkey vs FlowState: Quick Student Verdict
             </h2>
-            <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-sm text-sm">
+            <div className="overflow-x-auto rounded-2xl border border-white/[0.06] bg-slate-900/40 backdrop-blur-sm text-sm">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400">
+                  <tr className="border-b border-white/[0.06] bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400">
                     <th className="p-4">Criteria</th>
                     <th className="p-4 text-cyan-400">Cold Turkey</th>
                     <th className="p-4 text-emerald-400 bg-emerald-500/[0.04]">FlowState</th>
@@ -297,7 +297,7 @@ export default function ColdTurkeyAlternativePage() {
           </section>
 
           {/* CTA Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10">
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 space-y-6 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
@@ -324,7 +324,7 @@ export default function ColdTurkeyAlternativePage() {
 
                 <Link
                   href="/vs/cold-turkey"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 hover:border-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/[0.06] hover:border-white/20 transition-colors"
                 >
                   <Scale className="w-4 h-4 text-emerald-400" />
                   <span>Compare FlowState vs Cold Turkey</span>

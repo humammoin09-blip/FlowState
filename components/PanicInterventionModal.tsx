@@ -82,7 +82,7 @@ export function PanicInterventionModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xl select-none"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/85 backdrop-blur-xl select-none"
           onClick={(e) => e.stopPropagation()}
         >
           <motion.div
@@ -91,7 +91,7 @@ export function PanicInterventionModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ type: "spring", damping: 26, stiffness: 320 }}
-            className="relative w-full max-w-lg rounded-3xl bg-slate-950/95 border border-rose-500/40 p-6 sm:p-7 shadow-[0_0_50px_rgba(244,63,94,0.3)] flex flex-col items-center text-center space-y-4 sm:space-y-5 overflow-hidden"
+            className="relative w-full max-w-lg rounded-3xl bg-zinc-950/95 border border-rose-500/40 p-6 sm:p-7 flex flex-col items-center text-center space-y-4 sm:space-y-5 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Ambient background glows */}
@@ -100,7 +100,7 @@ export function PanicInterventionModal({
 
             {/* Pulse Header Icon */}
             <div className="relative">
-              <div className="p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.3)]">
+              <div className="p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400">
                 <ShieldAlert className="w-8 h-8 animate-pulse text-rose-400" />
               </div>
               <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-900 border border-rose-500/60 flex items-center justify-center text-rose-400">
@@ -120,13 +120,13 @@ export function PanicInterventionModal({
             </div>
 
             {/* Required Exact Intervention Text Box */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-white/10 w-full shadow-inner text-center">
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-white/[0.06] w-full shadow-inner text-center">
               <p className="text-sm sm:text-base font-bold text-white leading-relaxed">
                 You are 10 minutes away from finishing. Your future self will thank you. Do you really want to quit?
               </p>
 
               {aiData?.coachingInsight && (
-                <p className="text-xs text-slate-300 mt-2.5 pt-2.5 border-t border-white/10 italic leading-normal">
+                <p className="text-xs text-slate-300 mt-2.5 pt-2.5 border-t border-white/[0.06] italic leading-normal">
                   &ldquo;{aiData.coachingInsight}&rdquo;
                 </p>
               )}
@@ -153,7 +153,7 @@ export function PanicInterventionModal({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onContinue}
-                className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-slate-950" />
                 <span>No, I&apos;ll continue</span>

@@ -205,7 +205,7 @@ export function FocusTimer({ startOnMount = false }: FocusTimerProps) {
     <>
       <motion.section
         variants={fadeIn}
-        className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-zinc-950/60 p-6 shadow-[0_0_40px_rgba(16,185,129,0.08)] backdrop-blur-xl"
+        className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-zinc-950/60 p-6 backdrop-blur-xl"
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(52,211,153,0.16),transparent_42%)]" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center">
@@ -228,7 +228,7 @@ export function FocusTimer({ startOnMount = false }: FocusTimerProps) {
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeDasharray={`${dash} ${circumference}`}
-                className="drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+                className="drop-"
               />
               <defs>
                 <linearGradient id="timerGlow" x1="0" y1="0" x2="1" y2="1">
@@ -254,7 +254,7 @@ export function FocusTimer({ startOnMount = false }: FocusTimerProps) {
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={toggleTimer}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-400 px-4 text-sm font-semibold text-zinc-950 shadow-[0_0_20px_rgba(52,211,153,0.35)]"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-400 px-4 text-sm font-semibold text-zinc-950"
               >
                 {running ? <IconPause className="h-4 w-4" /> : <IconPlay className="h-4 w-4" />}
                 {running ? "Pause" : remaining === 0 ? "Restart" : "Begin"}

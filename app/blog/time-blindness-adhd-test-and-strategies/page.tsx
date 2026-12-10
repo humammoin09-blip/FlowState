@@ -105,7 +105,7 @@ export default function TimeBlindnessAdhdPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Article & FAQPage Schema for SEO */}
       <script
         type="application/ld+json"
@@ -123,14 +123,14 @@ export default function TimeBlindnessAdhdPage() {
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-slate-100 hover:text-white transition group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px]">
+              <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
               </div>
             </div>
@@ -142,7 +142,7 @@ export default function TimeBlindnessAdhdPage() {
 
           <Link
             href="/adhd-focus-timer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 hover:border-emerald-500/30 transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/[0.06] hover:border-emerald-500/30 transition shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>ADHD Focus Timer</span>
@@ -175,7 +175,7 @@ export default function TimeBlindnessAdhdPage() {
 
           {/* Section 1: What is Time Blindness? */}
           <section className="space-y-5">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
                 <Clock className="w-6 h-6 text-emerald-400 shrink-0" />
                 What is Time Blindness?
@@ -194,7 +194,7 @@ export default function TimeBlindnessAdhdPage() {
 
           {/* Section 2: Interactive Self-Check Quiz */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
                 <ListChecks className="w-6 h-6 text-indigo-400 shrink-0" />
                 Interactive Self-Check Quiz
@@ -215,7 +215,7 @@ export default function TimeBlindnessAdhdPage() {
 
           {/* Section 3: 7 Strategies to Fix Time Blindness */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
                 <Sparkles className="w-6 h-6 text-emerald-400 shrink-0" />
                 7 Strategies to Fix Time Blindness
@@ -264,7 +264,7 @@ export default function TimeBlindnessAdhdPage() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="bg-slate-900/50 border border-white/10 rounded-xl p-5 space-y-1.5"
+                  className="bg-slate-900/50 border border-white/[0.06] rounded-xl p-5 space-y-1.5"
                 >
                   <h3 className="font-bold text-white text-base flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -299,7 +299,7 @@ export default function TimeBlindnessAdhdPage() {
           </section>
 
           {/* CTA Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10">
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 space-y-6 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
@@ -326,7 +326,7 @@ export default function TimeBlindnessAdhdPage() {
 
                 <Link
                   href="/adhd-focus-timer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 hover:border-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/[0.06] hover:border-white/20 transition-colors"
                 >
                   <ArrowRight className="w-4 h-4 text-emerald-400" />
                   <span>See How It Works</span>

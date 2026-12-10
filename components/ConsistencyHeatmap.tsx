@@ -415,7 +415,7 @@ export function ConsistencyHeatmap() {
 
   const getHeatmapColor = (intensity: number, isMissed?: boolean) => {
     if (isMissed) {
-      return "bg-rose-950/60 border-rose-600/70 text-rose-400 font-bold shadow-[0_0_10px_rgba(244,63,94,0.25)]";
+      return "bg-rose-950/60 border-rose-600/70 text-rose-400 font-bold";
     }
     switch (intensity) {
       case 0:
@@ -425,9 +425,9 @@ export function ConsistencyHeatmap() {
       case 2:
         return "bg-emerald-800/80 border-emerald-700/50 text-emerald-200";
       case 3:
-        return "bg-emerald-600/90 border-emerald-500/60 text-white shadow-[0_0_8px_rgba(16,185,129,0.3)]";
+        return "bg-emerald-600/90 border-emerald-500/60 text-white";
       case 4:
-        return "bg-emerald-400 border-emerald-300 text-slate-950 font-bold shadow-[0_0_12px_rgba(52,211,153,0.7)] animate-pulse";
+        return "bg-emerald-400 border-emerald-300 text-slate-950 font-bold animate-pulse";
       default:
         return "bg-slate-900";
     }
@@ -463,7 +463,7 @@ export function ConsistencyHeatmap() {
       </AnimatePresence>
 
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-card p-6 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden bg-slate-900/40">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-card p-6 rounded-3xl border border-white/[0.06] shadow-xl relative overflow-hidden bg-zinc-900/50">
         <div className="absolute top-0 right-0 w-80 h-full bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none" />
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
@@ -478,7 +478,7 @@ export function ConsistencyHeatmap() {
           {/* Export Weekly Report Button */}
           <button
             onClick={handleExportWeeklyReport}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-all shadow-[0_0_15px_rgba(16,185,129,0.15)] active:scale-95"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-all active:scale-95"
             title="Download Weekly Summary CSV"
           >
             {exported ? (
@@ -512,9 +512,9 @@ export function ConsistencyHeatmap() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-900/80 border border-white/10 px-3.5 py-2 rounded-xl text-xs text-slate-300">
+          <div className="flex items-center gap-2 bg-zinc-900/50 border border-white/[0.06] px-3.5 py-2 rounded-xl text-xs text-slate-300">
             <Calendar className="w-4 h-4 text-emerald-400" />
-            <span>{isOfflineFallback ? "Local Offline Cache" : "Supabase Live Database"}</span>
+            <span>{isOfflineFallback ? "Local Offline Cache" : "Cloud Synced"}</span>
           </div>
         </div>
       </div>
@@ -525,7 +525,7 @@ export function ConsistencyHeatmap() {
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="glass-card p-5 rounded-2xl border border-white/10 bg-slate-900/60 animate-pulse space-y-3"
+              className="glass-card p-5 rounded-2xl border border-white/[0.06] bg-zinc-900/50 animate-pulse space-y-3"
             >
               <div className="flex items-center justify-between">
                 <div className="h-3 w-24 bg-white/10 rounded-md" />
@@ -539,7 +539,7 @@ export function ConsistencyHeatmap() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Total Focus Time */}
-          <div className="glass-card p-5 rounded-2xl border border-white/10 relative overflow-hidden bg-slate-900/60">
+          <div className="glass-card p-5 rounded-2xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50">
             <div className="flex items-center justify-between text-slate-400 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Total Focus Time</span>
               <Clock className="w-4 h-4 text-emerald-400" />
@@ -551,7 +551,7 @@ export function ConsistencyHeatmap() {
           </div>
 
           {/* Consistency Score */}
-          <div className="glass-card p-5 rounded-2xl border border-white/10 relative overflow-hidden bg-slate-900/60">
+          <div className="glass-card p-5 rounded-2xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50">
             <div className="flex items-center justify-between text-slate-400 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Consistency Score</span>
               <Target className="w-4 h-4 text-teal-400" />
@@ -563,7 +563,7 @@ export function ConsistencyHeatmap() {
           </div>
 
           {/* Completed MITs */}
-          <div className="glass-card p-5 rounded-2xl border border-white/10 relative overflow-hidden bg-slate-900/60">
+          <div className="glass-card p-5 rounded-2xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50">
             <div className="flex items-center justify-between text-slate-400 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Completed MITs</span>
               <Award className="w-4 h-4 text-amber-400" />
@@ -582,7 +582,7 @@ export function ConsistencyHeatmap() {
               ? "border-rose-500/30 bg-rose-950/20"
               : activeStreak > 0
               ? "border-emerald-500/30 bg-emerald-950/15"
-              : "border-white/10 bg-slate-900/60"
+              : "border-white/[0.06] bg-zinc-900/50"
           }`}>
             <div className="flex items-center justify-between text-slate-400 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Active Streak</span>
@@ -609,8 +609,8 @@ export function ConsistencyHeatmap() {
       )}
 
       {/* Streak History & Momentum Metrics Card */}
-      <div className="glass-card p-5 sm:p-6 rounded-3xl border border-white/10 relative overflow-hidden bg-slate-900/60 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="glass-card p-5 sm:p-6 rounded-3xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
               <History className="w-5 h-5" />
@@ -643,7 +643,7 @@ export function ConsistencyHeatmap() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
           {/* 1. Max Streak Achieved */}
-          <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-1">
+          <div className="p-4 rounded-2xl bg-zinc-950/60 border border-slate-800/80 space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <Trophy className="w-4 h-4 text-amber-400" />
               Max Streak Achieved
@@ -657,7 +657,7 @@ export function ConsistencyHeatmap() {
           </div>
 
           {/* 2. Current Streak */}
-          <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-1">
+          <div className="p-4 rounded-2xl bg-zinc-950/60 border border-slate-800/80 space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <Flame className={`w-4 h-4 ${isStreakBroken ? "text-rose-400" : "text-emerald-400"}`} />
               Current Streak
@@ -671,7 +671,7 @@ export function ConsistencyHeatmap() {
           </div>
 
           {/* 3. Days Since Last Break */}
-          <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-1">
+          <div className="p-4 rounded-2xl bg-zinc-950/60 border border-slate-800/80 space-y-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               Days Since Last Break
@@ -687,13 +687,13 @@ export function ConsistencyHeatmap() {
       </div>
 
       {/* Main Heatmap & Consistency Card */}
-      <div className="glass-card relative p-6 rounded-3xl border border-white/10 shadow-2xl overflow-hidden group bg-slate-900/60">
+      <div className="glass-card relative p-6 rounded-3xl border border-white/[0.06] shadow-2xl overflow-hidden group bg-zinc-900/50">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Header & Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/[0.06]">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+            <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div>
@@ -710,7 +710,7 @@ export function ConsistencyHeatmap() {
           </div>
 
           {/* View Switcher */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/80 border border-white/10">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-900/50 border border-white/[0.06]">
             <button
               onClick={() => setActiveView("weekly")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
@@ -753,7 +753,7 @@ export function ConsistencyHeatmap() {
             <div className="space-y-4">
               <div className="relative h-48 flex items-end justify-between gap-3 sm:gap-6 px-4 pt-6 pb-2">
                 <div className="absolute left-0 right-0 top-12 border-b border-dashed border-emerald-500/30 flex justify-between px-2">
-                  <span className="text-[10px] font-mono text-emerald-400/80 bg-slate-950/80 px-1 rounded">
+                  <span className="text-[10px] font-mono text-emerald-400/80 bg-zinc-950/80 px-1 rounded">
                     Target: 6.0h / day
                   </span>
                 </div>
@@ -775,7 +775,7 @@ export function ConsistencyHeatmap() {
                           animate={{ opacity: 1, y: 0 }}
                           className={`absolute -top-14 z-20 px-2.5 py-1.5 rounded-xl border text-[10px] shadow-xl flex flex-col items-center whitespace-nowrap ${
                             item.isMissed
-                              ? "bg-rose-950/95 border-rose-500/50 text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.35)]"
+                              ? "bg-rose-950/95 border-rose-500/50 text-rose-200"
                               : "bg-slate-900 border-white/20 text-white"
                           }`}
                         >
@@ -797,7 +797,7 @@ export function ConsistencyHeatmap() {
 
                       <div className="w-full max-w-[42px] h-full flex items-end">
                         {item.isMissed ? (
-                          <div className="w-full h-12 rounded-t-xl bg-rose-950/40 border border-dashed border-rose-500/60 flex flex-col items-center justify-center shadow-[0_0_12px_rgba(244,63,94,0.25)] group-hover/bar:bg-rose-950/70 transition-all">
+                          <div className="w-full h-12 rounded-t-xl bg-rose-950/40 border border-dashed border-rose-500/60 flex flex-col items-center justify-center group-hover/bar:bg-rose-950/70 transition-all">
                             <span className="text-[12px] font-black text-rose-400 leading-none">✕</span>
                             <span className="text-[7.5px] font-mono font-extrabold text-rose-400/90 tracking-tight mt-0.5 uppercase">MISSED</span>
                           </div>
@@ -808,8 +808,8 @@ export function ConsistencyHeatmap() {
                             transition={{ duration: 0.6, ease: "easeOut" }}
                             className={`w-full rounded-t-xl transition-all ${
                               item.hours >= 4
-                                ? "bg-gradient-to-t from-emerald-500 to-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.5)] border-t border-emerald-200"
-                                : "bg-slate-800 group-hover/bar:bg-emerald-500/50 border-t border-white/10"
+                                ? "bg-gradient-to-t from-emerald-500 to-emerald-300 border-t border-emerald-200"
+                                : "bg-slate-800 group-hover/bar:bg-emerald-500/50 border-t border-white/[0.06]"
                             }`}
                           />
                         )}
@@ -849,7 +849,7 @@ export function ConsistencyHeatmap() {
                     whileHover={{ scale: 1.15 }}
                     className={`h-9 rounded-lg border flex flex-col items-center justify-center text-[10px] font-mono cursor-pointer transition-all ${
                       cell.isMissed
-                        ? "bg-rose-950/60 border-rose-600/70 text-rose-400 font-bold shadow-[0_0_10px_rgba(244,63,94,0.25)] hover:border-rose-400 relative"
+                        ? "bg-rose-950/60 border-rose-600/70 text-rose-400 font-bold hover:border-rose-400 relative"
                         : getHeatmapColor(cell.intensity)
                     }`}
                     title={
@@ -893,7 +893,7 @@ export function ConsistencyHeatmap() {
         </div>
 
         {/* Insights Banner */}
-        <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-slate-300">
             {missedDaysCount === 0 ? (
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />

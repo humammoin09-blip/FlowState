@@ -84,7 +84,7 @@ export default function HowToFocusOnStudiesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Article Schema for SEO */}
       <script
         type="application/ld+json"
@@ -98,14 +98,14 @@ export default function HowToFocusOnStudiesPage() {
       </div>
 
       {/* Top Header */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-slate-100 hover:text-white transition group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px]">
+              <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
               </div>
             </div>
@@ -117,7 +117,7 @@ export default function HowToFocusOnStudiesPage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 hover:border-emerald-500/30 transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/[0.06] hover:border-emerald-500/30 transition shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
@@ -149,7 +149,7 @@ export default function HowToFocusOnStudiesPage() {
             </h1>
 
             {/* Emotional Intro Section */}
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-8 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-4">
               <p>
                 It is 6:30 PM. Your textbook is open on your desk, your assignment deadline is seventy-two hours away, and the weight of your entire semester syllabus is sitting square on your shoulders. You sat down with full determination to crush four hours of uninterrupted study.
               </p>
@@ -159,7 +159,7 @@ export default function HowToFocusOnStudiesPage() {
               <p className="text-slate-400 text-sm sm:text-base">
                 An hour slips away in a blur of YouTube videos, Instagram Reels, and random tabs. As midnight approaches, the panic turns inward into shame: <em>&ldquo;Why can&apos;t I just focus? Padhai mein mann kaise lagaye? Why does everyone else seem so disciplined while I keep sabotaging myself?&rdquo;</em>
               </p>
-              <p className="text-emerald-300 font-medium text-sm sm:text-base border-t border-white/10 pt-3">
+              <p className="text-emerald-300 font-medium text-sm sm:text-base border-t border-white/[0.06] pt-3">
                 Here is the truth you need to hear: You are not defective, lazy, or broken. You are simply trying to fight an industrial dopamine casino using an emotional emotion called &ldquo;motivation&rdquo;—and motivation was never built to win that war.
               </p>
             </div>
@@ -192,7 +192,7 @@ export default function HowToFocusOnStudiesPage() {
 
           {/* Section: Motivation vs Discipline */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2">
                 <Flame className="w-6 h-6 text-rose-400" />
                 Why Does Relying on Motivation Fail When Studying for Exams?
@@ -240,14 +240,14 @@ export default function HowToFocusOnStudiesPage() {
               </div>
             </div>
 
-            <div className="bg-slate-900/30 border border-white/10 rounded-xl p-5 text-sm text-slate-300 leading-relaxed">
+            <div className="bg-slate-900/30 border border-white/[0.06] rounded-xl p-5 text-sm text-slate-300 leading-relaxed">
               <strong className="text-white">Key Takeaway:</strong> Stop waiting to &ldquo;feel motivated&rdquo; before starting your study session. Action creates momentum, not the other way around. Once you eliminate friction and start the first 5 minutes, motivation follows in your wake.
             </div>
           </section>
 
           {/* The 3-Step Framework */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2">
                 <Target className="w-6 h-6 text-emerald-400" />
                 What Is the 3-Step Framework for Unbreakable Study Focus?
@@ -266,7 +266,7 @@ export default function HowToFocusOnStudiesPage() {
 
             <div className="space-y-6">
               {/* Step 1: Environment */}
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold shrink-0 mt-0.5">
                     1
@@ -287,7 +287,7 @@ export default function HowToFocusOnStudiesPage() {
               </div>
 
               {/* Step 2: Friction */}
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-bold shrink-0 mt-0.5">
                     2
@@ -308,7 +308,7 @@ export default function HowToFocusOnStudiesPage() {
               </div>
 
               {/* Step 3: Hard Accountability */}
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0 mt-0.5">
                     3
@@ -353,7 +353,7 @@ export default function HowToFocusOnStudiesPage() {
             </p>
 
             <div className="grid gap-4">
-              <div className="bg-slate-950/50 border border-white/10 rounded-xl p-5 flex items-start gap-4">
+              <div className="bg-zinc-950/50 border border-white/[0.06] rounded-xl p-5 flex items-start gap-4">
                 <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 font-bold text-sm">
                   1
                 </div>
@@ -367,7 +367,7 @@ export default function HowToFocusOnStudiesPage() {
                 </div>
               </div>
 
-              <div className="bg-slate-950/50 border border-white/10 rounded-xl p-5 flex items-start gap-4">
+              <div className="bg-zinc-950/50 border border-white/[0.06] rounded-xl p-5 flex items-start gap-4">
                 <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0 font-bold text-sm">
                   2
                 </div>
@@ -381,7 +381,7 @@ export default function HowToFocusOnStudiesPage() {
                 </div>
               </div>
 
-              <div className="bg-slate-950/50 border border-white/10 rounded-xl p-5 flex items-start gap-4">
+              <div className="bg-zinc-950/50 border border-white/[0.06] rounded-xl p-5 flex items-start gap-4">
                 <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 font-bold text-sm">
                   3
                 </div>
@@ -408,7 +408,7 @@ export default function HowToFocusOnStudiesPage() {
           </section>
 
           {/* Practical 90-Minute Study Protocol */}
-          <section className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-4">
+          <section className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-4">
             <h3 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
               <Compass className="w-5 h-5 text-indigo-400" />
               The 90-Minute Focus Protocol (Try This Tonight)
@@ -429,7 +429,7 @@ export default function HowToFocusOnStudiesPage() {
           </section>
 
           {/* CTA Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10">
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 space-y-6 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
@@ -463,7 +463,7 @@ export default function HowToFocusOnStudiesPage() {
 
                 <Link
                   href="/"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 hover:border-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/[0.06] hover:border-white/20 transition-colors"
                 >
                   <ArrowRight className="w-4 h-4 text-emerald-400" />
                   <span>Explore Features</span>

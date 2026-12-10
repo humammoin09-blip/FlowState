@@ -52,7 +52,7 @@ export function DashboardShell({ children, onStartFocus }: DashboardShellProps) 
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="absolute right-3 top-4 z-10 grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-zinc-300"
+                className="absolute right-3 top-4 z-10 grid h-8 w-8 place-items-center rounded-lg border border-white/[0.06] text-zinc-300"
                 aria-label="Close navigation"
               >
                 <IconClose className="h-4 w-4" />

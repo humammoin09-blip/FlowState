@@ -1,22 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #030712;
-  --background-soft: #0b1220;
-  --panel: rgba(15, 23, 42, 0.82);
-  --panel-strong: rgba(15, 23, 42, 0.96);
-  --panel-muted: rgba(17, 24, 39, 0.92);
-  --surface: #0f172a;
-  --surface-soft: #111827;
-  --line: rgba(148, 163, 184, 0.16);
-  --line-strong: rgba(148, 163, 184, 0.24);
+  --background: #09090b;
+  --background-soft: #18181b;
+  --panel: rgba(24, 24, 27, 0.5);
+  --panel-strong: rgba(24, 24, 27, 0.9);
+  --panel-muted: rgba(24, 24, 27, 0.75);
+  --surface: #18181b;
+  --surface-soft: #27272a;
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.12);
   --text: #f8fafc;
   --text-soft: #cbd5e1;
   --muted: #94a3b8;
   --cyan: #67e8f9;
   --teal: #5eead4;
   --emerald: #34d399;
-  --shadow-soft: 0 18px 48px rgba(2, 6, 23, 0.42);
 }
 
 html {
@@ -68,15 +67,14 @@ select {
 }
 
 .glass-panel {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(24, 24, 27, 0.5);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 .soft-surface {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.72));
+  background: rgba(24, 24, 27, 0.5);
   border: 1px solid var(--line);
 }
 
