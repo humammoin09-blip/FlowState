@@ -4,9 +4,13 @@ import { supabase } from "@/lib/supabase";
 
 export const STORAGE_KEY_EXTENSION_INSTALLED = "flowstate_extension_installed";
 
+export const CHROME_EXTENSION_ID = "pfogmdmeecmebledgboclipombjdneip";
+export const EDGE_EXTENSION_ID = "ofphnidnpdfbfkgakpgfbjogolfebac";
+
 // In-memory state strictly defaults to false (Inactive) on app mount
 let _isExtensionActive = false;
 let _hasPongBeenReceived = false;
+let _isResourceDetected = false;
 let _pingTimeoutId: NodeJS.Timeout | null = null;
 let _probeIntervalId: NodeJS.Timeout | null = null;
 let _hasInitialized = false;
@@ -33,12 +37,73 @@ function hasDomExtensionFlag(): boolean {
   }
 }
 
+function tryLoadExtensionImage(url: string): Promise<boolean> {
+  if (typeof window === "undefined" || typeof Image === "undefined") {
+    return Promise.resolve(false);
+  }
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    let settled = false;
+
+    const finish = (result: boolean) => {
+      if (settled) return;
+      settled = true;
+      img.onload = null;
+      img.onerror = null;
+      clearTimeout(timeoutId);
+      resolve(result);
+    };
+
+    const timeoutId = setTimeout(() => finish(false), 2000);
+    img.onload = () => finish(true);
+    img.onerror = () => finish(false);
+    img.src = url;
+  });
+}
+
 /**
- * Returns whether the FlowState Blocker extension is currently active and confirmed via ping/pong
- * or via the DOM attribute injected by extension content.js.
+ * Attempts to detect the extension purely from the web app by loading icon.png
+ * from the published Chrome or Edge extension IDs via a hidden Image object.
+ */
+export async function checkExtensionByResource(): Promise<boolean> {
+  if (typeof window === "undefined") return false;
+
+  const chromeUrl = `chrome-extension://${CHROME_EXTENSION_ID}/icon.png`;
+  const edgeUrl = `chrome-extension://${EDGE_EXTENSION_ID}/icon.png`;
+
+  const detected =
+    (await tryLoadExtensionImage(chromeUrl)) ||
+    (await tryLoadExtensionImage(edgeUrl));
+
+  _isResourceDetected = detected;
+
+  if (detected) {
+    const wasActive = _isExtensionActive;
+    _isExtensionActive = true;
+    if (!wasActive) {
+      notifySubscribers();
+    }
+  } else if (!_hasPongBeenReceived && !hasDomExtensionFlag()) {
+    const wasActive = _isExtensionActive;
+    _isExtensionActive = false;
+    if (wasActive) {
+      notifySubscribers();
+    }
+  }
+
+  return detected;
+}
+
+/**
+ * Returns whether the FlowState Blocker extension is currently active and confirmed via ping/pong,
+ * the DOM attribute injected by extension content.js, or resource-based detection.
  */
 export function isExtensionInstalled(): boolean {
-  if (_isExtensionActive) return true;
+  if (_isExtensionActive || _isResourceDetected) {
+    _isExtensionActive = true;
+    return true;
+  }
   if (hasDomExtensionFlag()) {
     _isExtensionActive = true;
     return true;
@@ -56,6 +121,7 @@ export function resetExtensionState(): void {
   }
 
   _hasPongBeenReceived = false;
+  _isResourceDetected = false;
   const wasActive = _isExtensionActive;
   _isExtensionActive = false;
 
@@ -102,11 +168,14 @@ export function pingExtension(): void {
     console.warn("Notice: Extension ping postMessage error:", err);
   }
 
+  // Also probe via extension web-accessible resource (works even without content script injection)
+  void checkExtensionByResource();
+
   // 1.5-second verification window
   _pingTimeoutId = setTimeout(() => {
     _pingTimeoutId = null;
 
-    if (!_hasPongBeenReceived && !hasDomExtensionFlag()) {
+    if (!_hasPongBeenReceived && !hasDomExtensionFlag() && !_isResourceDetected) {
       const wasActive = _isExtensionActive;
       _isExtensionActive = false;
 

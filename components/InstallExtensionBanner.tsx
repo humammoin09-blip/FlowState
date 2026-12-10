@@ -6,6 +6,7 @@ import { ExternalLink, Download, X, ShieldAlert, Sparkles } from "lucide-react";
 import { InstallGuideModal } from "./InstallGuideModal";
 import {
   isExtensionInstalled,
+  checkExtensionByResource,
   STORAGE_KEY_EXTENSION_INSTALLED,
   pingExtension,
   subscribeToExtension,
@@ -14,6 +15,7 @@ import {
 
 export {
   isExtensionInstalled,
+  checkExtensionByResource,
   STORAGE_KEY_EXTENSION_INSTALLED,
   pingExtension,
   subscribeToExtension,
@@ -47,6 +49,7 @@ export function InstallExtensionBanner({ className = "" }: InstallExtensionBanne
     if (typeof window !== "undefined") {
       const dismissed = localStorage.getItem(STORAGE_KEY_BANNER_DISMISSED) === "true";
       if (dismissed) setIsDismissed(true);
+      void checkExtensionByResource();
     }
   }, []);
 

@@ -8,6 +8,7 @@ import {
   EDGE_STORE_URL,
   STORAGE_KEY_EXTENSION_INSTALLED,
   isExtensionInstalled,
+  checkExtensionByResource,
 } from "./InstallExtensionBanner";
 
 interface ExtensionRequiredModalProps {
@@ -119,7 +120,22 @@ export function ExtensionRequiredModal({
       );
     } catch {}
 
+    // Resource-based fallback probe (works even when content script does not inject)
+    let cancelled = false;
+    void checkExtensionByResource().then((found) => {
+      if (cancelled || !found) return;
+      detectedRef.current = true;
+      if (!isCheckingRef.current) {
+        setVerified(true);
+        autoCloseTimeoutRef.current = setTimeout(() => {
+          if (onSuccess) onSuccess();
+          onClose();
+        }, 400);
+      }
+    });
+
     return () => {
+      cancelled = true;
       window.removeEventListener("message", handleMessage);
       if (autoCloseTimeoutRef.current) clearTimeout(autoCloseTimeoutRef.current);
     };
@@ -151,8 +167,13 @@ export function ExtensionRequiredModal({
       } catch {}
     };
 
-    // Ping immediately and repeatedly during the 2-second check
+    // Ping immediately and repeatedly during the 2-second check, and probe via extension resource
     ping();
+    void checkExtensionByResource().then((found) => {
+      if (found) {
+        detectedRef.current = true;
+      }
+    });
     pingIntervalRef.current = setInterval(ping, 400);
 
     // Show loading spinner for 2 seconds
