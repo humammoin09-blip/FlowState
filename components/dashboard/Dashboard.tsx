@@ -36,7 +36,7 @@ export function Dashboard() {
             </p>
           </div>
           <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-right backdrop-blur-md">
-            <p className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Next peak</p>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Next peak</p>
             <p className="font-mono text-lg text-emerald-300">17:40 – 18:10</p>
           </div>
         </motion.div>

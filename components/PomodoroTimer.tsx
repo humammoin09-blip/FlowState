@@ -2065,11 +2065,8 @@ export function PomodoroTimer({
             </div>
             <div>
               <h2 className="text-sm font-bold text-slate-100 tracking-wide">
-                Focus Engine
+                Timer
               </h2>
-              <p className="text-[11px] text-slate-400">
-                Pomodoro Cycle 3/4
-              </p>
             </div>
           </div>
 
@@ -2145,7 +2142,6 @@ export function PomodoroTimer({
                 title="Customize Focus Duration"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span className="text-[10px] font-mono">{customFocusMins}m</span>
               </button>
             )}
 
@@ -2153,7 +2149,7 @@ export function PomodoroTimer({
               className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${modeColors[mode].badge}`}
             >
               {mode === "focus"
-                ? `Deep Work (${customFocusMins}m)`
+                ? "Deep Work"
                 : mode === "shortBreak"
                 ? "Short Rest"
                 : "Long Recovery"}

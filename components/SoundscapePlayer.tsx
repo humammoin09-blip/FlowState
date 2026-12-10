@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { Volume2, VolumeX, Music, CloudRain, Flame, Radio } from "lucide-react";
+import { Volume2, VolumeX, Music, CloudRain, Flame, Radio, Play, Pause } from "lucide-react";
 
 export const SOUND_CHANGE_EVENT = "flowstate_sound_change";
 
-export default function SoundscapePlayer() {
+interface SoundscapePlayerProps {
+  compact?: boolean;
+}
+
+export default function SoundscapePlayer({ compact = false }: SoundscapePlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSound, setCurrentSound] = useState<string>("Rain");
   
@@ -124,6 +128,37 @@ export default function SoundscapePlayer() {
       }
     }
   }, []);
+
+  if (compact) {
+    const displaySound = currentSound === "Silent" ? "Rain" : currentSound;
+    return (
+      <div className="flex h-8 items-center justify-between rounded-md px-2 text-[13px] text-zinc-400">
+        {activeYtId && isPlaying && (
+          <iframe
+            src={`https://www.youtube.com/embed/${activeYtId}?autoplay=1&loop=1&playlist=${activeYtId}`}
+            allow="autoplay"
+            className="hidden"
+          />
+        )}
+        <div className="flex items-center gap-2 min-w-0">
+          {isPlaying ? (
+            <Volume2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          ) : (
+            <VolumeX className="h-4 w-4 shrink-0 text-zinc-400" />
+          )}
+          <span className="truncate font-medium text-zinc-300">{displaySound}</span>
+        </div>
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? "Pause soundscape" : "Play soundscape"}
+          className="flex h-6 w-6 items-center justify-center rounded text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100 transition-colors cursor-pointer"
+        >
+          {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-neutral-900/90 border border-neutral-800/80 rounded-xl p-2.5 space-y-2 text-white shadow-lg">

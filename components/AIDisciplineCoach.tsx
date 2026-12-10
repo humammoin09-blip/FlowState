@@ -198,14 +198,14 @@ export function AIDisciplineCoach({
         )}
       </div>
 
-      {/* Primary Action Button */}
+      {/* Secondary Ghost Action Button */}
       {onStartFocusSession && (
         <button
           type="button"
           onClick={onStartFocusSession}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition-colors cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-medium border border-white/15 bg-transparent hover:bg-white/[0.06] text-zinc-200 transition-colors cursor-pointer"
         >
-          <Play className="w-3.5 h-3.5 fill-current" />
+          <Play className="w-3.5 h-3.5" />
           <span>Start {sessionMins}m block</span>
         </button>
       )}

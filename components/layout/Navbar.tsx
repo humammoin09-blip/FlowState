@@ -46,21 +46,21 @@ export function Navbar({ onMenuClick, onStartFocus }: NavbarProps) {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
             <p className="text-sm font-medium text-zinc-100">Live · In Flow</p>
-            <span className="hidden font-mono text-xs text-zinc-500 sm:inline">
+            <span className="hidden font-mono text-xs text-zinc-400 sm:inline">
               {formatClock(now)}
             </span>
           </div>
-          <p className="truncate text-xs text-zinc-500">Session synced · 3 teammates online</p>
+          <p className="truncate text-xs text-zinc-400">Session synced · 3 teammates online</p>
         </div>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
         <label className="relative hidden md:block">
-          <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
             type="search"
             placeholder="Jump to a task…"
-            className="h-10 w-56 rounded-xl border border-white/8 bg-white/[0.04] pl-9 pr-3 text-sm text-zinc-200 outline-none placeholder:text-zinc-500 focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/15"
+            className="h-10 w-56 rounded-xl border border-white/8 bg-white/[0.04] pl-9 pr-3 text-sm text-zinc-200 outline-none placeholder:text-zinc-400 focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/15"
           />
         </label>
 

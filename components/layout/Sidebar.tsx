@@ -27,7 +27,7 @@ export function Sidebar({ activeId, onNavigate, collapsed = false }: SidebarProp
         {!collapsed && (
           <div>
             <p className="text-sm font-semibold tracking-tight text-zinc-50">FlowState</p>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">Deep work OS</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-400">Deep work OS</p>
           </div>
         )}
       </div>
@@ -74,7 +74,7 @@ export function Sidebar({ activeId, onNavigate, collapsed = false }: SidebarProp
           collapsed ? "text-center" : ""
         }`}
       >
-        <p className={`text-[10px] uppercase tracking-[0.16em] text-zinc-500 ${collapsed ? "hidden" : ""}`}>
+        <p className={`text-[10px] uppercase tracking-[0.16em] text-zinc-400 ${collapsed ? "hidden" : ""}`}>
           Daily energy
         </p>
         <div className={`mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-800 ${collapsed ? "mt-0" : ""}`}>

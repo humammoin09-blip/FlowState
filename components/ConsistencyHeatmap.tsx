@@ -467,7 +467,7 @@ export function ConsistencyHeatmap() {
         <div className="absolute top-0 right-0 w-80 h-full bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none" />
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <BarChart3 className="w-6 h-6 text-emerald-400" /> Performance Analytics Hub
+            <BarChart3 className="w-6 h-6 text-emerald-400" /> Analytics
           </h1>
           <p className="text-sm text-slate-400 mt-1">
             Real-time calculations of your focus output, consistency score, and execution velocity.
