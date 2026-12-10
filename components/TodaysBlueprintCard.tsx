@@ -184,7 +184,7 @@ export function TodaysBlueprintCard({ onEditBlueprint }: TodaysBlueprintCardProp
         {/* Left Section: Icon, Badge, Goal & Allowed Domains */}
         <div className="space-y-3 flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
               <span>Today&apos;s Focus Blueprint</span>
             </span>
@@ -220,7 +220,7 @@ export function TodaysBlueprintCard({ onEditBlueprint }: TodaysBlueprintCardProp
                   domains.map((domain, i) => (
                     <span
                       key={`${domain}-${i}`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/80 border border-white/10 text-xs font-mono font-medium text-slate-200 hover:border-emerald-500/40 transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-950/80 border border-white/[0.06] text-xs font-mono font-medium text-slate-200 hover:border-emerald-500/40 transition-colors shadow-sm"
                     >
                       {getDomainIcon(domain)}
                       <span>{domain}</span>

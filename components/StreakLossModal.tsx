@@ -102,7 +102,7 @@ export function StreakLossModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-950/85 backdrop-blur-md"
+          className="fixed inset-0 bg-zinc-950/85 backdrop-blur-md"
         />
 
         {/* Modal Container */}
@@ -133,7 +133,7 @@ export function StreakLossModal({
                 <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shadow-inner">
                   <ShieldAlert className="w-8 h-8 text-rose-500" />
                 </div>
-                <div className="absolute -bottom-1 -right-1 p-1 bg-slate-950 rounded-full">
+                <div className="absolute -bottom-1 -right-1 p-1 bg-zinc-950 rounded-full">
                   <HeartCrack className="w-4 h-4 text-rose-400" />
                 </div>
               </div>
@@ -198,7 +198,7 @@ export function StreakLossModal({
                 )}
               </motion.div>
             ) : streakSaverCooldownDays > 0 ? (
-              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 flex items-center justify-between gap-2">
+              <div className="p-3 rounded-xl bg-zinc-950/60 border border-slate-800 text-xs text-slate-400 flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-slate-400">
                   <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
                   Monthly Streak Saver: Cooldown Active
@@ -210,7 +210,7 @@ export function StreakLossModal({
             ) : null}
 
             {/* Psychological Quote Card */}
-            <div className="relative rounded-2xl bg-slate-950/80 border border-slate-800/90 p-5 sm:p-6 space-y-4">
+            <div className="relative rounded-2xl bg-zinc-950/80 border border-slate-800/90 p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span className="flex items-center gap-1.5 font-semibold text-rose-400">
                   <Quote className="w-3.5 h-3.5" />

@@ -11,10 +11,8 @@ import {
   Zap,
   Target,
   RefreshCw,
-  Bell,
   Play,
   Quote,
-  CheckCircle2,
   Skull,
   Swords,
 } from "lucide-react";
@@ -22,7 +20,6 @@ import {
   DisciplineAssessment,
   fetchDisciplineCoaching,
 } from "@/lib/discipline-service";
-import { sendTestStreakAlert } from "@/lib/streak-protection";
 
 interface AIDisciplineCoachProps {
   focusHours: number;
@@ -51,7 +48,6 @@ export function AIDisciplineCoach({
   const [assessment, setAssessment] = useState<DisciplineAssessment | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [lastRefreshed, setLastRefreshed] = useState<string | null>(null);
-  const [notificationTestSent, setNotificationTestSent] = useState<boolean>(false);
 
   // Auto-fetch or refresh assessment when metrics or tone change
   const loadAssessment = async (selectedTone = tone) => {
@@ -85,14 +81,6 @@ export function AIDisciplineCoach({
     loadAssessment(newTone);
   };
 
-  const handleTestNotification = () => {
-    const success = sendTestStreakAlert({ streakDays, focusHours });
-    if (success) {
-      setNotificationTestSent(true);
-      setTimeout(() => setNotificationTestSent(false), 4000);
-    }
-  };
-
   const completionPercent = dailyGoal > 0 ? Math.min(100, Math.round((focusHours / dailyGoal) * 100)) : 0;
   const taskRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
@@ -104,35 +92,35 @@ export function AIDisciplineCoach({
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 border border-rose-500/40 text-rose-400">
             <Skull className="w-3.5 h-3.5 text-rose-400" />
-            CRITICAL DRIFT - ZERO FOCUS
+            Critical drift - zero focus
           </span>
         );
       case "BEHIND_SCHEDULE":
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 border border-amber-500/40 text-amber-400">
             <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-            BEHIND DAILY TARGET
+            Behind daily target
           </span>
         );
       case "ON_TRACK":
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 border border-indigo-500/40 text-indigo-400">
             <Zap className="w-3.5 h-3.5 text-indigo-400" />
-            MOMENTUM BUILDING
+            Momentum building
           </span>
         );
       case "AHEAD_OF_SCHEDULE":
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            TARGET EXECUTED
+            Target executed
           </span>
         );
     }
   };
 
   return (
-    <div className="relative rounded-2xl bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-slate-950/95 border border-indigo-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-xl hover:border-indigo-500/35 transition-colors duration-300">
+    <div className="relative rounded-2xl bg-zinc-900/50 border border-white/[0.06] overflow-hidden backdrop-blur-xl hover:border-indigo-500/35 transition-colors duration-300">
       {/* Ambient Glow Accent */}
       <div className="absolute top-0 right-1/4 w-72 h-28 bg-indigo-500/10 blur-3xl pointer-events-none" />
 
@@ -166,7 +154,7 @@ export function AIDisciplineCoach({
 
           {/* Action & Tone Controls */}
           <div className="flex items-center flex-wrap gap-2">
-            <div className="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 flex-wrap">
+            <div className="flex items-center bg-zinc-950/80 p-1 rounded-xl border border-slate-800 flex-wrap">
               <button
                 type="button"
                 onClick={() => handleToneChange("reality-check")}
@@ -215,12 +203,12 @@ export function AIDisciplineCoach({
         </div>
 
         {/* Live Metrics Accountability Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 bg-slate-950/50 p-2.5 sm:p-3.5 rounded-xl border border-slate-800/80">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 bg-zinc-950/50 p-2.5 sm:p-3.5 rounded-xl border border-white/[0.06]">
           <div>
-            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-              Focus vs Target
+            <div className="text-[11px] font-medium text-slate-400">
+              Focus vs target
             </div>
-            <div className="text-sm font-bold text-slate-100 flex items-center gap-1.5 mt-0.5">
+            <div className="text-sm font-bold tabular-nums tracking-tight text-slate-100 flex items-center gap-1.5 mt-0.5">
               <span>{focusHours.toFixed(1)}h</span>
               <span className="text-slate-500 text-xs">/ {dailyGoal}h</span>
               <span className={`text-[11px] font-semibold ${completionPercent >= 100 ? "text-emerald-400" : "text-amber-400"}`}>
@@ -230,10 +218,10 @@ export function AIDisciplineCoach({
           </div>
 
           <div>
-            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-              Active Streak
+            <div className="text-[11px] font-medium text-slate-400">
+              Active streak
             </div>
-            <div className={`text-sm font-bold flex items-center gap-1.5 mt-0.5 ${
+            <div className={`text-sm font-bold tabular-nums tracking-tight flex items-center gap-1.5 mt-0.5 ${
               isStreakBroken ? "text-rose-400" : streakDays > 0 ? "text-emerald-400" : "text-amber-400"
             }`}>
               <Flame className={`w-3.5 h-3.5 ${
@@ -244,10 +232,10 @@ export function AIDisciplineCoach({
           </div>
 
           <div>
-            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-              Task Completion
+            <div className="text-[11px] font-medium text-slate-400">
+              Task completion
             </div>
-            <div className="text-sm font-bold text-indigo-300 flex items-center gap-1.5 mt-0.5">
+            <div className="text-sm font-bold tabular-nums tracking-tight text-indigo-300 flex items-center gap-1.5 mt-0.5">
               <Target className="w-3.5 h-3.5 text-indigo-400" />
               <span>{completedTasks}/{totalTasks}</span>
               <span className="text-slate-500 text-xs">({taskRate}%)</span>
@@ -255,10 +243,10 @@ export function AIDisciplineCoach({
           </div>
 
           <div>
-            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-              Discipline Score
+            <div className="text-[11px] font-medium text-slate-400">
+              Discipline score
             </div>
-            <div className="text-sm font-bold text-white flex items-center gap-1.5 mt-0.5">
+            <div className="text-sm font-bold tabular-nums tracking-tight text-white flex items-center gap-1.5 mt-0.5">
               <span
                 className={`inline-block w-2 h-2 rounded-full ${
                   (assessment?.disciplineScore || 0) > 75
@@ -274,12 +262,12 @@ export function AIDisciplineCoach({
         </div>
 
         {/* AI Coaching Output Box */}
-        <div className="relative rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 sm:p-5 space-y-3 sm:space-y-4">
+        <div className="relative rounded-xl bg-zinc-900/50 border border-white/[0.06] p-3.5 sm:p-5 space-y-3 sm:space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {getVerdictBadge()}
               {lastRefreshed && (
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] text-slate-500 tabular-nums tracking-tight">
                   Evaluated at {lastRefreshed}
                 </span>
               )}
@@ -287,16 +275,6 @@ export function AIDisciplineCoach({
 
             {/* Quick action buttons */}
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleTestNotification}
-                className="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 transition-all cursor-pointer"
-                title="Test strategic evening streak protection notification"
-              >
-                <Bell className="w-3 h-3 text-amber-400" />
-                {notificationTestSent ? "Alert Sent! ✓" : "Test Streak Shield"}
-              </button>
-
               {onOpenStreakLossModal && (
                 <button
                   type="button"

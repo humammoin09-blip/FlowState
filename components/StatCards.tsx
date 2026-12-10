@@ -6,6 +6,7 @@ import { Flame, Target, CheckCircle2, HeartCrack, ShieldCheck } from "lucide-rea
 
 type StatCardsProps = {
   totalFocusHours: number;
+  weeklyFocusHours?: number;
   streakDays: number;
   completedTasks: number;
   totalTasks: number;
@@ -20,6 +21,7 @@ type StatCardsProps = {
 
 export function StatCards({
   totalFocusHours,
+  weeklyFocusHours,
   streakDays,
   completedTasks,
   totalTasks,
@@ -33,26 +35,25 @@ export function StatCards({
 }: StatCardsProps) {
   if (loading) {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50">
         {[1, 2, 3].map((idx) => (
-          <div
-            key={idx}
-            className="animate-pulse rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5"
-          >
+          <div key={idx} className="animate-pulse p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between">
-              <div className="h-3 w-24 rounded-full bg-slate-800" />
-              <div className="h-6 w-20 rounded-full bg-slate-800" />
+              <div className="h-3 w-24 rounded-full bg-zinc-800" />
+              <div className="h-6 w-20 rounded-full bg-zinc-800" />
             </div>
-            <div className="h-8 w-20 rounded-xl bg-slate-800" />
-            <div className="mt-4 h-2 w-full rounded-full bg-slate-800" />
-            <div className="mt-2 h-3 w-32 rounded-full bg-slate-800" />
+            <div className="h-8 w-20 rounded-xl bg-zinc-800" />
+            <div className="mt-4 h-2 w-full rounded-full bg-zinc-800" />
+            <div className="mt-2 h-3 w-32 rounded-full bg-zinc-800" />
           </div>
         ))}
       </div>
     );
   }
 
-  const completionPercentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+  const weekGoalHours = 30;
+  const weekHours = weeklyFocusHours ?? totalFocusHours;
+  const weekProgressPercent = Math.min(100, Math.round((weekHours / weekGoalHours) * 100));
   const focusGoalPercent = dailyGoalHours > 0 ? Math.min(100, Math.round((totalFocusHours / dailyGoalHours) * 100)) : 0;
 
   const shakeAnimation = isStreakBroken
@@ -63,27 +64,29 @@ export function StatCards({
     : { x: 0 };
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-[0_18px_40px_rgba(2,6,23,0.2)] sm:p-5">
+    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50">
+      <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
             <span className="flex h-7 w-7 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300">
               <Target className="h-3.5 w-3.5" />
             </span>
-            Today&apos;s Focus
+            Today&apos;s focus
           </div>
-          <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+          <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium tabular-nums tracking-tight text-emerald-300">
             {dailyGoalHours}.0h target
           </span>
         </div>
 
         <div className="mt-5 flex items-end gap-2">
-          <span className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{totalFocusHours.toFixed(1)}</span>
+          <span className="text-3xl font-semibold tabular-nums tracking-tight text-white sm:text-4xl">
+            {totalFocusHours.toFixed(1)}
+          </span>
           <span className="pb-1 text-sm text-slate-400">hrs</span>
         </div>
 
         <div className="mt-5 space-y-2">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${focusGoalPercent}%` }}
@@ -92,7 +95,7 @@ export function StatCards({
             />
           </div>
           <div className="flex items-center justify-between text-[11px] text-slate-400">
-            <span>{focusGoalPercent}% of target</span>
+            <span className="tabular-nums tracking-tight">{focusGoalPercent}% of target</span>
             <span className="font-medium text-emerald-300">{totalFocusHours > 0 ? "On track" : "Ready"}</span>
           </div>
         </div>
@@ -100,16 +103,16 @@ export function StatCards({
 
       <motion.div
         animate={shakeAnimation}
-        className={`rounded-2xl border p-4 shadow-[0_18px_40px_rgba(2,6,23,0.2)] sm:p-5 ${
+        className={`p-4 sm:p-5 ${
           isStreakBroken
-            ? "border-rose-500/20 bg-rose-500/5"
+            ? "bg-rose-500/[0.04]"
             : streakDays > 0
-              ? "border-emerald-500/20 bg-emerald-500/5"
-              : "border-slate-800 bg-slate-900/80"
+              ? "bg-emerald-500/[0.03]"
+              : ""
         }`}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-xl border ${
                 isStreakBroken
@@ -121,7 +124,7 @@ export function StatCards({
             >
               {isStreakBroken ? <HeartCrack className="h-3.5 w-3.5" /> : <Flame className="h-3.5 w-3.5" />}
             </span>
-            Active Streak
+            Active streak
           </div>
 
           {isStreakBroken ? (
@@ -136,7 +139,7 @@ export function StatCards({
               Active
             </span>
           ) : (
-            <span className="rounded-full border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+            <span className="rounded-full border border-white/[0.06] bg-zinc-800 px-2 py-0.5 text-[10px] font-medium text-slate-300">
               Start
             </span>
           )}
@@ -164,10 +167,12 @@ export function StatCards({
         ) : streakDays > 0 ? (
           <div className="mt-5 space-y-3">
             <div className="flex items-end gap-2">
-              <span className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{streakDays}</span>
+              <span className="text-3xl font-semibold tabular-nums tracking-tight text-white sm:text-4xl">
+                {streakDays}
+              </span>
               <span className="pb-1 text-sm font-medium text-emerald-300">days</span>
             </div>
-            <div className="flex items-center justify-between border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between border-t border-white/[0.06] pt-3 text-[11px] text-slate-400">
               <span className="text-emerald-300">Daily momentum alive</span>
               <span>Keep it rolling</span>
             </div>
@@ -175,43 +180,47 @@ export function StatCards({
         ) : (
           <div className="mt-5 space-y-3">
             <div className="text-2xl font-semibold text-slate-100">Start today</div>
-            <p className="border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+            <p className="border-t border-white/[0.06] pt-3 text-[11px] text-slate-400">
               Complete 1 session (10m+) to begin your streak
             </p>
           </div>
         )}
       </motion.div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-[0_18px_40px_rgba(2,6,23,0.2)] sm:p-5">
+      <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
             <span className="flex h-7 w-7 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300">
               <CheckCircle2 className="h-3.5 w-3.5" />
             </span>
-            Task Completion
+            Week progress
           </div>
-          <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-medium text-cyan-300">
-            {completedTasks}/{totalTasks} done
+          <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-medium tabular-nums tracking-tight text-cyan-300">
+            {weekGoalHours}h goal
           </span>
         </div>
 
         <div className="mt-5 flex items-end gap-2">
-          <span className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{completionPercentage}%</span>
-          <span className="pb-1 text-sm text-slate-400">rate</span>
+          <span className="text-3xl font-semibold tabular-nums tracking-tight text-white sm:text-4xl">
+            {weekHours.toFixed(1)}
+          </span>
+          <span className="pb-1 text-sm text-slate-400">/ {weekGoalHours}h</span>
         </div>
 
         <div className="mt-5 space-y-2">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
             <motion.div
               initial={{ width: 0 }}
-              animate={{ width: `${completionPercentage}%` }}
+              animate={{ width: `${weekProgressPercent}%` }}
               transition={{ duration: 0.7, ease: "easeOut" }}
               className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400"
             />
           </div>
           <div className="flex items-center justify-between text-[11px] text-slate-400">
-            <span>{completedTasks} completed</span>
-            <span className="font-medium text-cyan-300">{totalTasks - completedTasks} left</span>
+            <span className="tabular-nums tracking-tight">{weekProgressPercent}% of goal</span>
+            <span className="font-medium tabular-nums tracking-tight text-cyan-300">
+              {Math.max(0, weekGoalHours - weekHours).toFixed(1)}h left
+            </span>
           </div>
         </div>
       </div>

@@ -56,7 +56,7 @@ export function Sidebar({ activeId, onNavigate, collapsed = false }: SidebarProp
               {active && (
                 <motion.span
                   layoutId="nav-glow"
-                  className="absolute inset-0 rounded-xl ring-1 ring-emerald-400/30 shadow-[0_0_24px_rgba(52,211,153,0.12)]"
+                  className="absolute inset-0 rounded-xl ring-1 ring-emerald-400/30"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -78,7 +78,7 @@ export function Sidebar({ activeId, onNavigate, collapsed = false }: SidebarProp
           Daily energy
         </p>
         <div className={`mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-800 ${collapsed ? "mt-0" : ""}`}>
-          <div className="h-full w-[72%] rounded-full bg-gradient-to-r from-emerald-500 to-lime-300 shadow-[0_0_12px_rgba(52,211,153,0.6)]" />
+          <div className="h-full w-[72%] rounded-full bg-gradient-to-r from-emerald-500 to-lime-300" />
         </div>
         {!collapsed && (
           <p className="mt-2 text-xs text-zinc-400">

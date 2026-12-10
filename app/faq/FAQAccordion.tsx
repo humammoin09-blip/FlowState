@@ -65,7 +65,7 @@ export function FAQAccordion() {
             className={`rounded-2xl border transition-all duration-200 backdrop-blur-sm ${
               isOpen
                 ? "bg-slate-900/70 border-emerald-500/30 shadow-[0_4px_20px_rgba(16,185,129,0.06)]"
-                : "bg-slate-900/40 border-white/10 hover:border-white/20"
+                : "bg-slate-900/40 border-white/[0.06] hover:border-white/20"
             }`}
           >
             <button
@@ -76,7 +76,7 @@ export function FAQAccordion() {
               className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-slate-800/80 border border-white/10 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-slate-800/80 border border-white/[0.06] flex items-center justify-center shrink-0">
                   {faq.icon}
                 </div>
                 <span className="text-base sm:text-lg font-semibold text-white tracking-tight">

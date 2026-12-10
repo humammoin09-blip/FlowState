@@ -382,22 +382,22 @@ export function FocusBlueprintModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-zinc-950/80 backdrop-blur-md">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         transition={{ type: "spring", stiffness: 350, damping: 28 }}
-        className="relative w-full max-w-xl rounded-3xl bg-[#020617] border border-white/10 p-6 sm:p-7 shadow-[0_0_60px_rgba(0,255,136,0.12)] text-slate-100 overflow-hidden"
+        className="relative w-full max-w-xl rounded-3xl bg-[#020617] border border-white/[0.06] p-6 sm:p-7 text-slate-100 overflow-hidden"
       >
         {/* Glow Accent Orb */}
         <div className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-[#00ff88]/10 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
 
         {/* Header Bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 relative z-10">
+        <div className="flex items-center justify-between pb-4 border-b border-white/[0.06] relative z-10">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-2xl bg-[#00ff88]/10 border border-[#00ff88]/30 text-[#00ff88] shadow-[0_0_15px_rgba(0,255,136,0.2)]">
+            <div className="p-2 rounded-2xl bg-[#00ff88]/10 border border-[#00ff88]/30 text-[#00ff88]">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
@@ -417,7 +417,7 @@ export function FocusBlueprintModal({
 
           <button
             onClick={() => setShowCancelPrompt(true)}
-            className="p-1.5 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:bg-slate-900 transition-colors"
+            className="p-1.5 rounded-xl border border-white/[0.06] text-slate-400 hover:text-white hover:bg-slate-900 transition-colors"
             title="Close Wizard"
           >
             <X className="w-4 h-4" />
@@ -431,9 +431,9 @@ export function FocusBlueprintModal({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="absolute inset-4 z-40 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-rose-500/40 p-6 flex flex-col justify-center items-center text-center space-y-4 shadow-2xl"
+              className="absolute inset-4 z-40 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-rose-500/40 p-6 flex flex-col justify-center items-center text-center space-y-4 shadow-2xl"
             >
-              <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.25)]">
+              <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400">
                 <AlertTriangle className="w-6 h-6 animate-pulse" />
               </div>
               <div>
@@ -448,7 +448,7 @@ export function FocusBlueprintModal({
                 <button
                   type="button"
                   onClick={() => setShowCancelPrompt(false)}
-                  className="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/10 transition-all"
+                  className="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/[0.06] transition-all"
                 >
                   Resume Setup
                 </button>
@@ -520,7 +520,7 @@ export function FocusBlueprintModal({
                   type="button"
                   onClick={handleUseTodaysBlueprint}
                   disabled={isSubmitting}
-                  className="w-full sm:flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] shadow-[0_0_20px_rgba(0,255,136,0.35)] transition-all flex items-center justify-center gap-1.5"
+                  className="w-full sm:flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] transition-all flex items-center justify-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5 stroke-[3]" />
                   <span>Use Today&apos;s Blueprint</span>
@@ -528,7 +528,7 @@ export function FocusBlueprintModal({
                 <button
                   type="button"
                   onClick={handleEditTodaysBlueprint}
-                  className="w-full sm:w-auto py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition-colors"
+                  className="w-full sm:w-auto py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/[0.06] transition-colors"
                 >
                   Edit / Adjust
                 </button>
@@ -561,10 +561,10 @@ export function FocusBlueprintModal({
                     <div
                       className={`relative flex items-center justify-center w-8 h-8 rounded-full text-xs font-black transition-all duration-300 ${
                         isActive
-                          ? "bg-[#00ff88] text-[#020617] shadow-[0_0_15px_#00ff88] ring-2 ring-[#00ff88]/40 scale-110"
+                          ? "bg-[#00ff88] text-[#020617] ring-2 ring-[#00ff88]/40 scale-110"
                           : isCompleted
                           ? "bg-[#00ff88]/20 border border-[#00ff88]/50 text-[#00ff88]"
-                          : "bg-slate-900 border border-white/10 text-slate-500"
+                          : "bg-slate-900 border border-white/[0.06] text-slate-500"
                       }`}
                     >
                       {isCompleted ? <Check className="w-4 h-4 stroke-[3]" /> : stepNumber}
@@ -641,8 +641,8 @@ export function FocusBlueprintModal({
                         disabled={!goal.trim()}
                         className={`px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all ${
                           goal.trim()
-                            ? "bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] shadow-[0_0_20px_rgba(0,255,136,0.35)] active:scale-95 cursor-pointer"
-                            : "bg-slate-900 border border-white/10 text-slate-600 cursor-not-allowed"
+                            ? "bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] active:scale-95 cursor-pointer"
+                            : "bg-slate-900 border border-white/[0.06] text-slate-600 cursor-not-allowed"
                         }`}
                       >
                         <span>Next: Planned Work</span>
@@ -699,7 +699,7 @@ export function FocusBlueprintModal({
                       <button
                         type="button"
                         onClick={handleBackToStep1}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/10 transition-colors flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/[0.06] transition-colors flex items-center gap-1.5"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         <span>Back</span>
@@ -719,8 +719,8 @@ export function FocusBlueprintModal({
                           disabled={!plannedWork.trim()}
                           className={`px-5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all ${
                             plannedWork.trim()
-                              ? "bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] shadow-[0_0_20px_rgba(0,255,136,0.35)] active:scale-95 cursor-pointer"
-                              : "bg-slate-900 border border-white/10 text-slate-600 cursor-not-allowed"
+                              ? "bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] active:scale-95 cursor-pointer"
+                              : "bg-slate-900 border border-white/[0.06] text-slate-600 cursor-not-allowed"
                           }`}
                         >
                           <span>Next: Resources</span>
@@ -763,7 +763,7 @@ export function FocusBlueprintModal({
                     ) : (
                       <div className="space-y-3">
                         {/* Domain Suggestions Chips */}
-                        <div className="p-3 rounded-2xl bg-slate-900/80 border border-white/10 space-y-2">
+                        <div className="p-3 rounded-2xl bg-slate-900/80 border border-white/[0.06] space-y-2">
                           <div className="flex items-center justify-between text-[11px] text-slate-400">
                             <span>Toggle allowed domains (ON by default):</span>
                             <span className="font-mono text-[#00ff88] font-bold">
@@ -781,8 +781,8 @@ export function FocusBlueprintModal({
                                   onClick={() => toggleDomain(domain)}
                                   className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-1.5 border ${
                                     isChecked
-                                      ? "bg-[#00ff88]/20 border-[#00ff88]/60 text-[#00ff88] shadow-[0_0_12px_rgba(0,255,136,0.25)]"
-                                      : "bg-slate-950/70 border-white/10 text-slate-500 hover:border-white/20 hover:text-slate-300"
+                                      ? "bg-[#00ff88]/20 border-[#00ff88]/60 text-[#00ff88]"
+                                      : "bg-zinc-950/70 border-white/[0.06] text-slate-500 hover:border-white/20 hover:text-slate-300"
                                   }`}
                                 >
                                   <div
@@ -850,7 +850,7 @@ export function FocusBlueprintModal({
                         type="button"
                         onClick={handleBackToStep2}
                         disabled={isSubmitting}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/10 transition-colors flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/[0.06] transition-colors flex items-center gap-1.5"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         <span>Back</span>
@@ -862,8 +862,8 @@ export function FocusBlueprintModal({
                         disabled={isSubmitting || selectedDomains.size === 0}
                         className={`px-6 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all shadow-xl ${
                           selectedDomains.size > 0 && !isSubmitting
-                            ? "bg-gradient-to-r from-[#00ff88] to-emerald-400 text-[#020617] shadow-[0_0_25px_rgba(0,255,136,0.4)] hover:brightness-110 active:scale-95 cursor-pointer"
-                            : "bg-slate-900 border border-white/10 text-slate-600 cursor-not-allowed"
+                            ? "bg-gradient-to-r from-[#00ff88] to-emerald-400 text-[#020617] hover:brightness-110 active:scale-95 cursor-pointer"
+                            : "bg-slate-900 border border-white/[0.06] text-slate-600 cursor-not-allowed"
                         }`}
                       >
                         {isSubmitting ? (

@@ -75,7 +75,7 @@ export default function FocusSitesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Article Schema for SEO */}
       <script
         type="application/ld+json"
@@ -89,14 +89,14 @@ export default function FocusSitesPage() {
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-slate-100 hover:text-white transition group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px]">
+              <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function FocusSitesPage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 hover:border-emerald-500/30 transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/[0.06] hover:border-emerald-500/30 transition shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
@@ -134,7 +134,7 @@ export default function FocusSitesPage() {
               Best Focus Sites for Deep Work (Free &amp; Paid)
             </h1>
 
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-4">
               <p>
                 Entering deep work inside a modern web browser is harder than ever. Every research tab sits milliseconds away from algorithmic feeds engineered to hijack your attention.
               </p>
@@ -146,31 +146,31 @@ export default function FocusSitesPage() {
 
           {/* Section 1: What Are Focus Sites? */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
                 <Layers className="w-6 h-6 text-emerald-400 shrink-0" />
                 What Are Focus Sites?
               </h2>
             </div>
 
-            <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-bold bg-slate-900/50 border border-white/10 rounded-xl p-5">
+            <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-bold bg-slate-900/50 border border-white/[0.06] rounded-xl p-5">
               Focus sites are browser-based workspaces engineered to help you enter deep work without downloading heavy desktop software. Unlike standard to-do lists, the best focus websites combine structured sprint timers, ambient soundscapes, and distraction defense so you can protect your attention directly inside your everyday browser.
             </p>
 
             <div className="grid sm:grid-cols-3 gap-4">
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-5 space-y-2">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-5 space-y-2">
                 <h3 className="font-bold text-white text-sm">1. Structured Timers</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Time-boxed deep work and Pomodoro sprints that break long sessions into sustainable intervals.
                 </p>
               </div>
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-5 space-y-2">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-5 space-y-2">
                 <h3 className="font-bold text-white text-sm">2. Distraction Blocking</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Active safeguards that stop YouTube Shorts, Instagram Reels, and Reddit from derailing your tab flow.
                 </p>
               </div>
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-5 space-y-2">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-5 space-y-2">
                 <h3 className="font-bold text-white text-sm">3. Cognitive Clarity</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Task blueprints, ambient audio, and accountability prompts that eliminate decision fatigue before you start.
@@ -181,20 +181,20 @@ export default function FocusSitesPage() {
 
           {/* Section 2: Comparing FlowState, Forest, and Cold Turkey */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
                 <Award className="w-6 h-6 text-emerald-400 shrink-0" />
                 FlowState vs. Forest &amp; Cold Turkey: Focus Sites Compared
               </h2>
             </div>
 
-            <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-bold bg-slate-900/50 border border-white/10 rounded-xl p-5">
+            <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-bold bg-slate-900/50 border border-white/[0.06] rounded-xl p-5">
               We compared FlowState against Forest and Cold Turkey across pricing, distraction blocking, and accountability. While Forest gamifies mobile restraint and Cold Turkey charges for strict desktop lockouts, FlowState delivers a 100% free browser-first system with surgical site blocking, deep work timers, and real-time AI coaching.
             </p>
 
-            <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-sm">
+            <div className="overflow-x-auto rounded-2xl border border-white/[0.06] bg-slate-900/40 backdrop-blur-sm">
               <table className="w-full text-left text-sm text-slate-300">
-                <thead className="bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
+                <thead className="bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400 border-b border-white/[0.06]">
                   <tr>
                     <th scope="col" className="px-5 py-4 font-semibold text-white">
                       Tool
@@ -266,13 +266,13 @@ export default function FocusSitesPage() {
                   Best for browser-based deep work. Combines surgical URL blocking, structured timers, and AI coaching completely free.
                 </p>
               </div>
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-5 space-y-2">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-5 space-y-2">
                 <h3 className="font-bold text-white text-base">Forest</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Best for phone habits. Growing virtual trees encourages putting your phone down, though desktop blocking is limited.
                 </p>
               </div>
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-5 space-y-2">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-5 space-y-2">
                 <h3 className="font-bold text-white text-base">Cold Turkey</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Best for paid desktop lockouts. Very strict blocking on Windows/macOS, but lacks an AI coach and locks key features behind $39.
@@ -283,7 +283,7 @@ export default function FocusSitesPage() {
 
           {/* Section 3: Highlighting the AI Coach + Hard Blocker Combo */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
                 <Bot className="w-6 h-6 text-indigo-400 shrink-0" />
                 Why the AI Coach + Hard Blocker Combo Wins
@@ -295,7 +295,7 @@ export default function FocusSitesPage() {
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 space-y-3">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 space-y-3">
                 <div className="flex items-center gap-2 text-emerald-400 font-bold">
                   <ShieldAlert className="w-5 h-5 shrink-0" />
                   <span>Hard Blocker Defense</span>
@@ -305,7 +305,7 @@ export default function FocusSitesPage() {
                 </p>
               </div>
 
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 space-y-3">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 space-y-3">
                 <div className="flex items-center gap-2 text-indigo-400 font-bold">
                   <Sparkles className="w-5 h-5 shrink-0" />
                   <span>AI Accountability Coach</span>
@@ -318,7 +318,7 @@ export default function FocusSitesPage() {
           </section>
 
           {/* Section 4: CTA Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10">
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 space-y-6 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
@@ -345,7 +345,7 @@ export default function FocusSitesPage() {
 
                 <Link
                   href="/adhd-focus-timer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 hover:border-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/[0.06] hover:border-white/20 transition-colors"
                 >
                   <ArrowRight className="w-4 h-4 text-emerald-400" />
                   <span>Try ADHD Focus Timer</span>

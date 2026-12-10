@@ -80,7 +80,7 @@ export default function BestFocusAppsForStudentsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Article Schema for SEO */}
       <script
         type="application/ld+json"
@@ -94,14 +94,14 @@ export default function BestFocusAppsForStudentsPage() {
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-slate-100 hover:text-white transition group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px]">
+              <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
               </div>
             </div>
@@ -113,7 +113,7 @@ export default function BestFocusAppsForStudentsPage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 hover:border-emerald-500/30 transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/[0.06] hover:border-emerald-500/30 transition shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
@@ -139,7 +139,7 @@ export default function BestFocusAppsForStudentsPage() {
               Best Focus Apps for Students in 2026
             </h1>
 
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-4">
               <p>
                 Staying focused during exam season or while working on multi-week assignments has never been harder. With short-form video algorithms engineering addictive dopamine loops directly inside browser tabs, students need focus apps with actual teeth—not passive timers or aesthetic templates.
               </p>
@@ -151,7 +151,7 @@ export default function BestFocusAppsForStudentsPage() {
 
           {/* Quick Comparison Table */}
           <section className="space-y-4">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
                 <Award className="w-5 h-5 text-emerald-400" />
                 Quick Comparison: Best Focus Apps for Students
@@ -161,9 +161,9 @@ export default function BestFocusAppsForStudentsPage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-sm">
+            <div className="overflow-x-auto rounded-2xl border border-white/[0.06] bg-slate-900/40 backdrop-blur-sm">
               <table className="w-full text-left text-sm text-slate-300">
-                <thead className="bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
+                <thead className="bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400 border-b border-white/[0.06]">
                   <tr>
                     <th scope="col" className="px-5 py-4 font-semibold text-white">
                       App
@@ -269,7 +269,7 @@ export default function BestFocusAppsForStudentsPage() {
 
           {/* Deep Dive on the 5 Apps */}
           <section className="space-y-10">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-2xl font-bold text-white tracking-tight">
                 In-Depth Review: The 5 Contenders
               </h2>
@@ -301,7 +301,7 @@ export default function BestFocusAppsForStudentsPage() {
               </p>
 
               <div className="grid sm:grid-cols-2 gap-3 pt-2">
-                <div className="bg-slate-950/60 rounded-xl p-4 border border-white/10 space-y-1.5">
+                <div className="bg-zinc-950/60 rounded-xl p-4 border border-white/[0.06] space-y-1.5">
                   <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Pros</span>
                   <ul className="text-xs text-slate-300 space-y-1">
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Actively blocks Shorts &amp; Reels while allowing lectures</li>
@@ -309,7 +309,7 @@ export default function BestFocusAppsForStudentsPage() {
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> 100% free with no premium paywalls</li>
                   </ul>
                 </div>
-                <div className="bg-slate-950/60 rounded-xl p-4 border border-white/10 space-y-1.5">
+                <div className="bg-zinc-950/60 rounded-xl p-4 border border-white/[0.06] space-y-1.5">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Cons</span>
                   <ul className="text-xs text-slate-400 space-y-1">
                     <li className="flex items-center gap-1.5"><X className="w-3.5 h-3.5 text-slate-500 shrink-0" /> Chromium-first (desktop web + extension)</li>
@@ -320,7 +320,7 @@ export default function BestFocusAppsForStudentsPage() {
             </div>
 
             {/* App 2: Forest */}
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
@@ -346,7 +346,7 @@ export default function BestFocusAppsForStudentsPage() {
             </div>
 
             {/* App 3: Cold Turkey */}
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
@@ -372,7 +372,7 @@ export default function BestFocusAppsForStudentsPage() {
             </div>
 
             {/* App 4: Pomofocus */}
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
@@ -398,7 +398,7 @@ export default function BestFocusAppsForStudentsPage() {
             </div>
 
             {/* App 5: Notion */}
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
@@ -449,7 +449,7 @@ export default function BestFocusAppsForStudentsPage() {
           </section>
 
           {/* CTA Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10">
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 space-y-6 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
@@ -476,7 +476,7 @@ export default function BestFocusAppsForStudentsPage() {
 
                 <Link
                   href="/"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 hover:border-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/[0.06] hover:border-white/20 transition-colors"
                 >
                   <ArrowRight className="w-4 h-4 text-emerald-400" />
                   <span>Open FlowState Web App</span>

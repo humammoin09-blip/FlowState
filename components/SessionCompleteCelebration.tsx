@@ -218,7 +218,7 @@ export function SessionCompleteCelebration({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/90 backdrop-blur-md"
+            className="fixed inset-0 bg-zinc-950/90 backdrop-blur-md"
           />
 
           {/* Confetti Animation Container */}
@@ -284,7 +284,7 @@ export function SessionCompleteCelebration({
             )}
 
             {/* Glowing Trophy Icon Badge */}
-            <div className="relative mx-auto flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500/25 via-teal-500/15 to-amber-500/20 border border-emerald-500/40 text-emerald-400 shadow-[0_0_35px_rgba(16,185,129,0.35)]">
+            <div className="relative mx-auto flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500/25 via-teal-500/15 to-amber-500/20 border border-emerald-500/40 text-emerald-400">
               <Trophy className="w-10 h-10 text-emerald-400" />
               <motion.span
                 animate={{
@@ -296,7 +296,7 @@ export function SessionCompleteCelebration({
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -top-1.5 -right-1.5 p-1 bg-slate-950 rounded-full border border-amber-400/40 text-amber-400"
+                className="absolute -top-1.5 -right-1.5 p-1 bg-zinc-950 rounded-full border border-amber-400/40 text-amber-400"
               >
                 <Sparkles className="w-4 h-4 fill-amber-400/20" />
               </motion.span>
@@ -304,7 +304,7 @@ export function SessionCompleteCelebration({
 
             {/* Title & Celebration Text */}
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.25)]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
                 <span>Focus Goal Achieved</span>
               </div>
@@ -323,7 +323,7 @@ export function SessionCompleteCelebration({
             </div>
 
             {/* Stat Summary Box */}
-            <div className="rounded-2xl bg-slate-950/70 border border-white/10 p-3.5 flex items-center justify-around text-xs">
+            <div className="rounded-2xl bg-zinc-950/70 border border-white/[0.06] p-3.5 flex items-center justify-around text-xs">
               <div>
                 <span className="text-slate-400 block text-[11px]">Time Earned</span>
                 <span className="text-emerald-400 font-mono font-black text-base sm:text-lg">
@@ -344,7 +344,7 @@ export function SessionCompleteCelebration({
               <button
                 type="button"
                 onClick={onStartAnother}
-                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 shadow-[0_0_25px_rgba(16,185,129,0.45)] hover:shadow-[0_0_35px_rgba(16,185,129,0.65)] hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-slate-950" />
                 <span>Start Another Session</span>
@@ -353,7 +353,7 @@ export function SessionCompleteCelebration({
               <button
                 type="button"
                 onClick={onTakeBreak}
-                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/10 hover:border-emerald-500/40 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/[0.06] hover:border-emerald-500/40 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <Coffee className="w-4 h-4 text-emerald-400" />
                 <span>Take a Break</span>

@@ -132,7 +132,7 @@ export function WelcomeModal({
             <div className="p-5 sm:p-7 md:p-8 space-y-6">
               {/* Header */}
               <div className="text-center space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
                   <span>Welcome to FlowState</span>
                 </div>
@@ -147,7 +147,7 @@ export function WelcomeModal({
               {/* 3 Step Cards */}
               <div className="space-y-3">
                 {/* STEP 1: Set your Daily Blueprint */}
-                <div className="group relative rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-emerald-500/40 p-3.5 sm:p-4.5 transition-all duration-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div className="group relative rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-white/[0.06] hover:border-emerald-500/40 p-3.5 sm:p-4.5 transition-all duration-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 shrink-0 mt-0.5 sm:mt-0 shadow-inner">
                       <Target className="w-5 h-5 text-emerald-400" />
@@ -179,7 +179,7 @@ export function WelcomeModal({
                 </div>
 
                 {/* STEP 2: Install the FlowState Blocker Extension */}
-                <div className="group relative rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-emerald-500/40 p-3.5 sm:p-4.5 transition-all duration-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div className="group relative rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-white/[0.06] hover:border-emerald-500/40 p-3.5 sm:p-4.5 transition-all duration-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400 shrink-0 mt-0.5 sm:mt-0 shadow-inner">
                       {extensionInstalled ? (
@@ -214,7 +214,7 @@ export function WelcomeModal({
                       href={CHROME_STORE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all duration-200 shadow-[0_0_15px_rgba(16,185,129,0.35)] hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] active:scale-95 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
                     >
                       <span>Install for Chrome</span>
                       <ExternalLink className="w-3.5 h-3.5 text-slate-950" />
@@ -232,7 +232,7 @@ export function WelcomeModal({
                 </div>
 
                 {/* STEP 3: Start your first Focus Session */}
-                <div className="group relative rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-emerald-500/40 p-3.5 sm:p-4.5 transition-all duration-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div className="group relative rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-white/[0.06] hover:border-emerald-500/40 p-3.5 sm:p-4.5 transition-all duration-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shrink-0 mt-0.5 sm:mt-0 shadow-inner">
                       <Timer className="w-5 h-5 text-cyan-400" />
@@ -254,7 +254,7 @@ export function WelcomeModal({
                     <button
                       type="button"
                       onClick={handleStepTimer}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all duration-200 shadow-[0_0_15px_rgba(16,185,129,0.35)] hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] active:scale-95 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
                     >
                       <Zap className="w-3.5 h-3.5" />
                       <span>Go to Focus Timer</span>

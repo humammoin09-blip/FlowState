@@ -202,7 +202,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
             <div>
               {/* Header Icon & Title */}
               <div className="text-center space-y-2 mb-5">
-                <div className="relative mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-[0_0_25px_rgba(16,185,129,0.25)] mb-3">
+                <div className="relative mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-3">
                   <ShieldCheck className="w-7 h-7 text-emerald-400" />
                   <span className="absolute -top-1 -right-1 flex h-3 w-3">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -266,7 +266,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                         placeholder="alex@flowstate.app"
                         autoFocus
                         required
-                        className="w-full bg-slate-950/80 border border-white/10 rounded-xl pl-10 pr-4 py-3.5 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 text-white placeholder:text-slate-600 transition"
+                        className="w-full bg-zinc-950/80 border border-white/[0.06] rounded-xl pl-10 pr-4 py-3.5 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 text-white placeholder:text-slate-600 transition"
                       />
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                   <button
                     type="submit"
                     disabled={isSendingLink || !email.trim()}
-                    className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_30px_rgba(16,185,129,0.55)] hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
                   >
                     {isSendingLink ? (
                       <>
@@ -314,14 +314,14 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                           placeholder="6-digit code (e.g. 123456)"
                           maxLength={10}
                           autoFocus
-                          className="w-full bg-slate-950/80 border border-white/10 rounded-xl pl-10 pr-4 py-3.5 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 text-white placeholder:text-slate-600 font-mono tracking-widest transition"
+                          className="w-full bg-zinc-950/80 border border-white/[0.06] rounded-xl pl-10 pr-4 py-3.5 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 text-white placeholder:text-slate-600 font-mono tracking-widest transition"
                         />
                       </div>
 
                       <button
                         type="submit"
                         disabled={isVerifyingOtp || !otpCode.trim()}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_30px_rgba(16,185,129,0.55)] hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
                       >
                         {isVerifyingOtp ? (
                           <>

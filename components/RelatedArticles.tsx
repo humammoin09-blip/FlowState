@@ -313,7 +313,7 @@ export function RelatedArticles({
   };
 
   return (
-    <section className={`pt-6 border-t border-white/10 space-y-6 ${className}`}>
+    <section className={`pt-6 border-t border-white/[0.06] space-y-6 ${className}`}>
       <div className="space-y-1.5">
         <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider">
           <Compass className="w-3.5 h-3.5" />
@@ -334,11 +334,11 @@ export function RelatedArticles({
           <Link
             key={article.href}
             href={article.href}
-            className="group flex flex-col justify-between p-5 rounded-2xl bg-slate-900/40 hover:bg-slate-900/70 border border-white/10 hover:border-emerald-500/30 transition-all duration-200 backdrop-blur-sm"
+            className="group flex flex-col justify-between p-5 rounded-2xl bg-slate-900/40 hover:bg-slate-900/70 border border-white/[0.06] hover:border-emerald-500/30 transition-all duration-200 backdrop-blur-sm"
           >
             <div className="space-y-2.5">
               {article.badge && (
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/5 border border-white/10 text-slate-300">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/5 border border-white/[0.06] text-slate-300">
                   {getBadgeIcon(article.icon)}
                   <span>{article.badge}</span>
                 </div>

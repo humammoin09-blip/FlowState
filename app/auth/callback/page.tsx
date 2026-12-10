@@ -58,9 +58,9 @@ export default function AuthCallbackPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-white p-4">
+    <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center text-white p-4">
       <div className="flex flex-col items-center gap-4 text-center max-w-sm">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.25)]">
+        <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
           <ShieldCheck className="w-6 h-6 animate-pulse" />
         </div>
         <div className="space-y-1">

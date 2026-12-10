@@ -24,6 +24,8 @@ import {
   Trash2,
   X,
   RefreshCw,
+  Target,
+  Edit3,
 } from "lucide-react";
 import { PanicButton } from "@/components/PanicButton";
 import { PanicInterventionModal } from "@/components/PanicInterventionModal";
@@ -67,6 +69,10 @@ interface PomodoroTimerProps {
   timerTime: string;
   setTimerTime: (time: string) => void;
   onFocusComplete?: () => void;
+  heroLayout?: boolean;
+  blueprintGoal?: string | null;
+  blueprintPlannedWork?: string | null;
+  blueprintAllowlist?: string[];
 }
 
 const STORAGE_KEY_TIMER_END = "flowstate_timer_end";
@@ -300,6 +306,10 @@ export function PomodoroTimer({
   timerTime,
   setTimerTime,
   onFocusComplete,
+  heroLayout = false,
+  blueprintGoal = null,
+  blueprintPlannedWork = null,
+  blueprintAllowlist,
 }: PomodoroTimerProps) {
   // Custom focus duration in minutes (default: 25)
   const [customFocusMins, setCustomFocusMins] = useState<number>(() => {
@@ -328,7 +338,7 @@ export function PomodoroTimer({
 
   const [mode, setMode] = useState<TimerMode>("focus");
   const [timeLeft, setTimeLeft] = useState<number>(modeDurations.focus);
-  const [completedSessions, setCompletedSessions] = useState(2);
+  const [completedSessions, setCompletedSessions] = useState(0);
   const [selectedSound, setSelectedSound] = useState<string>("Rain");
   const [soundPlaying, setSoundPlaying] = useState(false);
 
@@ -1990,7 +2000,16 @@ export function PomodoroTimer({
   };
 
   const totalModeDuration = modeDurations[mode];
-  const progressRatio = totalModeDuration > 0 ? (totalModeDuration - timeLeft) / totalModeDuration : 0;
+  const progressRatio = timerActive && totalModeDuration > 0
+    ? (totalModeDuration - timeLeft) / totalModeDuration
+    : 0;
+  const displayTime = timerActive ? timerTime : formatTime(totalModeDuration);
+  const cycleNumber = Math.min(4, completedSessions + 1);
+  const blockMinutes = mode === "focus" ? customFocusMins : mode === "shortBreak" ? 5 : 15;
+  const effectiveAllowedDomains = (blueprintAllowlist && blueprintAllowlist.length > 0
+    ? blueprintAllowlist
+    : allowedDomains
+  ).filter((d) => Boolean(d) && !d.includes("localhost") && !d.includes("127.0.0.1"));
 
   // SVG Circular Ring parameters
   const ringRadius = 78;
@@ -2027,8 +2046,8 @@ export function PomodoroTimer({
       ref={chamberRef}
       className={`glass-card relative p-4 sm:p-6 rounded-2xl sm:rounded-3xl border shadow-2xl flex flex-col justify-between h-full overflow-hidden group transition-all duration-500 ${
         timerActive && mode === "focus"
-          ? "border-emerald-500/40 shadow-[0_0_35px_rgba(16,185,129,0.18)] ring-1 ring-emerald-500/30"
-          : "border-white/10"
+          ? "border-emerald-500/40 ring-1 ring-emerald-500/30"
+          : "border-white/[0.06]"
       }`}
     >
       {/* Background glow orb */}
@@ -2041,7 +2060,7 @@ export function PomodoroTimer({
       <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 sm:p-2 rounded-xl bg-white/[0.05] border border-white/10 text-emerald-400">
+            <div className="p-1.5 sm:p-2 rounded-xl bg-white/[0.05] border border-white/[0.06] text-emerald-400">
               <Timer className="w-4 h-4" />
             </div>
             <div>
@@ -2058,7 +2077,7 @@ export function PomodoroTimer({
             {/* Focus Lockdown Visual State Pill */}
             {timerActive && mode === "focus" && (
               <div className="flex items-center gap-1.5">
-                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
                   <Lock className="w-3 h-3 text-emerald-400 animate-pulse" />
                   <span className="hidden sm:inline">Focus Lockdown</span> Active
                 </div>
@@ -2079,14 +2098,14 @@ export function PomodoroTimer({
             {/* Minimal Tab Switched Indicator */}
             {timerActive && mode === "focus" && (
               <div
-                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-900/60 border border-white/10 text-[10px] font-medium text-slate-300"
+                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-zinc-900/50 border border-white/[0.06] text-[10px] font-medium text-slate-300"
                 title={isTabActive ? "FlowState tab active" : "FlowState tab in background"}
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     isTabActive
-                      ? "bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]"
-                      : "bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]"
+                      ? "bg-emerald-400"
+                      : "bg-amber-400"
                   }`}
                 />
                 <span className="hidden sm:inline">{isTabActive ? "Active" : "Away"}</span>
@@ -2099,7 +2118,7 @@ export function PomodoroTimer({
               className={`p-1.5 px-2 rounded-lg border text-xs transition-all flex items-center gap-1.5 ${
                 showAllowlistModal
                   ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-                  : "bg-slate-900/60 border-white/10 text-slate-300 hover:text-white hover:bg-slate-800"
+                  : "bg-zinc-900/50 border-white/[0.06] text-slate-300 hover:text-white hover:bg-slate-800"
               }`}
               title="Configure Settings: Study Allowlist"
             >
@@ -2109,7 +2128,7 @@ export function PomodoroTimer({
 
             <button
               onClick={toggleFullscreen}
-              className="p-1.5 rounded-lg border border-white/10 text-slate-400 hover:text-white bg-slate-900/60 transition-all"
+              className="p-1.5 rounded-lg border border-white/[0.06] text-slate-400 hover:text-white bg-zinc-900/50 transition-all"
               title={isFullscreen ? "Exit Fullscreen Chamber" : "Enter Fullscreen Chamber"}
             >
               {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -2121,7 +2140,7 @@ export function PomodoroTimer({
                 className={`p-1.5 rounded-lg border text-xs transition-all flex items-center gap-1 ${
                   showCustomDuration
                     ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-                    : "bg-slate-900/60 border-white/10 text-slate-400 hover:text-slate-200"
+                    : "bg-zinc-900/50 border-white/[0.06] text-slate-400 hover:text-slate-200"
                 }`}
                 title="Customize Focus Duration"
               >
@@ -2149,7 +2168,7 @@ export function PomodoroTimer({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="p-3 rounded-2xl bg-slate-900/90 border border-white/10 backdrop-blur-xl space-y-2 overflow-hidden"
+              className="p-3 rounded-2xl bg-zinc-900/50 border border-white/[0.06] backdrop-blur-xl space-y-2 overflow-hidden"
             >
               <div className="flex items-center justify-between text-xs text-slate-300">
                 <span className="font-semibold flex items-center gap-1.5">
@@ -2188,7 +2207,7 @@ export function PomodoroTimer({
         </AnimatePresence>
 
         {/* Mode Selector Tabs */}
-        <div className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-white/10">
+        <div className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-xl sm:rounded-2xl bg-zinc-900/50 border border-white/[0.06]">
           {(["focus", "shortBreak", "longBreak"] as TimerMode[]).map(
             (m) => (
               <button
@@ -2203,7 +2222,7 @@ export function PomodoroTimer({
                 {mode === m && (
                   <motion.div
                     layoutId="timerModeIndicator"
-                    className="absolute inset-0 rounded-lg sm:rounded-xl bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+                    className="absolute inset-0 rounded-lg sm:rounded-xl bg-white/10 border border-white/20 backdrop-blur-md"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -2221,7 +2240,7 @@ export function PomodoroTimer({
 
         {/* Pre-session Setup Bar: Study Allowlist Quick Status */}
         {!timerActive && mode === "focus" && (
-          <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-900/60 border border-white/5 text-xs text-slate-400">
+          <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-zinc-900/50 border border-white/5 text-xs text-slate-400">
             <div className="flex items-center gap-1.5 overflow-hidden">
               <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1 shrink-0">
                 <ShieldCheck className="w-3 h-3 text-emerald-400" />
@@ -2231,7 +2250,7 @@ export function PomodoroTimer({
                 {allowedDomains.slice(0, 2).map((d, i) => (
                   <span
                     key={`${d}-${i}`}
-                    className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[10px] font-mono text-slate-200"
+                    className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.06] text-[10px] font-mono text-slate-200"
                   >
                     {d}
                   </span>
@@ -2272,7 +2291,7 @@ export function PomodoroTimer({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="absolute inset-4 z-30 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-amber-500/30 p-5 flex flex-col justify-center items-center text-center space-y-4 shadow-2xl"
+            className="absolute inset-4 z-30 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-amber-500/30 p-5 flex flex-col justify-center items-center text-center space-y-4 shadow-2xl"
           >
             <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
               <AlertTriangle className="w-6 h-6 animate-pulse" />
@@ -2286,7 +2305,7 @@ export function PomodoroTimer({
             <div className="flex items-center gap-3 w-full max-w-xs">
               <button
                 onClick={() => setPendingModeSwitch(null)}
-                className="flex-1 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-white/10 transition-all"
+                className="flex-1 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-white/[0.06] transition-all"
               >
                 Keep Active
               </button>
@@ -2309,11 +2328,11 @@ export function PomodoroTimer({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-2 sm:inset-4 z-40 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-white/15 p-4 sm:p-5 flex flex-col justify-between shadow-2xl overflow-y-auto"
+            className="absolute inset-2 sm:inset-4 z-40 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-white/15 p-4 sm:p-5 flex flex-col justify-between shadow-2xl overflow-y-auto"
           >
             <div className="space-y-3.5">
               {/* Header */}
-              <div className="flex items-center justify-between pb-2 border-b border-white/10">
+              <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
                 <div className="flex items-center gap-2">
                   <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
@@ -2330,7 +2349,7 @@ export function PomodoroTimer({
                     setShowAllowlistModal(false);
                     setAllowlistFeedback(null);
                   }}
-                  className="p-1.5 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="p-1.5 rounded-lg border border-white/[0.06] text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2354,7 +2373,7 @@ export function PomodoroTimer({
                         }
                       }}
                       placeholder="e.g. github.com, stackoverflow.com"
-                      className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50 font-mono"
+                      className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-900 border border-white/[0.06] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50 font-mono"
                     />
                   </div>
                   <button
@@ -2398,7 +2417,7 @@ export function PomodoroTimer({
                         className={`px-2 py-0.5 rounded-lg text-[10px] font-mono transition-all flex items-center gap-1 border ${
                           isAlreadyAdded
                             ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 opacity-60 cursor-default"
-                            : "bg-slate-900 border-white/10 text-slate-300 hover:text-white hover:border-emerald-500/40 hover:bg-slate-800"
+                            : "bg-slate-900 border-white/[0.06] text-slate-300 hover:text-white hover:border-emerald-500/40 hover:bg-slate-800"
                         }`}
                       >
                         {isAlreadyAdded ? <Check className="w-2.5 h-2.5 text-emerald-400" /> : <Plus className="w-2.5 h-2.5 text-slate-400" />}
@@ -2423,13 +2442,13 @@ export function PomodoroTimer({
                     return (
                       <div
                         key={`${domain}-${dIdx}`}
-                        className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/5"
+                        className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-zinc-900/50 border border-white/5"
                       >
                         <div className="flex items-center gap-2">
                           <Globe className="w-3.5 h-3.5 text-emerald-400" />
                           <span className="text-xs font-mono text-slate-200">{domain}</span>
                           {isDefault && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/5 border border-white/10 text-slate-400">
+                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/5 border border-white/[0.06] text-slate-400">
                               Default
                             </span>
                           )}
@@ -2448,7 +2467,7 @@ export function PomodoroTimer({
               </div>
 
               {/* Blocked Paths (Bonus Path Matching) */}
-              <div className="space-y-1.5 text-left pt-2 border-t border-white/10">
+              <div className="space-y-1.5 text-left pt-2 border-t border-white/[0.06]">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-semibold text-rose-300">
                     Blocked Paths / Routes ({blockedPaths.length})
@@ -2470,7 +2489,7 @@ export function PomodoroTimer({
                         }
                       }}
                       placeholder="e.g. /shorts/*, youtube.com/shorts/*"
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 font-mono"
+                      className="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-white/[0.06] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/50 font-mono"
                     />
                   </div>
                   <button
@@ -2518,7 +2537,7 @@ export function PomodoroTimer({
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-between pt-2.5 border-t border-white/10 mt-3">
+            <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.06] mt-3">
               <button
                 onClick={handleResetAllowlist}
                 className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
@@ -2547,10 +2566,10 @@ export function PomodoroTimer({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="absolute inset-4 z-40 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-rose-500/40 p-5 flex flex-col justify-center items-center text-center space-y-3.5 shadow-2xl"
+            className="absolute inset-4 z-40 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-rose-500/40 p-5 flex flex-col justify-center items-center text-center space-y-3.5 shadow-2xl"
           >
             <div className="relative">
-              <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.25)]">
+              <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400">
                 <ShieldAlert className="w-7 h-7 animate-pulse text-rose-400" />
               </div>
               <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-900 border border-rose-500/50 text-[10px] font-mono font-bold text-rose-400 flex items-center justify-center">
@@ -2570,7 +2589,7 @@ export function PomodoroTimer({
               </p>
             </div>
 
-            <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
+            <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/[0.06] text-xs font-mono text-slate-300">
               <span className="text-slate-400">Time Remaining:</span>
               <span className="text-emerald-400 font-bold">{timerTime}</span>
               <span className="text-slate-600">|</span>
@@ -2580,7 +2599,7 @@ export function PomodoroTimer({
             <div className="flex items-center gap-3 w-full max-w-xs pt-1">
               <button
                 onClick={() => setShowDistractionOverlay(false)}
-                className="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
               >
                 <Lock className="w-3.5 h-3.5 fill-slate-950" />
                 <span>Recommit & Lock In</span>
@@ -2653,7 +2672,7 @@ export function PomodoroTimer({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -25, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-[#00ff88]/40 shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(0,255,136,0.3)] flex items-center gap-3 text-white text-xs font-bold pointer-events-auto"
+            className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-zinc-950/95 backdrop-blur-2xl border border-[#00ff88]/40 shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(0,255,136,0.3)] flex items-center gap-3 text-white text-xs font-bold pointer-events-auto"
           >
             <div className="w-2.5 h-2.5 rounded-full bg-[#00ff88] animate-ping" />
             <span className="text-sm">🎯</span>
@@ -2662,153 +2681,374 @@ export function PomodoroTimer({
         )}
       </AnimatePresence>
 
-      {/* Main Timer Dial & Numerical Countdown */}
-      <div className="relative py-2 sm:py-4 md:py-6 flex flex-col items-center justify-center">
-        <div className="relative w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center">
-          {/* Outer SVG Ring with viewBox to scale cleanly */}
-          <svg viewBox="0 0 192 192" className="w-full h-full transform -rotate-90">
-            <circle
-              cx="96"
-              cy="96"
-              r={ringRadius}
-              className="stroke-slate-800/80"
-              strokeWidth="6"
-              fill="transparent"
-            />
-            <motion.circle
-              cx="96"
-              cy="96"
-              r={ringRadius}
-              className="stroke-emerald-400"
-              strokeWidth="6"
-              strokeDasharray={ringCircumference}
-              animate={{ strokeDashoffset: ringDashoffset }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              strokeLinecap="round"
-              fill="transparent"
-              style={{
-                filter: `drop-shadow(0px 0px 10px ${modeColors[mode].glow})`,
-              }}
-            />
-          </svg>
+      {heroLayout ? (
+        <div className="space-y-6 pt-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            {/* Left Side: Timer Ring */}
+            <div className="lg:col-span-5 flex flex-col items-center justify-center py-2">
+              <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+                <svg viewBox="0 0 192 192" className="w-full h-full transform -rotate-90">
+                  <circle
+                    cx="96"
+                    cy="96"
+                    r={ringRadius}
+                    className="stroke-zinc-800/90"
+                    strokeWidth="6"
+                    fill="transparent"
+                  />
+                  <motion.circle
+                    cx="96"
+                    cy="96"
+                    r={ringRadius}
+                    className="stroke-emerald-400"
+                    strokeWidth="6"
+                    strokeDasharray={ringCircumference}
+                    animate={{ strokeDashoffset: ringDashoffset }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    strokeLinecap="round"
+                    fill="transparent"
+                  />
+                </svg>
 
-          {/* Time Display inside Ring */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight font-mono text-white drop-shadow-md">
-              {timerTime}
-            </span>
-            <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-0.5 sm:mt-1 flex items-center gap-1">
-              {timerActive ? (
-                mode === "focus" ? (
-                  <span className="text-emerald-400 flex items-center gap-1 font-bold">
-                    <Lock className="w-2.5 h-2.5 animate-pulse" />
-                    Lockdown Active
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span className="text-4xl sm:text-5xl font-black tabular-nums tracking-tight font-mono text-white">
+                    {displayTime}
                   </span>
-                ) : (
-                  <>
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-                    Recovery Mode
-                  </>
-                )
-              ) : (
-                "Ready to Flow"
-              )}
-            </span>
+                  <span className="text-[11px] font-semibold text-slate-400 mt-1 flex items-center gap-1">
+                    {timerActive ? (
+                      mode === "focus" ? (
+                        <span className="text-emerald-400 flex items-center gap-1 font-semibold">
+                          <Lock className="w-3 h-3 animate-pulse" />
+                          Lockdown active
+                        </span>
+                      ) : (
+                        <>
+                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+                          Recovery mode
+                        </>
+                      )
+                    ) : (
+                      "Ready to flow"
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              {/* Cycle Indicators */}
+              <div className="flex items-center gap-2 mt-3">
+                {[1, 2, 3, 4].map((s) => (
+                  <div
+                    key={s}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      s <= completedSessions
+                        ? "bg-emerald-400"
+                        : s === cycleNumber
+                        ? "bg-emerald-400/40 border border-emerald-400/60"
+                        : "bg-zinc-800 border border-white/[0.06]"
+                    }`}
+                  />
+                ))}
+                <span className="text-xs text-slate-400 font-mono tabular-nums tracking-tight ml-1">
+                  Cycle {cycleNumber} of 4
+                </span>
+              </div>
+            </div>
+
+            {/* Right Side: Next Session Details */}
+            <div className="lg:col-span-7 rounded-2xl border border-white/[0.06] bg-zinc-950/60 p-4 sm:p-5 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-semibold text-white tracking-tight">
+                    Next session
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    Session blueprint &amp; focus environment
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowBlueprintModal(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900/50 hover:bg-zinc-800 border border-white/[0.06] text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  <Edit3 className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>{blueprintGoal ? "Edit blueprint" : "Set target"}</span>
+                </button>
+              </div>
+
+              <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50">
+                <div className="p-3 sm:p-3.5 flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs text-slate-400 shrink-0">
+                    <Target className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Target</span>
+                  </div>
+                  <div className="text-right min-w-0">
+                    <div className="text-xs sm:text-sm font-semibold text-white truncate">
+                      {blueprintGoal || "Pick an MIT"}
+                    </div>
+                    {blueprintPlannedWork && (
+                      <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                        {blueprintPlannedWork}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="p-3 sm:p-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs text-slate-400 shrink-0">
+                    <Globe className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Allowed</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                    {effectiveAllowedDomains.length > 0 ? (
+                      <>
+                        <span className="text-xs font-mono text-slate-200">
+                          {effectiveAllowedDomains.slice(0, 2).join(", ")}
+                        </span>
+                        {effectiveAllowedDomains.length > 2 && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.06] text-[10px] font-mono tabular-nums text-slate-300">
+                            +{effectiveAllowedDomains.length - 2}
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <span className="text-xs text-slate-400">Essential tools only</span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setShowAllowlistModal(true)}
+                      className="ml-1 text-[11px] font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                    >
+                      Edit
+                    </button>
+                  </div>
+                </div>
+
+                <div className="p-3 sm:p-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs text-slate-400 shrink-0">
+                    <Headphones className="w-3.5 h-3.5 text-indigo-400" />
+                    <span>Sound</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                    <span className="text-xs font-medium text-slate-200 mr-1">
+                      {selectedSound}
+                    </span>
+                    {sounds.map((s) => (
+                      <button
+                        key={s.name}
+                        type="button"
+                        onClick={() => handleSoundSelect(s.name)}
+                        title={s.name}
+                        className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                          selectedSound === s.name && soundPlaying
+                            ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
+                            : "bg-zinc-950/60 border border-white/[0.06] text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {s.icon}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Session Indicators */}
-        <div className="flex items-center gap-1.5 sm:gap-2 mt-1.5 sm:mt-2">
-          {[1, 2, 3, 4].map((s) => (
-            <div
-              key={s}
-              className={`w-2 h-2 rounded-full transition-all ${
-                s <= completedSessions
-                  ? "bg-emerald-400 shadow-[0_0_8px_#10b981]"
-                  : "bg-slate-800 border border-white/10"
-              }`}
-            />
-          ))}
-          <span className="text-[10px] text-slate-400 font-mono ml-1">
-            Session {completedSessions}/4
-          </span>
-        </div>
-      </div>
-
-      {/* Timer Action Controls & Ambient Sound Select */}
-      <div className="space-y-3 sm:space-y-4 pt-1 sm:pt-2">
-        {/* Play/Pause / Panic Button / Reset / Skip Action Buttons */}
-        <div className="flex items-center justify-center gap-2 sm:gap-4 flex-wrap">
-          {/* Friction-based Panic Button replaces direct quit during Focus mode */}
-          {mode === "focus" ? (
-            <PanicButton onTrigger={handlePanicTrigger} />
-          ) : (
-            <button
-              onClick={handleReset}
-              className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
-              title="Reset Timer"
-            >
-              <RotateCcw className="w-4 h-4" />
-            </button>
-          )}
-
-          <motion.button
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={toggleTimer}
-            className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm text-slate-950 transition-all shadow-xl cursor-pointer ${
-              timerActive
-                ? "bg-gradient-to-r from-amber-400 to-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.4)]"
-                : "bg-gradient-to-r from-emerald-400 to-teal-300 shadow-[0_0_25px_rgba(16,185,129,0.5)]"
-            }`}
-          >
-            {timerActive ? (
-              <>
-                <Pause className="w-4 h-4 fill-slate-950" />
-                <span>Pause</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-4 h-4 fill-slate-950" />
-                <span>Start Focus</span>
-              </>
-            )}
-          </motion.button>
-
-          <button
-            onClick={handleSkip}
-            className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
-            title="Skip Session"
-          >
-            <SkipForward className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Ambient Sound Selector */}
-        <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-1.5 text-slate-400 font-medium">
-            <Headphones className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Soundscape:</span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {sounds.map((s) => (
+          {/* Bottom Prominent Action Bar */}
+          <div className="pt-2 border-t border-white/[0.06] flex items-center justify-center gap-3 flex-wrap">
+            {mode === "focus" && timerActive ? (
+              <PanicButton onTrigger={handlePanicTrigger} />
+            ) : timerActive ? (
               <button
-                key={s.name}
-                onClick={() => handleSoundSelect(s.name)}
-                className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
-                  selectedSound === s.name && soundPlaying
-                    ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shadow-[0_0_8px_rgba(99,102,241,0.3)]"
-                    : "bg-slate-900/40 text-slate-400 hover:bg-slate-800"
+                onClick={handleReset}
+                className="p-2.5 sm:p-3 rounded-xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white transition-all active:scale-95 cursor-pointer"
+                title="Reset Timer"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            ) : null}
+
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={toggleTimer}
+              className={`flex items-center justify-center gap-2 px-7 sm:px-9 py-3 rounded-xl font-semibold text-sm text-zinc-950 transition-all cursor-pointer ${
+                timerActive
+                  ? "bg-amber-400 hover:bg-amber-300"
+                  : "bg-emerald-500 hover:bg-emerald-400"
+              }`}
+            >
+              {timerActive ? (
+                <>
+                  <Pause className="w-4 h-4 fill-zinc-950" />
+                  <span>Pause</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-4 h-4 fill-zinc-950" />
+                  <span>Start {blockMinutes}m block</span>
+                </>
+              )}
+            </motion.button>
+
+            <button
+              onClick={handleSkip}
+              className="p-2.5 sm:p-3 rounded-xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white transition-all active:scale-95 cursor-pointer"
+              title="Skip Session"
+            >
+              <SkipForward className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Main Timer Dial & Numerical Countdown */}
+          <div className="relative py-2 sm:py-4 md:py-6 flex flex-col items-center justify-center">
+            <div className="relative w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center">
+              {/* Outer SVG Ring with viewBox to scale cleanly */}
+              <svg viewBox="0 0 192 192" className="w-full h-full transform -rotate-90">
+                <circle
+                  cx="96"
+                  cy="96"
+                  r={ringRadius}
+                  className="stroke-slate-800/80"
+                  strokeWidth="6"
+                  fill="transparent"
+                />
+                <motion.circle
+                  cx="96"
+                  cy="96"
+                  r={ringRadius}
+                  className="stroke-emerald-400"
+                  strokeWidth="6"
+                  strokeDasharray={ringCircumference}
+                  animate={{ strokeDashoffset: ringDashoffset }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  strokeLinecap="round"
+                  fill="transparent"
+                />
+              </svg>
+
+              {/* Time Display inside Ring */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span className="text-3xl sm:text-4xl md:text-5xl font-black tabular-nums tracking-tight font-mono text-white">
+                  {displayTime}
+                </span>
+                <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-0.5 sm:mt-1 flex items-center gap-1">
+                  {timerActive ? (
+                    mode === "focus" ? (
+                      <span className="text-emerald-400 flex items-center gap-1 font-bold">
+                        <Lock className="w-2.5 h-2.5 animate-pulse" />
+                        Lockdown Active
+                      </span>
+                    ) : (
+                      <>
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+                        Recovery Mode
+                      </>
+                    )
+                  ) : (
+                    "Ready to Flow"
+                  )}
+                </span>
+              </div>
+            </div>
+
+            {/* Session Indicators */}
+            <div className="flex items-center gap-1.5 sm:gap-2 mt-1.5 sm:mt-2">
+              {[1, 2, 3, 4].map((s) => (
+                <div
+                  key={s}
+                  className={`w-2 h-2 rounded-full transition-all ${
+                    s <= completedSessions
+                      ? "bg-emerald-400"
+                      : s === cycleNumber
+                      ? "bg-emerald-400/40 border border-emerald-400/60"
+                      : "bg-slate-800 border border-white/[0.06]"
+                  }`}
+                />
+              ))}
+              <span className="text-[10px] text-slate-400 font-mono tabular-nums tracking-tight ml-1">
+                Cycle {cycleNumber} of 4
+              </span>
+            </div>
+          </div>
+
+          {/* Timer Action Controls & Ambient Sound Select */}
+          <div className="space-y-3 sm:space-y-4 pt-1 sm:pt-2">
+            {/* Play/Pause / Panic Button / Reset / Skip Action Buttons */}
+            <div className="flex items-center justify-center gap-2 sm:gap-4 flex-wrap">
+              {/* Friction-based Panic Button only appears when actively running in Focus mode */}
+              {mode === "focus" && timerActive ? (
+                <PanicButton onTrigger={handlePanicTrigger} />
+              ) : timerActive ? (
+                <button
+                  onClick={handleReset}
+                  className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
+                  title="Reset Timer"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+              ) : null}
+
+              <motion.button
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={toggleTimer}
+                className={`flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm text-zinc-950 transition-all cursor-pointer ${
+                  timerActive
+                    ? "bg-gradient-to-r from-amber-400 to-amber-300"
+                    : "bg-gradient-to-r from-emerald-400 to-teal-300"
                 }`}
               >
-                <span>{s.icon}</span>{" "}
-                <span className="hidden sm:inline">{s.name}</span>
+                {timerActive ? (
+                  <>
+                    <Pause className="w-4 h-4 fill-zinc-950" />
+                    <span>Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4 fill-zinc-950" />
+                    <span>Start {blockMinutes}m block</span>
+                  </>
+                )}
+              </motion.button>
+
+              <button
+                onClick={handleSkip}
+                className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white hover:border-white/20 transition-all active:scale-95 cursor-pointer"
+                title="Skip Session"
+              >
+                <SkipForward className="w-4 h-4" />
               </button>
-            ))}
+            </div>
+
+            {/* Ambient Sound Selector */}
+            <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs">
+              <div className="flex items-center gap-1.5 text-slate-400 font-medium">
+                <Headphones className="w-3.5 h-3.5 text-indigo-400" />
+                <span>Soundscape:</span>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                {sounds.map((s) => (
+                  <button
+                    key={s.name}
+                    onClick={() => handleSoundSelect(s.name)}
+                    className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all ${
+                      selectedSound === s.name && soundPlaying
+                        ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
+                        : "bg-zinc-900/50 text-slate-400 hover:bg-slate-800"
+                    }`}
+                  >
+                    <span>{s.icon}</span>{" "}
+                    <span className="hidden sm:inline">{s.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 }

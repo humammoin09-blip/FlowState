@@ -72,8 +72,8 @@ export default function TimeBlindnessQuiz() {
   }
 
   return (
-    <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+    <div className="bg-slate-900/60 border border-white/[0.06] rounded-2xl p-6 sm:p-7 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-4">
         <div>
           <h3 className="text-lg font-bold text-white">
             5-Question Time Blindness Self-Check
@@ -91,7 +91,7 @@ export default function TimeBlindnessQuiz() {
         {QUESTIONS.map((q) => (
           <fieldset
             key={q.id}
-            className="bg-slate-950/60 border border-white/10 rounded-xl p-4 space-y-3"
+            className="bg-zinc-950/60 border border-white/[0.06] rounded-xl p-4 space-y-3"
           >
             <legend className="text-sm font-medium text-slate-200 leading-relaxed px-1">
               {q.prompt}
@@ -105,7 +105,7 @@ export default function TimeBlindnessQuiz() {
                     className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg border text-xs font-medium cursor-pointer transition ${
                       isSelected
                         ? "bg-emerald-500/15 border-emerald-500/50 text-emerald-300"
-                        : "bg-slate-900/60 border-white/10 text-slate-300 hover:border-white/25"
+                        : "bg-slate-900/60 border-white/[0.06] text-slate-300 hover:border-white/25"
                     }`}
                   >
                     <input
@@ -137,7 +137,7 @@ export default function TimeBlindnessQuiz() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-slate-900/80 border border-white/10 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-slate-900/80 border border-white/[0.06] transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>

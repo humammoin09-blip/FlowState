@@ -93,7 +93,7 @@ export function Sidebar({
         initial={false}
         animate={{ width: isCollapsed ? 84 : 240 }}
         transition={{ duration: 0.25, ease: "easeInOut" }}
-        className="hidden h-screen shrink-0 flex-col border-r border-slate-800/80 bg-slate-950/90 backdrop-blur-xl md:flex"
+        className="hidden h-screen shrink-0 flex-col border-r border-slate-800/80 bg-zinc-950/90 backdrop-blur-xl md:flex"
       >
         <button
           type="button"
@@ -172,7 +172,7 @@ export function Sidebar({
           >
             <div className="relative shrink-0">
               <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 p-[1px]">
-                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-slate-950 text-[10px] font-semibold text-white">
+                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-zinc-950 text-[10px] font-semibold text-white">
                   {userAvatar && (userAvatar.startsWith("data:image/") || userAvatar.startsWith("http")) ? (
                     <img src={userAvatar} alt="Avatar" className="h-full w-full object-cover" />
                   ) : userAvatar ? (
@@ -260,7 +260,7 @@ export function Sidebar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={onCloseMobile}
-              className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+              className="fixed inset-0 bg-zinc-950/80 backdrop-blur-sm"
             />
 
             <motion.aside
@@ -268,7 +268,7 @@ export function Sidebar({
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 340, damping: 30 }}
-              className="relative z-10 flex h-full w-[82%] max-w-[18rem] flex-col border-r border-slate-800 bg-slate-950/95"
+              className="relative z-10 flex h-full w-[82%] max-w-[18rem] flex-col border-r border-slate-800 bg-zinc-950/95"
             >
               <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3.5">
                 <div className="flex items-center gap-2.5">
@@ -334,7 +334,7 @@ export function Sidebar({
                 >
                   <div className="relative shrink-0">
                     <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 p-[1px]">
-                      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-slate-950 text-[10px] font-semibold text-white">
+                      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-zinc-950 text-[10px] font-semibold text-white">
                         {userAvatar && (userAvatar.startsWith("data:image/") || userAvatar.startsWith("http")) ? (
                           <img src={userAvatar} alt="Avatar" className="h-full w-full object-cover" />
                         ) : userAvatar ? (

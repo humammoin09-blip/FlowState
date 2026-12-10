@@ -43,7 +43,7 @@ export function Navbar({ onMenuClick, onStartFocus }: NavbarProps) {
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
             <p className="text-sm font-medium text-zinc-100">Live · In Flow</p>
             <span className="hidden font-mono text-xs text-zinc-500 sm:inline">
@@ -79,7 +79,7 @@ export function Navbar({ onMenuClick, onStartFocus }: NavbarProps) {
           onClick={onStartFocus}
           whileHover={{ y: -1 }}
           whileTap={{ scale: 0.97 }}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-500/90 px-3 text-sm font-medium text-zinc-950 shadow-[0_0_24px_rgba(16,185,129,0.35)] transition hover:bg-emerald-400"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-500/90 px-3 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400"
         >
           <IconTimer className="h-4 w-4" />
           <span className="hidden sm:inline">Start focus</span>

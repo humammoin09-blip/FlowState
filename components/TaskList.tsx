@@ -956,7 +956,7 @@ export default function TaskList(props?: TaskListProps) {
   };
 
   return (
-    <div className="space-y-4 rounded-[28px] border border-slate-800 bg-slate-950/70 p-3 shadow-[0_18px_40px_rgba(2,6,23,0.35)] sm:p-4">
+    <div className="space-y-4 rounded-[28px] border border-slate-800 bg-zinc-950/70 p-3 shadow-[0_18px_40px_rgba(2,6,23,0.35)] sm:p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300">
@@ -968,7 +968,7 @@ export default function TaskList(props?: TaskListProps) {
         {tasks.some((t) => t.completed || t.remainingSeconds === 0) && (
           <button
             onClick={clearCompletedTasks}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-[10px] font-medium text-slate-300 transition hover:border-slate-600 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-zinc-900/50 px-2.5 py-1.5 text-[10px] font-medium text-slate-300 transition hover:border-slate-600 hover:text-white"
             title="Clean up completed tasks without restarting them"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -1004,7 +1004,7 @@ export default function TaskList(props?: TaskListProps) {
           value={newTaskTitle}
           onChange={(e) => setNewTaskTitle(e.target.value)}
           placeholder="Add a new task..."
-          className="h-11 rounded-xl border border-slate-800 bg-slate-900/80 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500/40 focus:outline-none"
+          className="h-11 rounded-xl border border-slate-800 bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500/40 focus:outline-none"
         />
 
         <input
@@ -1012,13 +1012,13 @@ export default function TaskList(props?: TaskListProps) {
           value={newTaskDuration}
           onChange={(e) => setNewTaskDuration(e.target.value)}
           placeholder="Minutes"
-          className="h-11 rounded-xl border border-slate-800 bg-slate-900/80 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500/40 focus:outline-none"
+          className="h-11 rounded-xl border border-slate-800 bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500/40 focus:outline-none"
         />
 
         <select
           value={newTaskPriority}
           onChange={(e) => setNewTaskPriority(e.target.value)}
-          className="h-11 rounded-xl border border-slate-800 bg-slate-900/80 px-3 text-sm text-slate-200 focus:border-cyan-500/40 focus:outline-none"
+          className="h-11 rounded-xl border border-slate-800 bg-zinc-900/50 px-3 text-sm text-slate-200 focus:border-cyan-500/40 focus:outline-none"
         >
           <option value="High">High</option>
           <option value="Medium">Medium</option>
@@ -1038,7 +1038,7 @@ export default function TaskList(props?: TaskListProps) {
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-3 animate-pulse">
+              <div key={i} className="flex items-center justify-between rounded-2xl border border-slate-800 bg-zinc-900/50 p-3 animate-pulse">
                 <div className="flex items-center gap-3">
                   <div className="h-5 w-5 rounded-md bg-slate-800" />
                   <div className="h-4 w-32 rounded-full bg-slate-800" />
@@ -1052,7 +1052,7 @@ export default function TaskList(props?: TaskListProps) {
             ))}
           </div>
         ) : tasks.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-4 py-10 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-zinc-900/50 px-4 py-10 text-center">
             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300">
               <ClipboardList className="h-6 w-6" />
             </div>
@@ -1067,8 +1067,8 @@ export default function TaskList(props?: TaskListProps) {
               key={task.id}
               className={`flex flex-col gap-3 rounded-2xl border p-3 transition sm:flex-row sm:items-center sm:justify-between ${
                 task.completed
-                  ? "border-slate-800 bg-slate-900/50 text-slate-500 line-through"
-                  : "border-slate-800 bg-slate-900/70 text-slate-100 hover:border-slate-700"
+                  ? "border-slate-800 bg-zinc-900/50 text-slate-500 line-through"
+                  : "border-slate-800 bg-zinc-900/50 text-slate-100 hover:border-slate-700"
               }`}
             >
               <div className="flex min-w-0 items-center gap-3">

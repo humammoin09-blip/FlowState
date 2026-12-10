@@ -25,9 +25,9 @@ export default function LandingPage() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Minimal Header */}
-      <header className="border-b border-slate-800/80 bg-slate-950">
+      <header className="border-b border-slate-800/80 bg-zinc-950">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/landing" className="flex items-center gap-2.5 text-slate-100">
             <div className="w-8 h-8 rounded-lg bg-slate-900 border border-emerald-500/40 flex items-center justify-center">
@@ -78,7 +78,7 @@ export default function LandingPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden">
             {/* Mock Browser Top Bar */}
-            <div className="px-4 py-3 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
+            <div className="px-4 py-3 border-b border-slate-800 bg-zinc-950 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-slate-700" />
                 <span className="w-3 h-3 rounded-full bg-slate-700" />
@@ -94,7 +94,7 @@ export default function LandingPage() {
             </div>
 
             {/* Mock Dashboard Layout */}
-            <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-950">
+            <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-zinc-950">
               {/* Left Column: Timer & Blocker */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 space-y-5">
@@ -121,7 +121,7 @@ export default function LandingPage() {
                     <span className="px-5 py-2.5 rounded-lg bg-emerald-500 text-slate-950 text-sm font-bold">
                       Focus Active
                     </span>
-                    <span className="px-5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 text-sm font-medium">
+                    <span className="px-5 py-2.5 rounded-lg bg-zinc-950 border border-slate-800 text-slate-300 text-sm font-medium">
                       End Sprint
                     </span>
                   </div>
@@ -184,8 +184,8 @@ export default function LandingPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Card 1: Hard Blocker */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
-              <div className="w-11 h-11 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
+              <div className="w-11 h-11 rounded-xl bg-zinc-950 border border-slate-800 flex items-center justify-center">
                 <Shield className="w-5 h-5 text-emerald-500" />
               </div>
               <h2 className="text-xl font-bold text-slate-100">Hard Blocker</h2>
@@ -195,8 +195,8 @@ export default function LandingPage() {
             </div>
 
             {/* Card 2: AI Coach */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
-              <div className="w-11 h-11 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
+              <div className="w-11 h-11 rounded-xl bg-zinc-950 border border-slate-800 flex items-center justify-center">
                 <Brain className="w-5 h-5 text-emerald-500" />
               </div>
               <h2 className="text-xl font-bold text-slate-100">AI Coach</h2>
@@ -206,8 +206,8 @@ export default function LandingPage() {
             </div>
 
             {/* Card 3: MIT Tasks */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
-              <div className="w-11 h-11 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
+              <div className="w-11 h-11 rounded-xl bg-zinc-950 border border-slate-800 flex items-center justify-center">
                 <CheckSquare className="w-5 h-5 text-emerald-500" />
               </div>
               <h2 className="text-xl font-bold text-slate-100">MIT Tasks</h2>
@@ -217,8 +217,8 @@ export default function LandingPage() {
             </div>
 
             {/* Card 4: Immutable Streak */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
-              <div className="w-11 h-11 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
+              <div className="w-11 h-11 rounded-xl bg-zinc-950 border border-slate-800 flex items-center justify-center">
                 <Flame className="w-5 h-5 text-emerald-500" />
               </div>
               <h2 className="text-xl font-bold text-slate-100">Immutable Streak</h2>
@@ -239,14 +239,14 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Step 1 */}
-            <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/10 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+            <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/[0.06] p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
               <span
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-extrabold text-white/5 leading-none"
               >
                 1
               </span>
-              <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-950 border border-emerald-500/30 text-emerald-500 font-bold text-sm">
+              <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-emerald-500/30 text-emerald-500 font-bold text-sm">
                 1
               </div>
               <h3 className="text-xl font-bold text-slate-100 relative z-10">
@@ -258,14 +258,14 @@ export default function LandingPage() {
             </div>
 
             {/* Step 2 */}
-            <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/10 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+            <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/[0.06] p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
               <span
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-extrabold text-white/5 leading-none"
               >
                 2
               </span>
-              <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-950 border border-emerald-500/30 text-emerald-500 font-bold text-sm">
+              <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-emerald-500/30 text-emerald-500 font-bold text-sm">
                 2
               </div>
               <h3 className="text-xl font-bold text-slate-100 relative z-10">
@@ -277,14 +277,14 @@ export default function LandingPage() {
             </div>
 
             {/* Step 3 */}
-            <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/10 p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+            <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/[0.06] p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
               <span
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-extrabold text-white/5 leading-none"
               >
                 3
               </span>
-              <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-950 border border-emerald-500/30 text-emerald-500 font-bold text-sm">
+              <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-emerald-500/30 text-emerald-500 font-bold text-sm">
                 3
               </div>
               <h3 className="text-xl font-bold text-slate-100 relative z-10">
@@ -300,7 +300,7 @@ export default function LandingPage() {
       </main>
 
       {/* 4-Column SaaS Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 pt-14 pb-8 px-4 sm:px-6 lg:px-8">
+      <footer className="border-t border-slate-900 bg-zinc-950 pt-14 pb-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
             {/* Column 1 (Brand) */}

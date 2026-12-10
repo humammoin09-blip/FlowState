@@ -73,7 +73,7 @@ export default function HowToStayDisciplinedPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Article Schema for SEO */}
       <script
         type="application/ld+json"
@@ -87,14 +87,14 @@ export default function HowToStayDisciplinedPage() {
       </div>
 
       {/* Top Header */}
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-slate-100 hover:text-white transition group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-600 p-[1px]">
+              <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
               </div>
             </div>
@@ -106,7 +106,7 @@ export default function HowToStayDisciplinedPage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 hover:border-emerald-500/30 transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 border border-white/[0.06] hover:border-emerald-500/30 transition shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
@@ -138,7 +138,7 @@ export default function HowToStayDisciplinedPage() {
             </h1>
 
             {/* Intro Problem Statement */}
-            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-3">
+            <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 backdrop-blur-sm text-slate-300 leading-relaxed text-base sm:text-lg space-y-3">
               <p>
                 We have all experienced the intoxicating rush of inspiration. You watch a stirring video on Sunday evening, write down ambitious weekly goals, reorganize your desk, and swear that this week will be different. For forty-eight hours, you feel unstoppable.
               </p>
@@ -153,7 +153,7 @@ export default function HowToStayDisciplinedPage() {
 
           {/* Section 1: Why Motivation Fails */}
           <section className="space-y-4">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
                 <Flame className="w-5 h-5 text-rose-400" />
                 Why Motivation Fails: An Emotion, Not a System
@@ -175,7 +175,7 @@ export default function HowToStayDisciplinedPage() {
 
           {/* Section 2: The 3 Pillars of Discipline */}
           <section className="space-y-6">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
                 <Layers className="w-5 h-5 text-emerald-400" />
                 The 3 Pillars of Unbreakable Discipline
@@ -188,7 +188,7 @@ export default function HowToStayDisciplinedPage() {
 
             <div className="grid gap-6">
               {/* Pillar 1 */}
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 backdrop-blur-sm space-y-3">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 backdrop-blur-sm space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-sm">
                     1
@@ -200,13 +200,13 @@ export default function HowToStayDisciplinedPage() {
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   Your physical and digital environment dictates your default actions. If your smartphone rests in your peripheral vision on your desk, your brain drains valuable executive function simply suppressing the urge to tap it. Research consistently confirms that people with the highest self-control actually employ willpower the least: they proactively sculpt their surroundings so tempting choices do not exist in their immediate sphere.
                 </p>
-                <div className="p-4 rounded-xl bg-slate-950/60 border border-white/5 text-xs sm:text-sm text-slate-400">
+                <div className="p-4 rounded-xl bg-zinc-950/60 border border-white/5 text-xs sm:text-sm text-slate-400">
                   <strong className="text-slate-200">Execution Rule:</strong> Keep your mobile phone in another room or zipped inside your backpack before sitting down. Close all browser tabs that are unrelated to your current lecture or assignment before opening your workspace.
                 </div>
               </div>
 
               {/* Pillar 2 */}
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 backdrop-blur-sm space-y-3">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 backdrop-blur-sm space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-sm">
                     2
@@ -224,7 +224,7 @@ export default function HowToStayDisciplinedPage() {
               </div>
 
               {/* Pillar 3 */}
-              <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-6 backdrop-blur-sm space-y-3">
+              <div className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 backdrop-blur-sm space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-bold text-sm">
                     3
@@ -245,7 +245,7 @@ export default function HowToStayDisciplinedPage() {
 
           {/* Section 3: How FlowState Enforces Discipline */}
           <section className="space-y-5">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-emerald-400" />
                 How FlowState Enforces Discipline Automatically
@@ -258,7 +258,7 @@ export default function HowToStayDisciplinedPage() {
 
             <div className="grid gap-5 sm:grid-cols-3">
               {/* Daily Blueprint */}
-              <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/10 space-y-2.5">
+              <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/[0.06] space-y-2.5">
                 <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
                   <CalendarCheck className="w-4 h-4" />
                   <span>Daily Blueprint</span>
@@ -270,7 +270,7 @@ export default function HowToStayDisciplinedPage() {
               </div>
 
               {/* Surgical Blocker */}
-              <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/10 space-y-2.5">
+              <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/[0.06] space-y-2.5">
                 <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
                   <Shield className="w-4 h-4" />
                   <span>Surgical Blocker</span>
@@ -296,7 +296,7 @@ export default function HowToStayDisciplinedPage() {
               </div>
 
               {/* AI Coach */}
-              <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/10 space-y-2.5">
+              <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/[0.06] space-y-2.5">
                 <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
                   <BrainCircuit className="w-4 h-4" />
                   <span>AI Focus Coach</span>
@@ -311,7 +311,7 @@ export default function HowToStayDisciplinedPage() {
 
           {/* Section 4: Daily Discipline Routine */}
           <section className="space-y-4">
-            <div className="border-b border-white/10 pb-3">
+            <div className="border-b border-white/[0.06] pb-3">
               <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
                 <Sun className="w-5 h-5 text-amber-400" />
                 Daily Discipline Routine (Example)
@@ -323,7 +323,7 @@ export default function HowToStayDisciplinedPage() {
             </p>
 
             <div className="space-y-3 pt-2">
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/10">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/[0.06]">
                 <div className="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold shrink-0 mt-0.5">
                   07:30 AM
                 </div>
@@ -335,7 +335,7 @@ export default function HowToStayDisciplinedPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/10">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/[0.06]">
                 <div className="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold shrink-0 mt-0.5">
                   08:15 AM
                 </div>
@@ -347,7 +347,7 @@ export default function HowToStayDisciplinedPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/10">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/[0.06]">
                 <div className="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold shrink-0 mt-0.5">
                   09:00 AM
                 </div>
@@ -359,7 +359,7 @@ export default function HowToStayDisciplinedPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/10">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/[0.06]">
                 <div className="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 font-mono text-xs font-bold shrink-0 mt-0.5">
                   12:30 PM
                 </div>
@@ -371,7 +371,7 @@ export default function HowToStayDisciplinedPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/10">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/40 border border-white/[0.06]">
                 <div className="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 font-mono text-xs font-bold shrink-0 mt-0.5">
                   05:00 PM
                 </div>
@@ -410,7 +410,7 @@ export default function HowToStayDisciplinedPage() {
           </section>
 
           {/* CTA Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/40 p-8 sm:p-10">
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 space-y-6 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
@@ -437,7 +437,7 @@ export default function HowToStayDisciplinedPage() {
 
                 <Link
                   href="/vs/cold-turkey"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 hover:border-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-white/[0.06] hover:border-white/20 transition-colors"
                 >
                   <ArrowRight className="w-4 h-4 text-emerald-400" />
                   <span>Explore Blocker Comparison</span>
