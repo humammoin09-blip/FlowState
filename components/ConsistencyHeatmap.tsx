@@ -749,6 +749,33 @@ export function ConsistencyHeatmap() {
                 </div>
               ))}
             </div>
+          ) : totalFocusHours === 0 ? (
+            <div className="relative py-2">
+              <div className="grid grid-cols-7 gap-2 max-w-xl mx-auto opacity-60 pointer-events-none select-none">
+                {Array.from({ length: 28 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="h-9 rounded-lg bg-zinc-800/50 border border-white/[0.04]"
+                  />
+                ))}
+              </div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-4">
+                <p className="text-sm font-medium text-zinc-200">
+                  Your week starts with your first session.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(new CustomEvent("flowstate_start_timer"));
+                    }
+                  }}
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-white/15 bg-zinc-950/80 hover:bg-white/[0.06] text-zinc-200 transition-colors cursor-pointer"
+                >
+                  Start session
+                </button>
+              </div>
+            </div>
           ) : activeView === "weekly" ? (
             <div className="space-y-4">
               <div className="relative h-48 flex items-end justify-between gap-3 sm:gap-6 px-4 pt-6 pb-2">

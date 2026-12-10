@@ -1003,8 +1003,8 @@ export default function TaskList(props?: TaskListProps) {
           type="text"
           value={newTaskTitle}
           onChange={(e) => setNewTaskTitle(e.target.value)}
-          placeholder="Add a new task..."
-          className="h-11 rounded-xl border border-slate-800 bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500/40 focus:outline-none"
+          placeholder="What's the one thing that makes today a win?"
+          className="h-11 rounded-xl border border-white/[0.06] bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-zinc-400 focus:border-cyan-500/40 focus:outline-none"
         />
 
         <input
@@ -1052,14 +1052,43 @@ export default function TaskList(props?: TaskListProps) {
             ))}
           </div>
         ) : tasks.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-zinc-900/50 px-4 py-10 text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300">
-              <ClipboardList className="h-6 w-6" />
+          <div className="space-y-2.5 pt-1">
+            <div className="flex items-center justify-between px-1">
+              <span className="text-xs text-zinc-400">
+                Prioritize your highest-leverage work
+              </span>
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+              >
+                <span>✨</span>
+                <span>Suggest with AI</span>
+              </button>
             </div>
-            <p className="text-sm font-semibold text-slate-100">No active MIT tasks yet</p>
-            <p className="mt-1 max-w-sm text-xs text-slate-400">
-              Add your Most Important Tasks above to prioritize high-impact work and keep focus running smoothly.
-            </p>
+
+            <div className="space-y-2 pointer-events-none select-none">
+              {[
+                { title: "Ship core onboarding flow", mins: "50m", priority: "High" },
+                { title: "Review architecture RFC", mins: "25m", priority: "Medium" },
+                { title: "Clear inbox & async replies", mins: "15m", priority: "Low" },
+              ].map((ghost, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-zinc-900/50 px-3 py-2.5 opacity-30"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Square className="h-4 w-4 text-zinc-400 shrink-0" />
+                    <span className="truncate text-sm text-zinc-200">{ghost.title}</span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0 text-xs text-zinc-400">
+                    <span className="font-mono">{ghost.mins}</span>
+                    <span className="rounded-md border border-white/[0.06] px-2 py-0.5 text-[10px]">
+                      {ghost.priority}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           tasks.map((task) => (
