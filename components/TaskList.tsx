@@ -962,7 +962,7 @@ export default function TaskList(props?: TaskListProps) {
           <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300">
             <Sparkles className="h-4 w-4" />
           </span>
-          <h2 className="text-lg font-semibold tracking-tight text-slate-50 sm:text-xl">Most Important Tasks</h2>
+          <h2 className="text-sm font-medium text-zinc-200">Most Important Tasks</h2>
         </div>
 
         {tasks.some((t) => t.completed || t.remainingSeconds === 0) && (

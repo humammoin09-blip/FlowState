@@ -133,7 +133,7 @@ export function RecentBlueprints({
             <Layers className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-medium text-zinc-200 flex items-center gap-2">
               Recent Blueprints
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/[0.06] text-slate-300">
                 Last 5

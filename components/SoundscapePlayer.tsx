@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { Volume2, VolumeX, Music, CloudRain, Flame, Radio, Play, Pause } from "lucide-react";
+import { Volume2, VolumeX, Music, CloudRain, Brain, Play, Pause } from "lucide-react";
 
 export const SOUND_CHANGE_EVENT = "flowstate_sound_change";
 
@@ -142,9 +142,9 @@ export default function SoundscapePlayer({ compact = false }: SoundscapePlayerPr
         )}
         <div className="flex items-center gap-2 min-w-0">
           {isPlaying ? (
-            <Volume2 className="h-4 w-4 shrink-0 text-emerald-400" />
+            <Volume2 className="h-4 w-4 shrink-0 text-zinc-400" strokeWidth={1.5} />
           ) : (
-            <VolumeX className="h-4 w-4 shrink-0 text-zinc-400" />
+            <VolumeX className="h-4 w-4 shrink-0 text-zinc-400" strokeWidth={1.5} />
           )}
           <span className="truncate font-medium text-zinc-300">{displaySound}</span>
         </div>
@@ -196,10 +196,10 @@ export default function SoundscapePlayer({ compact = false }: SoundscapePlayerPr
                 : "bg-neutral-950/50 border-neutral-800 text-neutral-400 hover:bg-neutral-800 hover:text-white"
             }`}
           >
-            {name === "Rain" && <CloudRain className="w-3 h-3" />}
-            {name === "Lo-Fi" && <Radio className="w-3 h-3" />}
-            {name === "Alpha" && <Flame className="w-3 h-3" />}
-            {name === "Silent" && <VolumeX className="w-3 h-3" />}
+            {name === "Rain" && <CloudRain className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
+            {name === "Lo-Fi" && <Music className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
+            {name === "Alpha" && <Brain className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
+            {name === "Silent" && <VolumeX className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
             {name}
           </button>
         ))}

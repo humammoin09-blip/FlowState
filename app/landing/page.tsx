@@ -38,7 +38,7 @@ export default function LandingPage() {
 
           <Link
             href="/?launch=1"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-white/15 bg-transparent text-white hover:bg-white/[0.06] transition-colors"
           >
             <span>Launch FlowState</span>
             <ArrowRight className="w-4 h-4" />
@@ -57,6 +57,15 @@ export default function LandingPage() {
             <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
               The only deep work timer with a built-in AI accountability coach and a hard website blocker.
             </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/?launch=1"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition-colors"
+              >
+                <span>Launch FlowState →</span>
+              </Link>
+            </div>
           </div>
         </section>
 

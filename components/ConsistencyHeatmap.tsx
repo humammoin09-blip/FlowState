@@ -623,7 +623,7 @@ export function ConsistencyHeatmap() {
         {/* Header & Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/[0.06]">
           <div>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-sm font-medium text-zinc-200">
               Consistency heatmap
             </h2>
             <p className="text-xs text-zinc-400">

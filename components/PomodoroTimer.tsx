@@ -2150,16 +2150,6 @@ export function PomodoroTimer({
                 <SlidersHorizontal className="w-3.5 h-3.5" />
               </button>
             )}
-
-            <span
-              className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${modeColors[mode].badge}`}
-            >
-              {mode === "focus"
-                ? "Deep Work"
-                : mode === "shortBreak"
-                ? "Short Rest"
-                : "Long Recovery"}
-            </span>
           </div>
         </div>
 
@@ -2760,7 +2750,7 @@ export function PomodoroTimer({
             <div className="lg:col-span-7 rounded-2xl border border-white/[0.06] bg-zinc-950/60 p-4 sm:p-5 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-white tracking-tight">
+                  <h3 className="text-sm font-medium text-zinc-200 tracking-tight">
                     Next session
                   </h3>
                   <p className="text-xs text-slate-400">
