@@ -1004,7 +1004,7 @@ export default function TaskList(props?: TaskListProps) {
           value={newTaskTitle}
           onChange={(e) => setNewTaskTitle(e.target.value)}
           placeholder="What's the one thing that makes today a win?"
-          className="h-11 rounded-xl border border-white/[0.06] bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-zinc-400 focus:border-cyan-500/40 focus:outline-none"
+          className="h-11 rounded-xl border border-white/[0.06] bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
         />
 
         <input
@@ -1012,13 +1012,13 @@ export default function TaskList(props?: TaskListProps) {
           value={newTaskDuration}
           onChange={(e) => setNewTaskDuration(e.target.value)}
           placeholder="Minutes"
-          className="h-11 rounded-xl border border-slate-800 bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500/40 focus:outline-none"
+          className="h-11 rounded-xl border border-white/[0.06] bg-zinc-900/50 px-3 text-sm text-slate-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
         />
 
         <select
           value={newTaskPriority}
           onChange={(e) => setNewTaskPriority(e.target.value)}
-          className="h-11 rounded-xl border border-slate-800 bg-zinc-900/50 px-3 text-sm text-slate-200 focus:border-cyan-500/40 focus:outline-none"
+          className="h-11 rounded-xl border border-white/[0.06] bg-zinc-900/50 px-3 text-sm text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
         >
           <option value="High">High</option>
           <option value="Medium">Medium</option>
@@ -1027,7 +1027,7 @@ export default function TaskList(props?: TaskListProps) {
 
         <button
           type="submit"
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 text-sm font-semibold text-zinc-950 transition-all duration-150 hover:bg-emerald-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           Add
@@ -1091,45 +1091,58 @@ export default function TaskList(props?: TaskListProps) {
             </div>
           </div>
         ) : (
-          tasks.map((task) => (
-            <div
-              key={task.id}
-              className={`flex flex-col gap-3 rounded-2xl border p-3 transition sm:flex-row sm:items-center sm:justify-between ${
-                task.completed
-                  ? "border-slate-800 bg-zinc-900/50 text-slate-500 line-through"
-                  : "border-slate-800 bg-zinc-900/50 text-slate-100 hover:border-slate-700"
-              }`}
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <button type="button" onClick={() => toggleTask(task.id, task.completed)} className="flex-shrink-0">
-                  {task.completed ? (
-                    <CheckSquare className="h-5 w-5 text-emerald-400" />
-                  ) : (
-                    <Square className="h-5 w-5 text-slate-500 transition hover:text-slate-200" />
-                  )}
-                </button>
-                <span className="min-w-0 truncate text-sm font-medium">{task.title}</span>
-              </div>
+          [...tasks]
+            .sort((a, b) => Number(a.completed) - Number(b.completed))
+            .map((task) => (
+              <motion.div
+                key={task.id}
+                layout="position"
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className={`flex flex-col gap-3 rounded-2xl border border-white/[0.06] bg-zinc-900/50 p-3 transition-colors duration-150 hover:border-white/[0.12] sm:flex-row sm:items-center sm:justify-between ${
+                  task.completed ? "text-zinc-500" : "text-slate-100"
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => toggleTask(task.id, task.completed)}
+                    className="flex-shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
+                  >
+                    {task.completed ? (
+                      <CheckSquare className="h-5 w-5 text-emerald-400" />
+                    ) : (
+                      <Square className="h-5 w-5 text-zinc-400 transition-colors duration-150 hover:text-zinc-200" />
+                    )}
+                  </motion.button>
+                  <span
+                    className={`min-w-0 truncate text-sm font-medium transition-colors duration-150 ${
+                      task.completed ? "line-through text-zinc-500" : "text-slate-100"
+                    }`}
+                  >
+                    {task.title}
+                  </span>
+                </div>
 
-              <div className="flex items-center gap-2 sm:gap-3">
-                <span className="inline-flex items-center gap-1 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-medium text-cyan-300">
-                  <Clock className="h-3 w-3" />
-                  {formatTime(task.remainingSeconds)}
-                </span>
-                <span className="rounded-full border border-slate-700 bg-slate-800 px-2.5 py-1 text-[10px] font-medium text-slate-300">
-                  {task.priority}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => deleteTask(task.id)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-rose-300"
-                  title="Delete task"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          ))
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-medium text-cyan-300">
+                    <Clock className="h-3 w-3" />
+                    {formatTime(task.remainingSeconds)}
+                  </span>
+                  <span className="rounded-full border border-white/[0.06] bg-zinc-800 px-2.5 py-1 text-[10px] font-medium text-slate-300">
+                    {task.priority}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => deleteTask(task.id)}
+                    className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition-all duration-150 hover:bg-zinc-800 hover:text-rose-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
+                    title="Delete task"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              </motion.div>
+            ))
         )}
       </div>
     </div>

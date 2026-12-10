@@ -2867,7 +2867,7 @@ export function PomodoroTimer({
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={toggleTimer}
-              className={`flex items-center justify-center gap-2 px-7 sm:px-9 py-3 rounded-xl font-semibold text-sm text-zinc-950 transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 px-7 sm:px-9 py-3 rounded-xl font-semibold text-sm text-zinc-950 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer ${
                 timerActive
                   ? "bg-amber-400 hover:bg-amber-300"
                   : "bg-emerald-500 hover:bg-emerald-400"
@@ -2888,7 +2888,7 @@ export function PomodoroTimer({
 
             <button
               onClick={handleSkip}
-              className="p-2.5 sm:p-3 rounded-xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white transition-all active:scale-95 cursor-pointer"
+              className="p-2.5 sm:p-3 rounded-xl bg-zinc-900/50 border border-white/[0.06] text-slate-400 hover:text-white hover:border-white/[0.12] transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
               title="Skip Session"
             >
               <SkipForward className="w-4 h-4" />

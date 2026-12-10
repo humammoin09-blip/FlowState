@@ -665,18 +665,17 @@ export default function FlowStateDashboard() {
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.05,
+        staggerChildren: 0.03,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
+    hidden: { opacity: 0, y: 6 },
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.4, ease: "easeOut" as const },
+      transition: { duration: 0.22, ease: "easeOut" as const },
     },
   };
 

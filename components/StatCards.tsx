@@ -64,7 +64,7 @@ export function StatCards({
     : { x: 0 };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50">
+    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50 transition-colors duration-150 hover:border-white/[0.12]">
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-400">

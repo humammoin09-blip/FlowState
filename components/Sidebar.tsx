@@ -149,15 +149,22 @@ export function Sidebar({
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] transition cursor-pointer ${
+                className={`relative flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] transition-colors duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer ${
                   isActive
-                    ? "bg-white/[0.06] text-zinc-100"
+                    ? "text-zinc-100"
                     : "text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-200"
                 } ${isCollapsed ? "justify-center" : ""}`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-zinc-100" : "text-zinc-400"}`} />
-                {!isCollapsed && <span className="flex-1 truncate font-medium">{item.label}</span>}
-                {!isCollapsed && item.badge && <div className="ml-auto">{item.badge}</div>}
+                {isActive && (
+                  <motion.div
+                    layoutId="sidebarActiveNav"
+                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    className="absolute inset-0 rounded-md bg-white/[0.06]"
+                  />
+                )}
+                <Icon className={`relative z-10 h-4 w-4 shrink-0 ${isActive ? "text-zinc-100" : "text-zinc-400"}`} />
+                {!isCollapsed && <span className="relative z-10 flex-1 truncate font-medium">{item.label}</span>}
+                {!isCollapsed && item.badge && <div className="relative z-10 ml-auto">{item.badge}</div>}
               </button>
             );
           })}
@@ -284,15 +291,22 @@ export function Sidebar({
                         setActiveTab(item.id);
                         if (onCloseMobile) onCloseMobile();
                       }}
-                      className={`flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] transition ${
+                      className={`relative flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] transition-colors duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 ${
                         isActive
-                          ? "bg-white/[0.06] text-zinc-100"
+                          ? "text-zinc-100"
                           : "text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-200"
                       }`}
                     >
-                      <Icon className={`h-4 w-4 ${isActive ? "text-zinc-100" : "text-zinc-400"}`} />
-                      <span className="flex-1 font-medium">{item.label}</span>
-                      {item.badge && <div>{item.badge}</div>}
+                      {isActive && (
+                        <motion.div
+                          layoutId="mobileSidebarActiveNav"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                          className="absolute inset-0 rounded-md bg-white/[0.06]"
+                        />
+                      )}
+                      <Icon className={`relative z-10 h-4 w-4 ${isActive ? "text-zinc-100" : "text-zinc-400"}`} />
+                      <span className="relative z-10 flex-1 font-medium">{item.label}</span>
+                      {item.badge && <div className="relative z-10">{item.badge}</div>}
                     </button>
                   );
                 })}
