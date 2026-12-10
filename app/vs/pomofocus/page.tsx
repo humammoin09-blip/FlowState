@@ -135,7 +135,7 @@ export default function FlowStateVsPomofocusPage() {
               <span className="text-slate-400">Updated for 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Pomofocus Alternative for Students: FlowState vs Pomofocus
             </h1>
 
@@ -159,7 +159,7 @@ export default function FlowStateVsPomofocusPage() {
                   <Clock className="w-3.5 h-3.5" />
                   <span>Educational Psychology Metric</span>
                 </div>
-                <p className="text-2xl font-black text-white">43% Off-Task Time</p>
+                <p className="text-2xl font-semibold text-white">43% Off-Task Time</p>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Studies show students using passive countdown timers spend an average of <strong>43% of study intervals off-task</strong> on social feeds, compared to under 8% when using integrated timer-and-blocker systems.
                 </p>
@@ -430,7 +430,7 @@ export default function FlowStateVsPomofocusPage() {
                 <span>Timer + Blocker + AI Coach • 100% Free For Students</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 How Can You Supercharge Your Pomodoro Sessions with FlowState?
               </h2>
 

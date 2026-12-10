@@ -402,7 +402,7 @@ export function FocusBlueprintModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-1.5">
+                <h2 className="text-base sm:text-lg font-semibold tracking-tight text-white flex items-center gap-1.5">
                   Focus Blueprint
                 </h2>
                 <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#00ff88]/15 border border-[#00ff88]/30 text-[#00ff88] font-bold">
@@ -437,7 +437,7 @@ export function FocusBlueprintModal({
                 <AlertTriangle className="w-6 h-6 animate-pulse" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-white">
+                <h3 className="text-base font-semibold text-white">
                   Blueprint will not be saved. Cancel session?
                 </h3>
                 <p className="text-xs text-slate-400 mt-1 max-w-sm">
@@ -458,7 +458,7 @@ export function FocusBlueprintModal({
                     setShowCancelPrompt(false);
                     onClose();
                   }}
-                  className="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-rose-500 hover:bg-rose-400 text-slate-950 transition-all shadow-lg"
+                  className="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-rose-500 hover:bg-rose-400 text-slate-950 transition-all shadow-lg"
                 >
                   Cancel Session
                 </button>
@@ -479,7 +479,7 @@ export function FocusBlueprintModal({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-ping" />
-                  <span className="text-xs font-bold text-[#00ff88] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#00ff88]">
                     Blueprint Saved Earlier Today
                   </span>
                 </div>
@@ -520,7 +520,7 @@ export function FocusBlueprintModal({
                   type="button"
                   onClick={handleUseTodaysBlueprint}
                   disabled={isSubmitting}
-                  className="w-full sm:flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] transition-all flex items-center justify-center gap-1.5"
+                  className="w-full sm:flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] transition-all flex items-center justify-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5 stroke-[3]" />
                   <span>Use Today&apos;s Blueprint</span>
@@ -559,7 +559,7 @@ export function FocusBlueprintModal({
                 return (
                   <div key={stepNumber} className="flex flex-col items-center gap-1.5">
                     <div
-                      className={`relative flex items-center justify-center w-8 h-8 rounded-full text-xs font-black transition-all duration-300 ${
+                      className={`relative flex items-center justify-center w-8 h-8 rounded-full text-xs font-semibold transition-all duration-300 ${
                         isActive
                           ? "bg-[#00ff88] text-[#020617] ring-2 ring-[#00ff88]/40 scale-110"
                           : isCompleted
@@ -570,7 +570,7 @@ export function FocusBlueprintModal({
                       {isCompleted ? <Check className="w-4 h-4 stroke-[3]" /> : stepNumber}
                     </div>
                     <span
-                      className={`text-[10px] font-semibold uppercase tracking-wider transition-colors ${
+                      className={`text-[10px] font-semibold transition-colors ${
                         isActive ? "text-[#00ff88]" : isCompleted ? "text-slate-300" : "text-slate-500"
                       }`}
                     >
@@ -595,10 +595,10 @@ export function FocusBlueprintModal({
                     className="space-y-4"
                   >
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#00ff88]">
+                      <span className="text-[11px] font-bold text-[#00ff88]">
                         Step 1 of 3
                       </span>
-                      <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">
+                      <h3 className="text-base sm:text-lg font-semibold text-white mt-0.5">
                         What is your main goal for this session?
                       </h3>
                       <p className="text-xs text-slate-400 mt-1">
@@ -639,7 +639,7 @@ export function FocusBlueprintModal({
                         type="button"
                         onClick={handleNextFromStep1}
                         disabled={!goal.trim()}
-                        className={`px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all ${
+                        className={`px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                           goal.trim()
                             ? "bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] active:scale-95 cursor-pointer"
                             : "bg-slate-900 border border-white/[0.06] text-slate-600 cursor-not-allowed"
@@ -663,10 +663,10 @@ export function FocusBlueprintModal({
                     className="space-y-4"
                   >
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#00ff88]">
+                      <span className="text-[11px] font-bold text-[#00ff88]">
                         Step 2 of 3
                       </span>
-                      <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">
+                      <h3 className="text-base sm:text-lg font-semibold text-white mt-0.5">
                         What will you work on?
                       </h3>
                       <p className="text-xs text-slate-400 mt-1">
@@ -717,7 +717,7 @@ export function FocusBlueprintModal({
                           type="button"
                           onClick={() => handleNextFromStep2(false)}
                           disabled={!plannedWork.trim()}
-                          className={`px-5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all ${
+                          className={`px-5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                             plannedWork.trim()
                               ? "bg-[#00ff88] hover:bg-[#00ff88]/90 text-[#020617] active:scale-95 cursor-pointer"
                               : "bg-slate-900 border border-white/[0.06] text-slate-600 cursor-not-allowed"
@@ -743,7 +743,7 @@ export function FocusBlueprintModal({
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#00ff88]">
+                        <span className="text-[11px] font-bold text-[#00ff88]">
                           Step 3 of 3 • Resources Needed
                         </span>
                       </div>
@@ -860,7 +860,7 @@ export function FocusBlueprintModal({
                         type="button"
                         onClick={() => handleConfirmBlueprint()}
                         disabled={isSubmitting || selectedDomains.size === 0}
-                        className={`px-6 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all shadow-xl ${
+                        className={`px-6 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all shadow-xl ${
                           selectedDomains.size > 0 && !isSubmitting
                             ? "bg-gradient-to-r from-[#00ff88] to-emerald-400 text-[#020617] hover:brightness-110 active:scale-95 cursor-pointer"
                             : "bg-slate-900 border border-white/[0.06] text-slate-600 cursor-not-allowed"

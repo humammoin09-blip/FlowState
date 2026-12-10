@@ -132,7 +132,7 @@ export default function AdhdPlannerPage() {
               <span className="text-slate-400">Built for Task Paralysis &amp; Time Blindness</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               ADHD Planner: A System That Works When Willpower Fails
             </h1>
 
@@ -192,7 +192,7 @@ export default function AdhdPlannerPage() {
               <span>External Operating System</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               The FlowState System
             </h2>
 
@@ -308,7 +308,7 @@ export default function AdhdPlannerPage() {
                 <span>100% Free ADHD Productivity System</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Stop Fighting Your Brain. Upgrade to FlowState.
               </h2>
 

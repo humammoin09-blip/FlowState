@@ -135,7 +135,7 @@ export default function BestFocusAppsForStudentsPage() {
               <span className="text-slate-400">Tested on Real Student Workflows</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Best Focus Apps for Students in 2026
             </h1>
 
@@ -431,7 +431,7 @@ export default function BestFocusAppsForStudentsPage() {
               <span>Final Verdict</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Which Focus App Should You Choose?
             </h2>
 
@@ -457,7 +457,7 @@ export default function BestFocusAppsForStudentsPage() {
                 <span>100% Free Study System</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Try the Best Free Focus App for Students
               </h2>
 

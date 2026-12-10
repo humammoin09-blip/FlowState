@@ -131,7 +131,7 @@ export default function StopDoomscrollingAtDeskPage() {
               <span className="text-slate-400">5 Practical Desk Tactics</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               How to Stop Doomscrolling When You Should Be Working
             </h1>
 
@@ -262,7 +262,7 @@ export default function StopDoomscrollingAtDeskPage() {
               <span>Real-Time Accountability</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               A Reality Check from FlowState&apos;s AI Coach
             </h2>
 
@@ -308,7 +308,7 @@ export default function StopDoomscrollingAtDeskPage() {
                 <span>Stop Endless Scrolling Today</span>
               </div>
 
-              <p className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <p className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Reclaim Your Desk Focus with FlowState
               </p>
 

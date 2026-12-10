@@ -134,7 +134,7 @@ export default function DistractionBlockerForStudentsPage() {
               <span className="text-slate-400">100% Free For High School &amp; University</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               The Distraction Blocker Built for Students
             </h1>
 
@@ -194,7 +194,7 @@ export default function DistractionBlockerForStudentsPage() {
               <span>Surgical Path Blocking &amp; Allowlists</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How FlowState Blocks Distractions
             </h2>
 
@@ -310,7 +310,7 @@ export default function DistractionBlockerForStudentsPage() {
                 <span>100% Free Distraction Blocker</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Protect Your Study Sessions Today
               </h2>
 

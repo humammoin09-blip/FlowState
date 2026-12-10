@@ -298,7 +298,7 @@ export function Header({
                 >
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+                      <span className="text-[11px] font-semibold text-slate-300">
                         Notifications
                       </span>
                       {unreadCount > 0 ? (

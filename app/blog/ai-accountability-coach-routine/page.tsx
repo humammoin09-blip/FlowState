@@ -126,7 +126,7 @@ export default function AiAccountabilityCoachRoutinePage() {
               <span className="text-slate-400">3-Step Focus Routine</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               How to Build an AI Accountability Coach Routine
             </h1>
 
@@ -249,7 +249,7 @@ export default function AiAccountabilityCoachRoutinePage() {
                 <span>AI-Powered Consistency</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Start Your AI Accountability Coach Routine Today
               </h2>
 

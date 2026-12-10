@@ -133,7 +133,7 @@ export default function HowToStayDisciplinedPage() {
               <span className="text-slate-400">Updated October 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               How to Stay Disciplined (When Motivation Dies)
             </h1>
 
@@ -418,7 +418,7 @@ export default function HowToStayDisciplinedPage() {
                 <span>Build Unbreakable Habits</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Ready to build your discipline system? Try FlowState.
               </h2>
 

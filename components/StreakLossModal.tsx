@@ -142,7 +142,7 @@ export function StreakLossModal({
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-rose-500/15 border border-rose-500/30 text-rose-400 mb-2">
                   Streak Broken 💔
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                   The Chain Was Broken.
                 </h2>
                 <div className="text-xs sm:text-sm text-slate-400 mt-1 max-w-md mx-auto space-y-1">

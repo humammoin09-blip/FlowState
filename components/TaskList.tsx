@@ -991,7 +991,7 @@ export default function TaskList(props?: TaskListProps) {
                 <strong className="font-semibold text-amber-100">Attention required:</strong> You have high-priority MIT tasks pending focus attention.
               </span>
             </div>
-            <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-amber-300">
+            <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[9px] font-medium text-amber-300">
               Alerts active
             </span>
           </motion.div>

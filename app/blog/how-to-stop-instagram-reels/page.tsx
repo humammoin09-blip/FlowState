@@ -127,7 +127,7 @@ export default function HowToStopInstagramReelsPage() {
               <span className="text-slate-400">Updated October 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               How to Stop Instagram Reels While Studying (Practical Tips)
             </h1>
 
@@ -296,7 +296,7 @@ export default function HowToStopInstagramReelsPage() {
                 <span>Stop Algorithmic Distraction</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Take Back Your Study Hours With FlowState
               </h2>
 

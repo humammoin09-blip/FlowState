@@ -164,7 +164,7 @@ export default function TimeBlindnessAdhdPage() {
               <span className="text-slate-400">Self-Check + 7 Practical Fixes</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Time Blindness in ADHD: Signs, a Quick Self-Check, and 7 Fixes
             </h1>
 
@@ -280,7 +280,7 @@ export default function TimeBlindnessAdhdPage() {
 
           {/* Section 4: How FlowState's Timer Helps */}
           <section className="bg-gradient-to-br from-slate-900/90 via-slate-900/60 to-emerald-950/30 border border-emerald-500/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How FlowState&apos;s Timer Helps
             </h2>
 
@@ -307,7 +307,7 @@ export default function TimeBlindnessAdhdPage() {
                 <span>Externalize Time for ADHD Focus</span>
               </div>
 
-              <p className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <p className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Try FlowState&apos;s ADHD Focus Timer Free
               </p>
 

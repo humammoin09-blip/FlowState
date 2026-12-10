@@ -136,7 +136,7 @@ export default function FocusTimerAmbientSoundsPage() {
               <span className="text-slate-400">Audio Immersion + Site Blocker</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Focus Timer with Ambient Sounds (Rain, Lo-Fi, Alpha Waves)
             </h1>
 
@@ -196,7 +196,7 @@ export default function FocusTimerAmbientSoundsPage() {
               <span>Dual-Barrier Immersion</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How FlowState Combines Sound + Blocking
             </h2>
 
@@ -312,7 +312,7 @@ export default function FocusTimerAmbientSoundsPage() {
                 <span>Timer + Ambient Audio + Hard Blocker • 100% Free</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Enter Acoustic Flow State Now
               </h2>
 

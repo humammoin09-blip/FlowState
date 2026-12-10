@@ -132,11 +132,11 @@ export function WelcomeModal({
             <div className="p-5 sm:p-7 md:p-8 space-y-6">
               {/* Header */}
               <div className="text-center space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
                   <span>Welcome to FlowState</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                   Your Launchpad for Relentless Focus
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
@@ -151,7 +151,7 @@ export function WelcomeModal({
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 shrink-0 mt-0.5 sm:mt-0 shadow-inner">
                       <Target className="w-5 h-5 text-emerald-400" />
-                      <span className="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 bg-emerald-500 text-slate-950 text-[9px] font-black rounded-full shadow">
+                      <span className="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 bg-emerald-500 text-slate-950 text-[9px] font-semibold rounded-full shadow">
                         01
                       </span>
                     </div>
@@ -187,7 +187,7 @@ export function WelcomeModal({
                       ) : (
                         <ShieldAlert className="w-5 h-5 text-teal-400" />
                       )}
-                      <span className="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 bg-teal-500 text-slate-950 text-[9px] font-black rounded-full shadow">
+                      <span className="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 bg-teal-500 text-slate-950 text-[9px] font-semibold rounded-full shadow">
                         02
                       </span>
                     </div>
@@ -236,7 +236,7 @@ export function WelcomeModal({
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shrink-0 mt-0.5 sm:mt-0 shadow-inner">
                       <Timer className="w-5 h-5 text-cyan-400" />
-                      <span className="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 bg-cyan-500 text-slate-950 text-[9px] font-black rounded-full shadow">
+                      <span className="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 bg-cyan-500 text-slate-950 text-[9px] font-semibold rounded-full shadow">
                         03
                       </span>
                     </div>

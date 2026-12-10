@@ -132,7 +132,7 @@ export default function AiAccountabilityPartnerPage() {
               <span className="text-slate-400">Real-Time Behavioral Feedback</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               AI Accountability Partner: Stop Relying on Willpower
             </h1>
 
@@ -192,7 +192,7 @@ export default function AiAccountabilityPartnerPage() {
               <span>Intelligent Discipline Architecture</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How the FlowState AI Coach Works
             </h2>
 
@@ -301,7 +301,7 @@ export default function AiAccountabilityPartnerPage() {
                 <span>Zero Subscription • 100% Free</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Meet Your 24/7 AI Accountability Coach
               </h2>
 

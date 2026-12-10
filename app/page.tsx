@@ -801,7 +801,7 @@ export default function FlowStateDashboard() {
                 className="max-w-3xl mx-auto py-2 sm:py-6 space-y-4 sm:space-y-6"
               >
                 <div className="text-center">
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                  <h2 className="text-xl sm:text-2xl font-semibold text-white">
                     Full-Screen Focus Chamber
                   </h2>
                   <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">

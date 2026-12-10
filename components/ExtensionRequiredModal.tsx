@@ -315,7 +315,7 @@ export function ExtensionRequiredModal({
                 </div>
 
                 {/* Title */}
-                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
                   Extension Required
                 </h2>
 
@@ -343,7 +343,7 @@ export function ExtensionRequiredModal({
                     <button
                       type="button"
                       onClick={handleOpenInstall}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                     >
                       <Download className="w-5 h-5 text-slate-950" />
                       <span>Click here to install</span>

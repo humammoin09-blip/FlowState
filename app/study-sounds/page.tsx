@@ -151,7 +151,7 @@ export default function StudySoundsPage() {
               <span className="text-slate-400">Zero Ads • Instant Playback</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Free Ambient Sounds for Studying: Rain, Lo-Fi, and Focus Noise
             </h1>
 
@@ -264,7 +264,7 @@ export default function StudySoundsPage() {
                 <span>Pair Audio with Timer + Website Blocker</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Lock In Your Study Environment
               </h2>
 

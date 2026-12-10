@@ -462,271 +462,193 @@ export function ConsistencyHeatmap() {
         )}
       </AnimatePresence>
 
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-card p-6 rounded-3xl border border-white/[0.06] shadow-xl relative overflow-hidden bg-zinc-900/50">
-        <div className="absolute top-0 right-0 w-80 h-full bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none" />
-        <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <BarChart3 className="w-6 h-6 text-emerald-400" /> Analytics
-          </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Real-time calculations of your focus output, consistency score, and execution velocity.
-          </p>
-        </div>
+      {/* Plain Analytics Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold tracking-tight text-white">
+          Analytics
+        </h1>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Export Weekly Report Button */}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center rounded-lg border border-white/[0.06] bg-zinc-900/50 p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setActiveView("weekly")}
+              className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+                activeView === "weekly"
+                  ? "bg-white/[0.08] text-white"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              7 days
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveView("matrix")}
+              className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+                activeView === "matrix"
+                  ? "bg-white/[0.08] text-white"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              28 days
+            </button>
+          </div>
+
           <button
+            type="button"
             onClick={handleExportWeeklyReport}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.06] bg-transparent hover:bg-white/[0.06] text-xs font-medium text-zinc-300 hover:text-white transition-all duration-150 active:scale-[0.98] cursor-pointer"
             title="Download Weekly Summary CSV"
           >
             {exported ? (
               <>
                 <Check className="w-4 h-4 text-emerald-400" />
-                <span>Exported CSV</span>
+                <span>Exported</span>
               </>
             ) : (
               <>
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
-                <span>Export Weekly Report</span>
+                <FileSpreadsheet className="w-4 h-4 text-zinc-400" />
+                <span>Export</span>
               </>
             )}
           </button>
-
-          <div
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs transition-colors ${
-              missedDaysCount === 0
-                ? "bg-emerald-950/40 border border-emerald-500/30 text-emerald-300"
-                : "bg-rose-950/40 border border-rose-500/30 text-rose-300"
-            }`}
-            title="The Immutable Consistency Ledger permanently records missed days with zero focus"
-          >
-            {missedDaysCount === 0 ? (
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            ) : (
-              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
-            )}
-            <span>
-              Immutable Ledger: <strong>{missedDaysCount}</strong> Missed Day{missedDaysCount === 1 ? "" : "s"}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 bg-zinc-900/50 border border-white/[0.06] px-3.5 py-2 rounded-xl text-xs text-slate-300">
-            <Calendar className="w-4 h-4 text-emerald-400" />
-            <span>{isOfflineFallback ? "Local Offline Cache" : "Cloud Synced"}</span>
-          </div>
         </div>
       </div>
 
-      {/* Top 4 Quick Metric Cards / Skeleton Loading */}
+      {/* Top 4 Quick Metric Strip */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50">
           {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="glass-card p-5 rounded-2xl border border-white/[0.06] bg-zinc-900/50 animate-pulse space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <div className="h-3 w-24 bg-white/10 rounded-md" />
-                <div className="w-4 h-4 rounded-full bg-white/10" />
-              </div>
-              <div className="h-8 w-20 bg-white/15 rounded-lg pt-1" />
-              <div className="h-2.5 w-32 bg-white/10 rounded-md" />
+            <div key={i} className="p-4 sm:p-5 animate-pulse space-y-3">
+              <div className="h-3 w-24 bg-zinc-800 rounded" />
+              <div className="h-8 w-20 bg-zinc-800 rounded" />
             </div>
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50 transition-colors duration-150 hover:border-white/[0.12]">
           {/* Total Focus Time */}
-          <div className="glass-card p-5 rounded-2xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50">
-            <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Total Focus Time</span>
-              <Clock className="w-4 h-4 text-emerald-400" />
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between text-zinc-400 mb-2">
+              <span className="text-xs font-medium">Total focus time</span>
+              <Clock className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-3xl font-bold text-white">{totalFocusHours} hrs</div>
-            <div className="text-xs text-emerald-400 font-medium mt-2 flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" /> Calculated from sessions
+            <div className="text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight text-white">
+              {totalFocusHours} hrs
             </div>
           </div>
 
-          {/* Consistency Score */}
-          <div className="glass-card p-5 rounded-2xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50">
-            <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Consistency Score</span>
-              <Target className="w-4 h-4 text-teal-400" />
+          {/* Consistency */}
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between text-zinc-400 mb-2">
+              <span className="text-xs font-medium">Consistency</span>
+              <Target className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-3xl font-bold text-white">{consistencyScore}%</div>
-            <div className="text-xs text-teal-400 font-medium mt-2 flex items-center gap-1">
-              <Zap className="w-3.5 h-3.5" /> Based on 30h weekly goal
+            <div className="text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight text-white">
+              {consistencyScore}%
             </div>
           </div>
 
           {/* Completed MITs */}
-          <div className="glass-card p-5 rounded-2xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50">
-            <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Completed MITs</span>
-              <Award className="w-4 h-4 text-amber-400" />
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between text-zinc-400 mb-2">
+              <span className="text-xs font-medium">Completed MITs</span>
+              <Award className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-3xl font-bold text-white">
+            <div className="text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight text-white">
               {completedMitsCount} / {totalMitsCount}
-            </div>
-            <div className="text-xs text-amber-400 font-medium mt-2">
-              Real task execution count
             </div>
           </div>
 
-          {/* Active Streak */}
-          <div className={`glass-card p-5 rounded-2xl border relative overflow-hidden transition-all ${
-            isStreakBroken
-              ? "border-rose-500/30 bg-rose-950/20"
-              : activeStreak > 0
-              ? "border-emerald-500/30 bg-emerald-950/15"
-              : "border-white/[0.06] bg-zinc-900/50"
-          }`}>
-            <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Active Streak</span>
-              {isStreakBroken ? (
-                <HeartCrack className="w-4 h-4 text-rose-400" />
-              ) : (
-                <Flame className={`w-4 h-4 ${activeStreak > 0 ? "text-emerald-400" : "text-amber-400"}`} />
-              )}
+          {/* Sessions */}
+          <div className="p-4 sm:p-5">
+            <div className="flex items-center justify-between text-zinc-400 mb-2">
+              <span className="text-xs font-medium">Sessions</span>
+              <Zap className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-3xl font-bold font-mono">
-              {isStreakBroken ? (
-                <span className="text-rose-400">Broken 💔</span>
-              ) : activeStreak > 0 ? (
-                <span className="text-white">{activeStreak} <span className="text-emerald-400 text-lg">Days 🔥</span></span>
-              ) : (
-                <span className="text-slate-300">Start Today</span>
-              )}
-            </div>
-            <div className={`text-xs font-medium mt-2 ${isStreakBroken ? "text-rose-400" : "text-emerald-400"}`}>
-              {isStreakBroken ? "Streak interrupted — reset on next session" : "Unique active focus days logged"}
+            <div className="text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight text-white">
+              {daysData.reduce((acc, d) => acc + d.tasks, 0)}
             </div>
           </div>
         </div>
       )}
 
-      {/* Streak History & Momentum Metrics Card */}
-      <div className="glass-card p-5 sm:p-6 rounded-3xl border border-white/[0.06] relative overflow-hidden bg-zinc-900/50 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
-              <History className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                Streak History & Accountability
-              </h2>
-              <p className="text-xs text-slate-400">
-                All-time personal records, streak continuity, and unbroken focus momentum.
-              </p>
-            </div>
-          </div>
-          {isStreakBroken ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono bg-rose-500/15 border border-rose-500/30 text-rose-400">
-              <HeartCrack className="w-3.5 h-3.5" />
-              Streak Broken
-            </span>
-          ) : activeStreak > 0 ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-              <Flame className="w-3.5 h-3.5" />
-              Streak Active
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono bg-slate-800 text-slate-400 border border-slate-700">
-              Fresh Start
-            </span>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-          {/* 1. Max Streak Achieved */}
-          <div className="p-4 rounded-2xl bg-zinc-950/60 border border-slate-800/80 space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Trophy className="w-4 h-4 text-amber-400" />
-              Max Streak Achieved
-            </span>
-            <div className="text-2xl font-extrabold text-amber-300 font-mono pt-1">
-              {maxStreak} {maxStreak === 1 ? "Day" : "Days"} 🏆
-            </div>
-            <p className="text-[11px] text-slate-400">
-              All-time longest consistency streak
-            </p>
-          </div>
-
-          {/* 2. Current Streak */}
-          <div className="p-4 rounded-2xl bg-zinc-950/60 border border-slate-800/80 space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Flame className={`w-4 h-4 ${isStreakBroken ? "text-rose-400" : "text-emerald-400"}`} />
-              Current Streak
-            </span>
-            <div className={`text-2xl font-extrabold font-mono pt-1 ${isStreakBroken ? "text-rose-400" : "text-white"}`}>
-              {isStreakBroken ? "0 Days (Broken)" : `${activeStreak} ${activeStreak === 1 ? "Day" : "Days"} 🔥`}
-            </div>
-            <p className="text-[11px] text-slate-400">
-              {isStreakBroken ? "Streak broken — start session to start fresh" : "Active consecutive day chain"}
-            </p>
-          </div>
-
-          {/* 3. Days Since Last Break */}
-          <div className="p-4 rounded-2xl bg-zinc-950/60 border border-slate-800/80 space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              Days Since Last Break
-            </span>
-            <div className="text-2xl font-extrabold text-emerald-400 font-mono pt-1">
-              {daysSinceLastBreak} {daysSinceLastBreak === 1 ? "Day" : "Days"} 🛡️
-            </div>
-            <p className="text-[11px] text-slate-400">
-              {daysSinceLastBreak === 0 ? "Break registered recently" : "Consecutive days without interruption"}
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* Main Heatmap & Consistency Card */}
-      <div className="glass-card relative p-6 rounded-3xl border border-white/[0.06] shadow-2xl overflow-hidden group bg-zinc-900/50">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative p-5 sm:p-6 rounded-2xl border border-white/[0.06] bg-zinc-900/50 transition-colors duration-150 hover:border-white/[0.12] overflow-hidden">
+        {/* Inline Streak Stat Row Above Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] pb-5 mb-5 border-b border-white/[0.06]">
+          <div className="pb-4 sm:pb-0 sm:pr-6">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+              <Flame
+                className={`w-4 h-4 ${
+                  activeStreak > 0 && !isStreakBroken
+                    ? "text-amber-400"
+                    : "text-zinc-400"
+                }`}
+              />
+              <span>Current streak</span>
+            </div>
+            <div className="mt-1.5 text-4xl font-semibold tabular-nums tracking-tight text-white">
+              {isStreakBroken ? 0 : activeStreak}{" "}
+              <span className="text-base font-normal text-zinc-400">
+                {(isStreakBroken ? 0 : activeStreak) === 1 ? "day" : "days"}
+              </span>
+            </div>
+          </div>
+
+          <div className="py-4 sm:py-0 sm:px-6">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+              <Trophy className="w-4 h-4 text-zinc-400" />
+              <span>Longest streak</span>
+            </div>
+            <div className="mt-1.5 text-2xl font-semibold tabular-nums tracking-tight text-white">
+              {maxStreak}{" "}
+              <span className="text-sm font-normal text-zinc-400">
+                {maxStreak === 1 ? "day" : "days"}
+              </span>
+            </div>
+          </div>
+
+          <div className="pt-4 sm:pt-0 sm:pl-6">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+              <Calendar className="w-4 h-4 text-zinc-400" />
+              <span>Last missed date</span>
+            </div>
+            <div className="mt-1.5 text-2xl font-semibold tabular-nums tracking-tight text-white">
+              {[...matrixData].reverse().find((c) => c.isMissed)?.formattedDate || "None"}
+            </div>
+          </div>
+        </div>
 
         {/* Header & Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/[0.06]">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-              <BarChart3 className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-                Weekly Consistency Heatmap
-                <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                  {consistencyScore}% Score
-                </span>
-              </h2>
-              <p className="text-xs text-slate-400">
-                Deep focus intensity & habit consistency breakdown
-              </p>
-            </div>
+          <div>
+            <h2 className="text-base font-semibold text-slate-100">
+              Consistency heatmap
+            </h2>
+            <p className="text-xs text-zinc-400">
+              Deep focus intensity &amp; habit consistency breakdown
+            </p>
           </div>
 
           {/* View Switcher */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-900/50 border border-white/[0.06]">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-950/60 border border-white/[0.06]">
             <button
               onClick={() => setActiveView("weekly")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeView === "weekly"
-                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-white/[0.08] text-white"
+                  : "text-zinc-400 hover:text-zinc-200"
               }`}
             >
-              Weekly Bar Chart
+              Weekly
             </button>
             <button
               onClick={() => setActiveView("matrix")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeView === "matrix"
-                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-white/[0.08] text-white"
+                  : "text-zinc-400 hover:text-zinc-200"
               }`}
             >
               28-Day Matrix
@@ -808,7 +730,7 @@ export function ConsistencyHeatmap() {
                         >
                           {item.isMissed ? (
                             <>
-                              <span className="font-extrabold text-rose-400 flex items-center gap-1">
+                              <span className="font-semibold text-rose-400 flex items-center gap-1">
                                 <AlertOctagon className="w-3 h-3 text-rose-400" /> MISSED DAY • 0.0 hrs
                               </span>
                               <span className="text-rose-300/80 text-[9px] font-mono">Immutable Consistency Failure</span>
@@ -825,8 +747,8 @@ export function ConsistencyHeatmap() {
                       <div className="w-full max-w-[42px] h-full flex items-end">
                         {item.isMissed ? (
                           <div className="w-full h-12 rounded-t-xl bg-rose-950/40 border border-dashed border-rose-500/60 flex flex-col items-center justify-center group-hover/bar:bg-rose-950/70 transition-all">
-                            <span className="text-[12px] font-black text-rose-400 leading-none">✕</span>
-                            <span className="text-[7.5px] font-mono font-extrabold text-rose-400/90 tracking-tight mt-0.5 uppercase">MISSED</span>
+                            <span className="text-[12px] font-semibold text-rose-400 leading-none">✕</span>
+                            <span className="text-[7.5px] font-mono font-semibold text-rose-400/90 tracking-tight mt-0.5 uppercase">MISSED</span>
                           </div>
                         ) : (
                           <motion.div
@@ -852,7 +774,7 @@ export function ConsistencyHeatmap() {
                         }`}
                       >
                         {item.day}
-                        {item.isMissed && <span className="text-[9px] text-rose-500 font-black">✕</span>}
+                        {item.isMissed && <span className="text-[9px] text-rose-500 font-semibold">✕</span>}
                       </span>
                     </div>
                   );
@@ -887,7 +809,7 @@ export function ConsistencyHeatmap() {
                   >
                     {cell.isMissed ? (
                       <div className="flex items-center gap-0.5 leading-none">
-                        <span className="text-[11px] text-rose-400 font-black">✕</span>
+                        <span className="text-[11px] text-rose-400 font-semibold">✕</span>
                         <span className="text-[8px] text-rose-400/90 font-bold">0h</span>
                       </div>
                     ) : (
@@ -899,7 +821,7 @@ export function ConsistencyHeatmap() {
 
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] text-slate-400 pt-2">
                 <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-400 font-semibold">
-                  <div className="w-3.5 h-3.5 rounded border border-rose-500/60 bg-rose-950 text-rose-400 flex items-center justify-center text-[8px] font-black">
+                  <div className="w-3.5 h-3.5 rounded border border-rose-500/60 bg-rose-950 text-rose-400 flex items-center justify-center text-[8px] font-semibold">
                     ✕
                   </div>
                   <span>Missed (0h Failure Log)</span>

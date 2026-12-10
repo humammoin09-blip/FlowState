@@ -172,7 +172,7 @@ export default function SoundscapePlayer({ compact = false }: SoundscapePlayerPr
       )}
 
       <div className="flex items-center justify-between">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+        <h3 className="text-[11px] font-semibold text-neutral-400 flex items-center gap-1.5">
           <Music className="w-3.5 h-3.5 text-cyan-400" /> Soundscapes
         </h3>
         <button

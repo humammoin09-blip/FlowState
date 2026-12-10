@@ -167,7 +167,7 @@ export default function AllowlistWebsiteBlockerPage() {
               <span className="text-slate-400">100% Free Allowlist Blocking</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               The Allowlist Website Blocker: Block Everything Except What You Need
             </h1>
 
@@ -239,7 +239,7 @@ export default function AllowlistWebsiteBlockerPage() {
               <span>Step-by-Step Whitelist Mode</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How FlowState&apos;s Allowlist Works
             </h2>
 
@@ -497,7 +497,7 @@ export default function AllowlistWebsiteBlockerPage() {
                 <span>Free Allowlist Website Blocker</span>
               </div>
 
-              <p className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <p className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Block Everything Except What Matters
               </p>
 

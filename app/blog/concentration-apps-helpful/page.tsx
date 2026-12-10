@@ -127,7 +127,7 @@ export default function ConcentrationAppsHelpfulPage() {
               <span className="text-slate-400">Passive Timers vs. Active Blockers</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Concentration Apps: Are They Actually Helping You Focus?
             </h1>
 
@@ -307,7 +307,7 @@ export default function ConcentrationAppsHelpfulPage() {
                 <span>Active Study Protection</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Upgrade From a Passive Timer to an Active Study System
               </h2>
 

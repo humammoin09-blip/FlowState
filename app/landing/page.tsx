@@ -50,27 +50,13 @@ export default function LandingPage() {
         {/* Hero Section (Full-screen dark section) */}
         <section className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 border-b border-slate-900">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-slate-900 text-emerald-500 text-xs font-semibold tracking-wide uppercase">
-              <Zap className="w-3.5 h-3.5" />
-              <span>Deep Work Operating System</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-100 leading-[1.1]">
               Stop Losing Hours to Shorts. Start Deep Work.
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
               The only deep work timer with a built-in AI accountability coach and a hard website blocker.
             </p>
-
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/?launch=1"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors"
-              >
-                <span>Launch FlowState →</span>
-              </Link>
-            </div>
           </div>
         </section>
 
@@ -232,7 +218,7 @@ export default function LandingPage() {
         {/* How It Works Section */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-900">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-100">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-100">
               Your Path to Unbreakable Focus
             </h2>
           </div>
@@ -242,7 +228,7 @@ export default function LandingPage() {
             <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/[0.06] p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-extrabold text-white/5 leading-none"
+                className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-semibold text-white/5 leading-none"
               >
                 1
               </span>
@@ -261,7 +247,7 @@ export default function LandingPage() {
             <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/[0.06] p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-extrabold text-white/5 leading-none"
+                className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-semibold text-white/5 leading-none"
               >
                 2
               </span>
@@ -280,7 +266,7 @@ export default function LandingPage() {
             <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/[0.06] p-8 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50">
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-extrabold text-white/5 leading-none"
+                className="pointer-events-none select-none absolute -top-2 right-5 text-7xl font-semibold text-white/5 leading-none"
               >
                 3
               </span>

@@ -184,7 +184,7 @@ export function TodaysBlueprintCard({ onEditBlueprint }: TodaysBlueprintCardProp
         {/* Left Section: Icon, Badge, Goal & Allowed Domains */}
         <div className="space-y-3 flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
               <span>Today&apos;s Focus Blueprint</span>
             </span>
@@ -202,7 +202,7 @@ export function TodaysBlueprintCard({ onEditBlueprint }: TodaysBlueprintCardProp
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-baseline gap-2 flex-wrap">
                 <span>Today&apos;s Blueprint:</span>
-                <span className="text-emerald-300 font-black">{blueprint.goal}</span>
+                <span className="text-emerald-300 font-semibold">{blueprint.goal}</span>
               </h3>
 
               {blueprint.planned_work && (

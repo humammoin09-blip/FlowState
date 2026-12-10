@@ -63,7 +63,7 @@ export default function TermsOfServicePage() {
             <FileText className="w-3.5 h-3.5" />
             <span>Terms of Agreement</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
             Terms of Service
           </h1>
           <p className="text-sm text-slate-400">

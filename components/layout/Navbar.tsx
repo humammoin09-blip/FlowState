@@ -100,7 +100,7 @@ export function Navbar({ onMenuClick, onStartFocus }: NavbarProps) {
           </div>
           <div className="hidden sm:block">
             <p className="text-xs font-medium text-zinc-100">Guest User</p>
-            <p className="flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-emerald-300/80">
+            <p className="flex items-center gap-1 text-[10px] text-emerald-300/80">
               <IconBolt className="h-3 w-3" />
               New User
             </p>
