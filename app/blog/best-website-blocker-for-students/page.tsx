@@ -142,7 +142,7 @@ export default function BestWebsiteBlockerForStudentsPage() {
               <span className="text-slate-400">Updated for 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Best Website Blocker for Students
             </h1>
 
@@ -166,7 +166,7 @@ export default function BestWebsiteBlockerForStudentsPage() {
                   <Clock className="w-3.5 h-3.5" />
                   <span>Academic Study Metric</span>
                 </div>
-                <p className="text-2xl font-black text-white">14.5 Study Hours Lost</p>
+                <p className="text-2xl font-semibold text-white">14.5 Study Hours Lost</p>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Surveys show <strong>78% of undergraduate students</strong> are derailed by social media feeds within 15 minutes of opening a browser for homework, resulting in an average loss of 14.5 study hours per week.
                 </p>
@@ -551,7 +551,7 @@ export default function BestWebsiteBlockerForStudentsPage() {
               <span>Smart Student Architecture</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Why Do Students Need an AI Coach Instead of a Blanket Blocker?
             </h2>
 
@@ -603,7 +603,7 @@ export default function BestWebsiteBlockerForStudentsPage() {
                 <span>100% Free For Students • No Credit Card Required</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 How Can You Start Distraction-Free Studying with FlowState Today?
               </h2>
 

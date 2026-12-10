@@ -126,7 +126,7 @@ export default function DeepWorkTimerVsPomodoroPage() {
               <span className="text-slate-400">Pomodoro vs. Deep Work</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Deep Work Timer vs. Pomodoro: Which is Better?
             </h1>
 
@@ -318,7 +318,7 @@ export default function DeepWorkTimerVsPomodoroPage() {
                 <span>Custom Deep Work Timer</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Choose the Right Timer for Your Next Deep Work Session
               </h2>
 

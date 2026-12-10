@@ -188,7 +188,7 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
             </div>
 
             {/* Main H1 Title */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               FlowState vs {comp.name}: Which is Better for Students in 2026?
             </h1>
 
@@ -340,7 +340,7 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
           {/* Call to Action Banner */}
           <section className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-indigo-950/50 border border-white/[0.06] text-center space-y-6">
             <div className="max-w-xl mx-auto space-y-3">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="text-2xl sm:text-3xl font-semibold text-white">
                 Experience Real Deep Work with FlowState
               </h3>
               <p className="text-sm text-slate-400">

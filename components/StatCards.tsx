@@ -64,7 +64,7 @@ export function StatCards({
     : { x: 0 };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50">
+    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-zinc-900/50 transition-colors duration-150 hover:border-white/[0.12]">
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
@@ -179,10 +179,27 @@ export function StatCards({
           </div>
         ) : (
           <div className="mt-5 space-y-3">
-            <div className="text-2xl font-semibold text-slate-100">Start today</div>
-            <p className="border-t border-white/[0.06] pt-3 text-[11px] text-slate-400">
-              Complete 1 session (10m+) to begin your streak
-            </p>
+            <div className="flex items-end gap-2">
+              <span className="text-3xl font-semibold tabular-nums tracking-tight text-white sm:text-4xl">
+                0
+              </span>
+              <span className="pb-1 text-sm font-medium text-zinc-400">days</span>
+            </div>
+            <div className="flex items-center justify-between border-t border-white/[0.06] pt-3">
+              <div className="flex items-center gap-1.5" aria-label="7-day streak progress">
+                {[0, 1, 2, 3, 4, 5, 6].map((dayIdx) => (
+                  <span
+                    key={dayIdx}
+                    className={`h-2 w-2 rounded-full ${
+                      dayIdx === 6
+                        ? "border border-emerald-400/80 bg-transparent"
+                        : "bg-zinc-800"
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-[11px] text-zinc-400">Today</span>
+            </div>
           </div>
         )}
       </motion.div>

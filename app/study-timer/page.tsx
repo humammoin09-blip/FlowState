@@ -133,7 +133,7 @@ export default function StudyTimerPage() {
               <span className="text-slate-400">100% Free for Students</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               The Study Timer That Actually Blocks Distractions
             </h1>
 
@@ -192,7 +192,7 @@ export default function StudyTimerPage() {
               <span>Active Protection</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               The FlowState Difference
             </h2>
 
@@ -390,7 +390,7 @@ export default function StudyTimerPage() {
                 <span>Pomodoro Timer + Website Blocker • 100% Free</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Upgrade From a Passive Stopwatch to Real Focus
               </h2>
 

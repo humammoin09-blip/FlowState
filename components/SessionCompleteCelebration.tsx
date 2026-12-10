@@ -304,18 +304,18 @@ export function SessionCompleteCelebration({
 
             {/* Title & Celebration Text */}
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
                 <span>Focus Goal Achieved</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Session Complete! 🎉
               </h2>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md mx-auto">
                 You added{" "}
-                <span className="text-emerald-300 font-extrabold font-mono underline decoration-emerald-500/50 decoration-2 underline-offset-4">
+                <span className="text-emerald-300 font-semibold font-mono underline decoration-emerald-500/50 decoration-2 underline-offset-4">
                   +{dynamicDuration} minutes
                 </span>{" "}
                 to your focus time. Keep the momentum going!
@@ -326,7 +326,7 @@ export function SessionCompleteCelebration({
             <div className="rounded-2xl bg-zinc-950/70 border border-white/[0.06] p-3.5 flex items-center justify-around text-xs">
               <div>
                 <span className="text-slate-400 block text-[11px]">Time Earned</span>
-                <span className="text-emerald-400 font-mono font-black text-base sm:text-lg">
+                <span className="text-emerald-400 font-mono font-semibold text-base sm:text-lg">
                   +{dynamicDuration}m
                 </span>
               </div>
@@ -344,7 +344,7 @@ export function SessionCompleteCelebration({
               <button
                 type="button"
                 onClick={onStartAnother}
-                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-slate-950" />
                 <span>Start Another Session</span>

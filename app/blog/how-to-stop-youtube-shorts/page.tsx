@@ -133,7 +133,7 @@ export default function YouTubeShortsGuidePage() {
               <span className="text-slate-400">Updated October 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               How to Stop YouTube Shorts While Studying
             </h1>
 
@@ -154,7 +154,7 @@ export default function YouTubeShortsGuidePage() {
                   <Clock className="w-3.5 h-3.5" />
                   <span>Research Benchmark</span>
                 </div>
-                <p className="text-2xl font-black text-white">2.4+ Hours Daily</p>
+                <p className="text-2xl font-semibold text-white">2.4+ Hours Daily</p>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Studies show students lose 2+ hours daily to short-form video feeds. Furthermore, UC Irvine research reveals it requires an average of <strong>23 minutes and 15 seconds</strong> to regain deep cognitive focus after a single digital distraction.
                 </p>
@@ -318,7 +318,7 @@ export default function YouTubeShortsGuidePage() {
               <span>Intelligent Path Blocking</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How Does FlowState Blocker Surgically Block Shorts Without Breaking Lectures?
             </h2>
 
@@ -392,7 +392,7 @@ export default function YouTubeShortsGuidePage() {
               <span>Free Distraction Blocker Comparison</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Why Use FlowState Instead of LeechBlock and Unhook?
             </h2>
 
@@ -521,7 +521,7 @@ export default function YouTubeShortsGuidePage() {
                 <span>Automate Your Digital Willpower</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Ready to Reclaim Your Focus from Algorithmic Distractions?
               </h2>
 

@@ -315,7 +315,7 @@ export function RelatedArticles({
   return (
     <section className={`pt-6 border-t border-white/[0.06] space-y-6 ${className}`}>
       <div className="space-y-1.5">
-        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
           <Compass className="w-3.5 h-3.5" />
           <span>Deep Work Cluster</span>
         </div>

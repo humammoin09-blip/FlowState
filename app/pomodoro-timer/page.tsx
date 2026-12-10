@@ -133,7 +133,7 @@ export default function PomodoroTimerPage() {
               <span className="text-slate-400">Free &amp; Open Source Core</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               The Pomodoro Timer That Actually Blocks Distractions
             </h1>
 
@@ -192,7 +192,7 @@ export default function PomodoroTimerPage() {
               <span>Next-Gen Pomodoro System</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How FlowState Enhances Pomodoro
             </h2>
 
@@ -296,7 +296,7 @@ export default function PomodoroTimerPage() {
                 <span>Modern Deep Work Timer</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Experience Pomodoro with Real Protection
               </h2>
 

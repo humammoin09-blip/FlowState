@@ -143,7 +143,7 @@ export default function FAQPage() {
               <span className="text-slate-400">Updated for 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Frequently Asked Questions
             </h1>
 
@@ -158,7 +158,7 @@ export default function FAQPage() {
                   <Clock className="w-3.5 h-3.5" />
                   <span>Student Attention Data</span>
                 </div>
-                <p className="text-2xl font-black text-white">73% Fragmented Daily</p>
+                <p className="text-2xl font-semibold text-white">73% Fragmented Daily</p>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Surveys show <strong>73% of college students</strong> suffer severe daily attention fragmentation from short-form feeds, while pairing allowlists with AI guidance increased task completion rates by 41%.
                 </p>
@@ -293,7 +293,7 @@ export default function FAQPage() {
                 <span>Zero Ads • 100% Free</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Ready to Experience Distraction-Free Study Sessions?
               </h2>
 

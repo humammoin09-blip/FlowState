@@ -133,7 +133,7 @@ export default function ConcentrationAppsPage() {
               <span className="text-slate-400">5 Focus Apps Benchmarked</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Best Concentration Apps for Studying (Free &amp; Tested)
             </h1>
 
@@ -414,7 +414,7 @@ export default function ConcentrationAppsPage() {
               <span>Final Verdict</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Final Verdict: Which Concentration App Should You Use?
             </h2>
 
@@ -436,7 +436,7 @@ export default function ConcentrationAppsPage() {
                 <span>Active Blocker + Timer • 100% Free</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Start Focusing With a Smarter Study &amp; Pomodoro Timer
               </h2>
 

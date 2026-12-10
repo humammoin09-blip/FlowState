@@ -7,14 +7,15 @@ import {
   Bell,
   Clock,
   CheckCircle2,
-  ShieldCheck,
   Zap,
   Flame,
   Check,
   Trash2,
   Menu,
-  User,
   HelpCircle,
+  ListChecks,
+  Keyboard,
+  Mail,
 } from "lucide-react";
 import { calculateUserXP, calculateUserLevel } from "@/lib/user-service";
 import {
@@ -54,7 +55,10 @@ export function Header({
   const [greeting, setGreeting] = useState("Good Afternoon");
   const [currentDateStr, setCurrentDateStr] = useState("");
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showHelpMenu, setShowHelpMenu] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const helpDropdownRef = useRef<HTMLDivElement>(null);
 
   const {
     notifications,
@@ -69,15 +73,19 @@ export function Header({
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setShowNotifications(false);
       }
+      if (helpDropdownRef.current && !helpDropdownRef.current.contains(event.target as Node)) {
+        setShowHelpMenu(false);
+        setShowShortcuts(false);
+      }
     }
 
-    if (showNotifications) {
+    if (showNotifications || showHelpMenu) {
       document.addEventListener("mousedown", handleClickOutside);
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [showNotifications]);
+  }, [showNotifications, showHelpMenu]);
 
   const toggleNotifications = () => {
     const nextState = !showNotifications;
@@ -123,73 +131,145 @@ export function Header({
         .slice(0, 2);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-zinc-950/80 px-3 py-3 backdrop-blur-xl sm:px-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 flex h-12 w-full items-center border-b border-white/[0.06] bg-zinc-950/80 px-3 backdrop-blur-xl sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onToggleMobileMenu}
             aria-label="Open Navigation Menu"
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-slate-700 hover:text-white md:hidden"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-zinc-900/50 text-slate-300 transition hover:text-white md:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>
 
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1
-                className="truncate text-base font-semibold tracking-tight text-slate-50 sm:text-xl"
-                suppressHydrationWarning
-              >
-                {greeting}, {userName.split(" ")[0]}
-              </h1>
-              <span className="inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-emerald-400" />
-            </div>
-            <p
-              className="mt-1 flex items-center gap-2 truncate text-[10px] font-medium text-slate-400 sm:text-xs"
+          <div className="flex min-w-0 items-center gap-2.5">
+            <h1
+              className="truncate text-sm font-semibold tracking-tight text-slate-50 sm:text-base"
               suppressHydrationWarning
             >
-              <span>{isMounted ? currentDateStr : ""}</span>
-              {isMounted && currentDateStr ? <span className="h-1 w-1 rounded-full bg-slate-600" /> : null}
-              <span className="text-emerald-400">Optimal Focus Window</span>
-            </p>
+              {greeting}, {userName.split(" ")[0]}
+            </h1>
+            {isMounted && currentDateStr ? (
+              <span
+                className="hidden truncate text-xs text-zinc-400 sm:inline"
+                suppressHydrationWarning
+              >
+                {currentDateStr}
+              </span>
+            ) : null}
           </div>
 
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-medium text-emerald-300 lg:flex">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/80" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-            </span>
-            {timerActive ? `Deep focus ${timerTime}` : "Flow state ready"}
-          </div>
+          {timerActive && (
+            <div className="hidden items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 tabular-nums lg:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Deep focus {timerTime}
+            </div>
+          )}
         </div>
 
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex items-center gap-2">
           <div className="relative hidden items-center lg:flex">
-            <Search className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-zinc-400" />
             <input
               type="text"
               placeholder="Search tasks, sessions, commands..."
-              className="w-64 rounded-xl border border-slate-800 bg-slate-900/80 py-2 pl-9 pr-11 text-xs text-slate-200 placeholder:text-slate-500 focus:border-emerald-500/40 focus:outline-none"
+              className="h-8 w-60 rounded-lg border border-white/[0.06] bg-zinc-900/50 pl-8 pr-10 text-xs text-slate-200 placeholder:text-zinc-400 focus:border-emerald-500/40 focus:outline-none"
             />
-            <kbd className="absolute right-2.5 rounded-md border border-slate-700 bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+            <kbd className="absolute right-2 rounded border border-white/[0.06] bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
               ⌘K
             </kbd>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                window.dispatchEvent(new CustomEvent("flowstate_open_welcome_modal"));
-              }
-            }}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-slate-700 hover:text-white"
-            aria-label="Welcome Guide"
-            title="Open Welcome Guide"
-          >
-            <HelpCircle className="h-4 w-4" />
-          </button>
+          <div ref={helpDropdownRef} className="relative flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setShowHelpMenu((prev) => !prev);
+                setShowShortcuts(false);
+              }}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.06] bg-zinc-900/50 text-slate-300 transition hover:text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
+              aria-label="Help menu"
+              aria-expanded={showHelpMenu}
+              title="Help & Support"
+            >
+              <HelpCircle className="h-4 w-4" />
+            </button>
+
+            <AnimatePresence>
+              {showHelpMenu && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                  transition={{ duration: 0.14, ease: "easeOut" }}
+                  className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl bg-zinc-900 border border-white/10 shadow-xl p-1.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof window !== "undefined") {
+                        window.dispatchEvent(
+                          new CustomEvent("flowstate_open_getting_started")
+                        );
+                      }
+                      setShowHelpMenu(false);
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <ListChecks className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>Getting Started</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowShortcuts((prev) => !prev)}
+                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Keyboard className="h-3.5 w-3.5 text-zinc-400" />
+                      <span>Keyboard Shortcuts</span>
+                    </span>
+                    <span className="text-[10px] text-zinc-400">
+                      {showShortcuts ? "Hide" : "View"}
+                    </span>
+                  </button>
+
+                  {showShortcuts && (
+                    <div className="mx-1.5 my-1 rounded-lg bg-zinc-950/80 border border-white/[0.06] p-2 space-y-1.5 text-[11px]">
+                      <div className="flex items-center justify-between text-zinc-300">
+                        <span>Search</span>
+                        <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+                          ⌘K
+                        </kbd>
+                      </div>
+                      <div className="flex items-center justify-between text-zinc-300">
+                        <span>Start / Pause</span>
+                        <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+                          Space
+                        </kbd>
+                      </div>
+                      <div className="flex items-center justify-between text-zinc-300">
+                        <span>Close modal</span>
+                        <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+                          Esc
+                        </kbd>
+                      </div>
+                    </div>
+                  )}
+
+                  <a
+                    href="mailto:humammoin09@gmail.com"
+                    onClick={() => setShowHelpMenu(false)}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-zinc-400" />
+                    <span>Contact Support</span>
+                  </a>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <div ref={dropdownRef} className="relative flex-shrink-0">
             <button
@@ -197,11 +277,11 @@ export function Header({
               onClick={toggleNotifications}
               aria-label="Notifications"
               aria-expanded={showNotifications}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-slate-700 hover:text-white"
+              className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.06] bg-zinc-900/50 text-slate-300 transition hover:text-white"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border border-slate-950 bg-emerald-400 px-1 text-[9px] font-bold text-slate-950">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full border border-zinc-950 bg-emerald-400 px-1 text-[9px] font-bold text-zinc-950">
                   {unreadCount > 99 ? "99+" : unreadCount}
                 </span>
               )}
@@ -218,7 +298,7 @@ export function Header({
                 >
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+                      <span className="text-[11px] font-semibold text-slate-300">
                         Notifications
                       </span>
                       {unreadCount > 0 ? (
@@ -311,41 +391,6 @@ export function Header({
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
-
-          <div
-            onClick={onOpenProfile}
-            className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 px-2 py-1.5 transition hover:border-slate-700"
-            title="Click to edit profile"
-          >
-            <div className="relative">
-              <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 p-[1px]">
-                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-[10px] bg-zinc-950 text-xs font-semibold text-slate-100">
-                  {userAvatar && (userAvatar.startsWith("data:image/") || userAvatar.startsWith("http")) ? (
-                    <img src={userAvatar} alt={userName} className="h-full w-full object-cover" />
-                  ) : userAvatar ? (
-                    <span className="text-sm">{userAvatar}</span>
-                  ) : isGuestOrNew ? (
-                    <User className="h-4 w-4 text-slate-300" />
-                  ) : (
-                    initials
-                  )}
-                </div>
-              </div>
-              <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-slate-950 bg-amber-400 text-[8px] font-bold text-slate-950">
-                {currentLevel}
-              </span>
-            </div>
-
-            <div className="hidden sm:flex sm:flex-col">
-              <span className="flex items-center gap-1 text-xs font-semibold text-slate-100">
-                {userName}
-                {!isGuestOrNew && <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />}
-              </span>
-              <span className="text-[10px] text-slate-400">
-                {userTitle} • {currentXP.toLocaleString()} XP
-              </span>
-            </div>
           </div>
         </div>
       </div>

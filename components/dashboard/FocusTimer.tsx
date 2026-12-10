@@ -245,7 +245,7 @@ export function FocusTimer({ startOnMount = false }: FocusTimerProps) {
           </div>
 
           <div className="flex-1">
-            <p className="text-xs uppercase tracking-[0.2em] text-emerald-300/80">Quick start</p>
+            <p className="text-xs text-emerald-300/80">Quick start</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Focus timer</h2>
             <p className="mt-1 text-sm text-zinc-400">{status} · 25-minute pomodoro preview</p>
 

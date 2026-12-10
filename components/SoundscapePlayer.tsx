@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { Volume2, VolumeX, Music, CloudRain, Flame, Radio } from "lucide-react";
+import { Volume2, VolumeX, Music, CloudRain, Brain, Play, Pause } from "lucide-react";
 
 export const SOUND_CHANGE_EVENT = "flowstate_sound_change";
 
-export default function SoundscapePlayer() {
+interface SoundscapePlayerProps {
+  compact?: boolean;
+}
+
+export default function SoundscapePlayer({ compact = false }: SoundscapePlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSound, setCurrentSound] = useState<string>("Rain");
   
@@ -125,6 +129,37 @@ export default function SoundscapePlayer() {
     }
   }, []);
 
+  if (compact) {
+    const displaySound = currentSound === "Silent" ? "Rain" : currentSound;
+    return (
+      <div className="flex h-8 items-center justify-between rounded-md px-2 text-[13px] text-zinc-400">
+        {activeYtId && isPlaying && (
+          <iframe
+            src={`https://www.youtube.com/embed/${activeYtId}?autoplay=1&loop=1&playlist=${activeYtId}`}
+            allow="autoplay"
+            className="hidden"
+          />
+        )}
+        <div className="flex items-center gap-2 min-w-0">
+          {isPlaying ? (
+            <Volume2 className="h-4 w-4 shrink-0 text-zinc-400" strokeWidth={1.5} />
+          ) : (
+            <VolumeX className="h-4 w-4 shrink-0 text-zinc-400" strokeWidth={1.5} />
+          )}
+          <span className="truncate font-medium text-zinc-300">{displaySound}</span>
+        </div>
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? "Pause soundscape" : "Play soundscape"}
+          className="flex h-6 w-6 items-center justify-center rounded text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100 transition-colors cursor-pointer"
+        >
+          {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-neutral-900/90 border border-neutral-800/80 rounded-xl p-2.5 space-y-2 text-white shadow-lg">
       {/* Hidden YouTube Iframe for Lo-Fi and Alpha */}
@@ -137,7 +172,7 @@ export default function SoundscapePlayer() {
       )}
 
       <div className="flex items-center justify-between">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+        <h3 className="text-[11px] font-semibold text-neutral-400 flex items-center gap-1.5">
           <Music className="w-3.5 h-3.5 text-cyan-400" /> Soundscapes
         </h3>
         <button
@@ -161,10 +196,10 @@ export default function SoundscapePlayer() {
                 : "bg-neutral-950/50 border-neutral-800 text-neutral-400 hover:bg-neutral-800 hover:text-white"
             }`}
           >
-            {name === "Rain" && <CloudRain className="w-3 h-3" />}
-            {name === "Lo-Fi" && <Radio className="w-3 h-3" />}
-            {name === "Alpha" && <Flame className="w-3 h-3" />}
-            {name === "Silent" && <VolumeX className="w-3 h-3" />}
+            {name === "Rain" && <CloudRain className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
+            {name === "Lo-Fi" && <Music className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
+            {name === "Alpha" && <Brain className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
+            {name === "Silent" && <VolumeX className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />}
             {name}
           </button>
         ))}

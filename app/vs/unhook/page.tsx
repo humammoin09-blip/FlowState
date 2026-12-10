@@ -132,7 +132,7 @@ export default function FlowStateVsUnhookPage() {
               <span className="text-slate-400">Unhook Alternative</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Unhook vs FlowState: Which YouTube Blocker is Better?
             </h1>
 
@@ -306,7 +306,7 @@ export default function FlowStateVsUnhookPage() {
               <span>Verdict</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Unhook vs. FlowState: The Bottom Line
             </h2>
 
@@ -324,7 +324,7 @@ export default function FlowStateVsUnhookPage() {
                 <span>Block Shorts &amp; Distracting Sites • 100% Free</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Ready to Stop YouTube Shorts For Good?
               </h2>
 

@@ -25,7 +25,7 @@ export function Dashboard() {
       >
         <motion.div variants={fadeIn} className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-emerald-300/80">
+            <p className="text-xs text-emerald-300/80">
               {weekday} flow
             </p>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -36,7 +36,7 @@ export function Dashboard() {
             </p>
           </div>
           <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-right backdrop-blur-md">
-            <p className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Next peak</p>
+            <p className="text-[11px] text-zinc-400">Next peak</p>
             <p className="font-mono text-lg text-emerald-300">17:40 – 18:10</p>
           </div>
         </motion.div>

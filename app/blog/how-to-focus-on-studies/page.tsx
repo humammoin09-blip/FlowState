@@ -144,7 +144,7 @@ export default function HowToFocusOnStudiesPage() {
               <span className="text-slate-400">Updated November 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               How to Focus on Studies (When Motivation Dies)
             </h1>
 
@@ -171,7 +171,7 @@ export default function HowToFocusOnStudiesPage() {
                   <Clock className="w-3.5 h-3.5" />
                   <span>Empirical Study Metric</span>
                 </div>
-                <p className="text-2xl font-black text-white">3.2 Hours Lost Daily</p>
+                <p className="text-2xl font-semibold text-white">3.2 Hours Lost Daily</p>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Stanford University psychological research indicates that over <strong>85% of university students</strong> procrastinate due to emotional task aversion rather than poor time management, losing an estimated 3.2 productive study hours every single day.
                 </p>
@@ -337,7 +337,7 @@ export default function HowToFocusOnStudiesPage() {
               <span>Engineered Study Protection</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               How Does FlowState Automate the 3-Step Study Framework?
             </h2>
 
@@ -437,7 +437,7 @@ export default function HowToFocusOnStudiesPage() {
                 <span>Build Systems, Not Wishful Thinking</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 How Do You Begin Your First High-Yield Deep Work Session?
               </h2>
 

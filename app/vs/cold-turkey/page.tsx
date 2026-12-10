@@ -141,7 +141,7 @@ export default function FlowStateVsColdTurkeyPage() {
               <span className="text-slate-400">Updated for 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Cold Turkey Alternative for Students: FlowState vs Cold Turkey
             </h1>
 
@@ -165,7 +165,7 @@ export default function FlowStateVsColdTurkeyPage() {
                   <Flame className="w-3.5 h-3.5" />
                   <span>Student Retention Metric</span>
                 </div>
-                <p className="text-2xl font-black text-white">64% Uninstall Rate</p>
+                <p className="text-2xl font-semibold text-white">64% Uninstall Rate</p>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Surveys show <strong>64% of students</strong> who install nuclear lockout blockers uninstall or bypass them within 14 days because rigid rules prevent them from accessing legitimate research links and university portals.
                 </p>
@@ -362,7 +362,7 @@ export default function FlowStateVsColdTurkeyPage() {
               <span>Smart Student Alternative</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Why Is FlowState the Superior Cold Turkey Alternative for Students?
             </h2>
 
@@ -422,7 +422,7 @@ export default function FlowStateVsColdTurkeyPage() {
               <span>Freedom Alternative</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               FlowState vs Freedom (The Best Free Alternative)
             </h2>
 
@@ -498,7 +498,7 @@ export default function FlowStateVsColdTurkeyPage() {
                 <span>Smart Path Blocking • 100% Free For Students</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 How Can Students Switch from Cold Turkey to FlowState Today?
               </h2>
 

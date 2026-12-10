@@ -133,7 +133,7 @@ export function RecentBlueprints({
             <Layers className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-medium text-zinc-200 flex items-center gap-2">
               Recent Blueprints
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/[0.06] text-slate-300">
                 Last 5
@@ -161,13 +161,64 @@ export function RecentBlueprints({
             Loading recent blueprints...
           </div>
         ) : blueprints.length === 0 ? (
-          <div className="py-7 text-center space-y-1.5">
-            <p className="text-xs font-semibold text-slate-300">
-              No blueprints saved yet
-            </p>
-            <p className="text-[11px] text-slate-500 max-w-xs mx-auto">
-              Start your first session to design a Focus Blueprint with AI domain suggestions.
-            </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              {
+                id: "starter-study",
+                title: "Study",
+                description: "Lecture notes, flashcards, and active recall blocks.",
+                goal: "Deep Study Session",
+                planned_work: "Review core concepts and practice problems",
+                allowlist: ["notion.so", "docs.google.com", "quizlet.com"],
+                session_duration: 50,
+              },
+              {
+                id: "starter-coding",
+                title: "Coding",
+                description: "Ship features without tabs, Slack, or social drift.",
+                goal: "Build & Ship Code",
+                planned_work: "Implement feature and run test suite",
+                allowlist: ["github.com", "localhost", "stackoverflow.com"],
+                session_duration: 50,
+              },
+              {
+                id: "starter-writing",
+                title: "Writing",
+                description: "Draft docs, essays, or specs in distraction-free flow.",
+                goal: "Focused Writing Block",
+                planned_work: "Outline and write first draft",
+                allowlist: ["docs.google.com", "notion.so"],
+                session_duration: 25,
+              },
+            ].map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() =>
+                  onReuseBlueprint({
+                    id: tpl.id,
+                    goal: tpl.goal,
+                    planned_work: tpl.planned_work,
+                    allowlist: tpl.allowlist,
+                    session_duration: tpl.session_duration,
+                    created_at: new Date().toISOString(),
+                  })
+                }
+                className="group text-left p-3.5 rounded-xl bg-zinc-900/50 hover:bg-zinc-900 border border-white/[0.06] hover:border-emerald-500/30 transition-all cursor-pointer space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                    {tpl.title}
+                  </span>
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {tpl.session_duration}m
+                  </span>
+                </div>
+                <p className="text-[11px] text-zinc-400 leading-relaxed">
+                  {tpl.description}
+                </p>
+              </button>
+            ))}
           </div>
         ) : (
           blueprints.map((bp, idx) => (

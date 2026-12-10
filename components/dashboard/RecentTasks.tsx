@@ -29,7 +29,7 @@ export function RecentTasks() {
     >
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">Queue</p>
+          <p className="text-xs text-zinc-400">Queue</p>
           <h2 className="mt-1 text-xl font-semibold tracking-tight text-white">Recent tasks</h2>
         </div>
         <p className="text-sm text-zinc-400">
@@ -91,18 +91,18 @@ export function RecentTasks() {
               <div className="min-w-0 flex-1">
                 <p
                   className={`truncate text-sm font-medium ${
-                    task.done ? "text-zinc-500 line-through" : "text-zinc-100"
+                    task.done ? "text-zinc-400 line-through" : "text-zinc-100"
                   }`}
                 >
                   {task.title}
                 </p>
-                <p className="truncate text-xs text-zinc-500">
+                <p className="truncate text-xs text-zinc-400">
                   {task.project} · {task.due}
                 </p>
               </div>
 
               <span
-                className={`hidden rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] sm:inline ${priorityStyles[task.priority]}`}
+                className={`hidden rounded-full border px-2 py-0.5 text-[10px] sm:inline ${priorityStyles[task.priority]}`}
               >
                 {task.priority}
               </span>

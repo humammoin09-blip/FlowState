@@ -134,7 +134,7 @@ export default function FlowStateVsForestPage() {
               <span className="text-slate-400">Updated for 2026</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Forest Alternative for Students: FlowState vs Forest
             </h1>
 
@@ -158,7 +158,7 @@ export default function FlowStateVsForestPage() {
                   <Clock className="w-3.5 h-3.5" />
                   <span>Cognitive Science Insight</span>
                 </div>
-                <p className="text-2xl font-black text-white">70% Incentive Decay</p>
+                <p className="text-2xl font-semibold text-white">70% Incentive Decay</p>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Behavioral research reveals that gamification incentives lose over <strong>70% of their psychological effectiveness</strong> within three weeks, leaving users vulnerable to digital distraction when exam pressure peaks.
                 </p>
@@ -414,7 +414,7 @@ export default function FlowStateVsForestPage() {
                 <span>Modern Focus Architecture • 100% Free For Students</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 How Can You Upgrade from Forest to FlowState Today?
               </h2>
 

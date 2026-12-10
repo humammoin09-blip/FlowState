@@ -210,7 +210,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                   </span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
                   Secure your Focus Journey
                 </h2>
                 <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
@@ -250,7 +250,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                   <div>
                     <label
                       htmlFor="magic-email"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2"
+                      className="block text-[11px] font-bold text-slate-400 mb-2"
                     >
                       Enter your email to get a magic link
                     </label>
@@ -274,7 +274,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                   <button
                     type="submit"
                     disabled={isSendingLink || !email.trim()}
-                    className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
                   >
                     {isSendingLink ? (
                       <>
@@ -321,7 +321,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                       <button
                         type="submit"
                         disabled={isVerifyingOtp || !otpCode.trim()}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
                       >
                         {isVerifyingOtp ? (
                           <>

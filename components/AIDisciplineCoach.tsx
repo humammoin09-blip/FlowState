@@ -40,6 +40,7 @@ export function AIDisciplineCoach({
   const [currentTime, setCurrentTime] = useState<string>("");
   const [sessionMins, setSessionMins] = useState<number>(25);
   const [coachPrompt, setCoachPrompt] = useState<string>("");
+  const [refreshCount, setRefreshCount] = useState<number>(0);
 
   useEffect(() => {
     const updateClockAndDuration = () => {
@@ -108,7 +109,7 @@ export function AIDisciplineCoach({
       : "Stoic";
 
   return (
-    <div className="rounded-2xl bg-zinc-900/50 border border-white/[0.06] p-5 space-y-4">
+    <div className="rounded-2xl bg-zinc-900/50 border border-white/[0.06] transition-colors duration-150 hover:border-white/[0.12] p-5 space-y-4">
       {/* Top Row: Status Dot + Tone · Current Time + Tone Dropdown */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
@@ -128,7 +129,7 @@ export function AIDisciplineCoach({
                 e.target.value as "reality-check" | "tactical" | "stoic"
               )
             }
-            className="rounded-lg bg-zinc-950/80 border border-white/[0.06] px-2 py-1 text-[11px] font-medium text-slate-300 focus:outline-none focus:border-white/20 cursor-pointer"
+            className="rounded-lg bg-zinc-950/80 border border-white/[0.06] px-2 py-1 text-[11px] font-medium text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
           >
             <option value="reality-check">Reality Check</option>
             <option value="tactical">Tactical</option>
@@ -137,14 +138,23 @@ export function AIDisciplineCoach({
 
           <button
             type="button"
-            onClick={() => loadAssessment()}
+            onClick={() => {
+              setRefreshCount((c) => c + 1);
+              loadAssessment();
+            }}
             disabled={loading}
             title="Refresh directive"
-            className="p-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-800 text-slate-400 hover:text-white border border-white/[0.06] transition-colors disabled:opacity-50 cursor-pointer"
+            className="p-1.5 rounded-lg bg-zinc-950/80 hover:bg-zinc-800 text-slate-400 hover:text-white border border-white/[0.06] transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 disabled:opacity-50 cursor-pointer"
           >
-            <RefreshCw
-              className={`w-3.5 h-3.5 ${loading ? "animate-spin text-emerald-400" : ""}`}
-            />
+            <motion.span
+              className="inline-flex"
+              animate={{ rotate: refreshCount * 360 }}
+              transition={{ duration: 0.45, ease: "easeInOut" }}
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${loading ? "animate-spin text-emerald-400" : ""}`}
+              />
+            </motion.span>
           </button>
         </div>
       </div>
@@ -167,14 +177,16 @@ export function AIDisciplineCoach({
                 <button
                   type="button"
                   onClick={() => setShowWhy((prev) => !prev)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded text-xs font-medium text-slate-400 hover:text-slate-200 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
                 >
                   <span>Why?</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      showWhy ? "rotate-180" : ""
-                    }`}
-                  />
+                  <motion.span
+                    className="inline-flex"
+                    animate={{ rotate: showWhy ? 180 : 0 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </motion.span>
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -198,14 +210,14 @@ export function AIDisciplineCoach({
         )}
       </div>
 
-      {/* Primary Action Button */}
+      {/* Secondary Ghost Action Button */}
       {onStartFocusSession && (
         <button
           type="button"
           onClick={onStartFocusSession}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition-colors cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-medium border border-white/15 bg-transparent hover:bg-white/[0.06] text-zinc-200 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
         >
-          <Play className="w-3.5 h-3.5 fill-current" />
+          <Play className="w-3.5 h-3.5" />
           <span>Start {sessionMins}m block</span>
         </button>
       )}
@@ -225,12 +237,12 @@ export function AIDisciplineCoach({
             value={coachPrompt}
             onChange={(e) => setCoachPrompt(e.target.value)}
             placeholder="Ask your coach…"
-            className="w-full rounded-xl bg-zinc-950/70 border border-white/[0.06] pl-3 pr-9 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-white/20 transition-colors"
+            className="w-full rounded-xl bg-zinc-950/70 border border-white/[0.06] pl-3 pr-9 py-2 text-xs text-white placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 transition-colors"
           />
           <button
             type="submit"
             aria-label="Send message to coach"
-            className="absolute right-2 p-1 text-slate-500 hover:text-slate-200 transition-colors cursor-pointer"
+            className="absolute right-2 p-1 rounded text-slate-500 hover:text-slate-200 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
           </button>

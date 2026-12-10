@@ -194,7 +194,7 @@ export function PanicButton({
       {/* Button labels */}
       <div className="flex flex-col text-left relative z-10">
         <div className="flex items-center gap-1.5">
-          <span className="text-xs font-black tracking-wide text-rose-300">
+          <span className="text-xs font-semibold tracking-wide text-rose-300">
             Panic Button
           </span>
           {isHolding && (

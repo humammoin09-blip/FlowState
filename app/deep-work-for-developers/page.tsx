@@ -128,7 +128,7 @@ export default function DeepWorkForDevelopersPage() {
               <span className="text-slate-400">Allowlist Mode for Coders</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
               Deep Work for Developers: Protecting Flow State
             </h1>
 
@@ -186,7 +186,7 @@ export default function DeepWorkForDevelopersPage() {
               <span>Developer Whitelist Blueprint</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Allowlist Example for Developers
             </h2>
 
@@ -288,7 +288,7 @@ export default function DeepWorkForDevelopersPage() {
                 <span>Built for Deep Engineering Sprints</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 Protect Your Next Coding Session
               </h2>
 
