@@ -37,44 +37,41 @@ function hasDomExtensionFlag(): boolean {
   }
 }
 
-function tryLoadExtensionImage(url: string): Promise<boolean> {
-  if (typeof window === "undefined" || typeof Image === "undefined") {
-    return Promise.resolve(false);
+async function tryFetchExtensionResource(url: string): Promise<boolean> {
+  if (typeof window === "undefined" || typeof fetch === "undefined") {
+    return false;
   }
 
-  return new Promise((resolve) => {
-    const img = new Image();
-    let settled = false;
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timeoutId = setTimeout(() => {
+    controller?.abort();
+  }, 1000);
 
-    const finish = (result: boolean) => {
-      if (settled) return;
-      settled = true;
-      img.onload = null;
-      img.onerror = null;
-      clearTimeout(timeoutId);
-      resolve(result);
-    };
-
-    const timeoutId = setTimeout(() => finish(false), 2000);
-    img.onload = () => finish(true);
-    img.onerror = () => finish(false);
-    img.src = url;
-  });
+  try {
+    const response = await fetch(url, {
+      signal: controller?.signal,
+    });
+    return Boolean(response);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 /**
- * Attempts to detect the extension purely from the web app by loading icon.png
- * from the published Chrome or Edge extension IDs via a hidden Image object.
+ * Attempts to detect the extension purely from the web app by fetching blocked.html
+ * from the published Chrome or Edge extension IDs.
  */
 export async function checkExtensionByResource(): Promise<boolean> {
   if (typeof window === "undefined") return false;
 
-  const chromeUrl = `chrome-extension://${CHROME_EXTENSION_ID}/icon.png`;
-  const edgeUrl = `chrome-extension://${EDGE_EXTENSION_ID}/icon.png`;
+  const chromeUrl = `chrome-extension://${CHROME_EXTENSION_ID}/blocked.html`;
+  const edgeUrl = `chrome-extension://${EDGE_EXTENSION_ID}/blocked.html`;
 
   const detected =
-    (await tryLoadExtensionImage(chromeUrl)) ||
-    (await tryLoadExtensionImage(edgeUrl));
+    (await tryFetchExtensionResource(chromeUrl)) ||
+    (await tryFetchExtensionResource(edgeUrl));
 
   _isResourceDetected = detected;
 
