@@ -6,14 +6,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sidebar, NavTab } from "@/components/Sidebar";
 import { Header } from "@/components/Header";
 import { StatCards } from "@/components/StatCards";
-import { PomodoroTimer } from "@/components/PomodoroTimer";
+import { FocusHero } from "@/components/FocusHero";
 import TaskList, { Task } from "@/components/TaskList";
 import { ConsistencyHeatmap } from "@/components/ConsistencyHeatmap";
 import { ProfileModal } from "@/components/ProfileModal";
 import { AIDisciplineCoach } from "@/components/AIDisciplineCoach";
 import { StreakLossModal } from "@/components/StreakLossModal";
 import { RecentBlueprints } from "@/components/RecentBlueprints";
-import { TodaysBlueprintCard } from "@/components/TodaysBlueprintCard";
 import {
   InstallExtensionBanner,
   isExtensionInstalled,
@@ -763,20 +762,15 @@ export default function FlowStateDashboard() {
                   />
                 </motion.section>
 
-                {/* TODAY'S FOCUS BLUEPRINT PROMINENT CARD */}
+                {/* FOCUS HERO: MERGED TIMER & TODAY'S BLUEPRINT */}
                 <motion.section variants={itemVariants}>
-                  <TodaysBlueprintCard
-                    onEditBlueprint={(bp) => {
-                      setActiveTab("timer");
-                      if (typeof window !== "undefined") {
-                        setTimeout(() => {
-                          window.dispatchEvent(
-                            new CustomEvent("flowstate_reuse_blueprint", {
-                              detail: bp,
-                            })
-                          );
-                        }, 100);
-                      }
+                  <FocusHero
+                    timerActive={timerActive}
+                    setTimerActive={setTimerActive}
+                    timerTime={timerTime}
+                    setTimerTime={setTimerTime}
+                    onFocusComplete={() => {
+                      fetchAnalyticsAndStreak();
                     }}
                   />
                 </motion.section>
@@ -826,7 +820,7 @@ export default function FlowStateDashboard() {
                   </p>
                 </div>
                 <div>
-                  <PomodoroTimer
+                  <FocusHero
                     timerActive={timerActive}
                     setTimerActive={setTimerActive}
                     timerTime={timerTime}
