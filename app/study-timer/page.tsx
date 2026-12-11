@@ -398,6 +398,18 @@ export default function StudyTimerPage() {
                 Start a study sprint that actually blocks YouTube Shorts, Instagram, and Reddit while you work. Free to launch in 60 seconds.
               </p>
 
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Prepping for med school exams or UWorld blocks? Compare 50/10 vs 25/5 intervals in our{" "}
+                <Link
+                  href="/blog/study-timer-for-medical-students"
+                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  <span>study timer guide for medical students</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                .
+              </p>
+
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                 <Link
                   href="/"

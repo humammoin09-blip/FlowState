@@ -309,6 +309,18 @@ export default function AiAccountabilityPartnerPage() {
                 Connect your Focus Blueprint, activate hard distraction blocking, and experience accountability that actually works.
               </p>
 
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Studying solo and wondering how it compares to a study buddy? Read{" "}
+                <Link
+                  href="/blog/ai-accountability-partner-for-students"
+                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  <span>AI Accountability Partner for Students: Does It Work?</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                .
+              </p>
+
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                 <Link
                   href="/"

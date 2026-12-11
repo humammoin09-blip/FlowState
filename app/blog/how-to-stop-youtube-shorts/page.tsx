@@ -556,6 +556,24 @@ export default function YouTubeShortsGuidePage() {
             </div>
           </section>
 
+          {/* Related Reading Callout */}
+          <section className="bg-slate-900/40 border border-white/[0.06] rounded-2xl p-6 sm:p-7 space-y-3">
+            <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+              Related Reading
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Need to keep recorded classes and tutorials open while blocking the Shorts feed? Read our step-by-step guide on how to{" "}
+              <Link
+                href="/blog/block-youtube-shorts-without-blocking-lectures"
+                className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+              >
+                <span>Block YouTube Shorts Without Blocking Lecture Videos</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              .
+            </p>
+          </section>
+
           {/* Related Articles Component linking to the other 6 pages */}
           <RelatedArticles
             articles={GEO_RELATED_ARTICLES.filter(

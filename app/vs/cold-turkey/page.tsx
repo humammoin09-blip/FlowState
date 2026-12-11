@@ -487,6 +487,18 @@ export default function FlowStateVsColdTurkeyPage() {
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               If you need to disconnect from the entire digital world and write a novel in an isolated word processor, Cold Turkey is an impressive lockbox. But if your daily life consists of studying online, watching lecture streams, writing code, and collaborating on assignments, FlowState is the smarter, more flexible <strong>cold turkey alternative for students</strong>.
             </p>
+
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Want to see how friction-based locks compare? Read our breakdown on{" "}
+              <Link
+                href="/blog/website-blocker-you-cant-disable"
+                className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+              >
+                <span>how to choose a website blocker you can&apos;t turn off</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              .
+            </p>
           </section>
 
           {/* CTA Section */}
