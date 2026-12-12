@@ -631,6 +631,13 @@ export default function BlockYouTubeShortsWithoutBlockingLecturesPage() {
                   className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
                 >
                   how to use an AI accountability coach daily
+                </Link>{" "}
+                and our{" "}
+                <Link
+                  href="/blog/free-focus-website-timer-rain-sounds"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  browser focus website with timer and rain sounds
                 </Link>
                 .
               </p>
