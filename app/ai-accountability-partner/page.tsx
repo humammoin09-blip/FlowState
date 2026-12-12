@@ -326,6 +326,14 @@ export default function AiAccountabilityPartnerPage() {
                   <span>open YouTube for class and lose an hour to Shorts</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
+                , or follow our 5-minute daily routine on{" "}
+                <Link
+                  href="/blog/how-to-use-an-ai-accountability-coach"
+                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  <span>how to use an AI accountability coach to stop procrastinating</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
                 .
               </p>
 

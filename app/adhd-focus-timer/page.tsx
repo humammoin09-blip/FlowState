@@ -307,6 +307,13 @@ export default function AdhdFocusTimerPage() {
                 >
                   why opening YouTube for a lecture turns into an hour of Shorts and how to stop
                 </Link>
+                , or try our 5-minute routine on{" "}
+                <Link
+                  href="/blog/how-to-use-an-ai-accountability-coach"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  how to use an AI accountability coach to stop procrastinating
+                </Link>
                 .
               </p>
 

@@ -313,7 +313,14 @@ export default function AdhdPlannerPage() {
               </h2>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Set up your Focus Blueprint, turn on hard website blocking, and start your first guided focus sprint in under 60 seconds.
+                Set up your Focus Blueprint, turn on hard website blocking, and start your first guided focus sprint in under 60 seconds. Want a daily check-in loop for your MITs? Read{" "}
+                <Link
+                  href="/blog/how-to-use-an-ai-accountability-coach"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  how to use an AI accountability coach to stop procrastinating
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

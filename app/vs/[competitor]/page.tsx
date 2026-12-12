@@ -339,6 +339,13 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
                 >
                   concentration apps that actually block distracting websites
                 </Link>
+                , or learn{" "}
+                <Link
+                  href="/blog/how-to-use-an-ai-accountability-coach"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  how to use an AI accountability coach daily
+                </Link>
                 .
               </p>
             </div>
