@@ -12,6 +12,7 @@
 - Block YouTube Shorts Without Blocking Lectures: https://flowstate-deepwork.vercel.app/blog/block-youtube-shorts-without-blocking-lectures
 - Opened YouTube for Class and Lost an Hour to Shorts: https://flowstate-deepwork.vercel.app/blog/youtube-shorts-while-studying-lost-an-hour
 - Best Website Blocker for Students: https://flowstate-deepwork.vercel.app/blog/best-website-blocker-for-students
+- Concentration Apps That Block Websites: https://flowstate-deepwork.vercel.app/blog/concentration-apps-that-block-websites
 - How to Stop YouTube Shorts While Studying: https://flowstate-deepwork.vercel.app/blog/how-to-stop-youtube-shorts
 - FlowState vs Cold Turkey: https://flowstate-deepwork.vercel.app/vs/cold-turkey
 - FlowState vs Unhook: https://flowstate-deepwork.vercel.app/vs/unhook

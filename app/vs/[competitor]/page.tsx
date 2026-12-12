@@ -332,7 +332,14 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
               </blockquote>
 
               <p className="text-slate-300 text-sm leading-relaxed">
-                If you are a student, developer, or exam candidate preparing for high-stakes coursework, you do not suffer from an information problem—you suffer from an attention theft problem. While {comp.name} serves a legitimate purpose in its category, FlowState is engineered from the ground up to protect your cognitive bandwidth, hard-block short-form video traps, and ensure you finish your study sessions with zero distractions.
+                If you are a student, developer, or exam candidate preparing for high-stakes coursework, you do not suffer from an information problem—you suffer from an attention theft problem. While {comp.name} serves a legitimate purpose in its category, FlowState is engineered from the ground up to protect your cognitive bandwidth, hard-block short-form video traps, and ensure you finish your study sessions with zero distractions. For a side-by-side look at blockers, see{" "}
+                <Link
+                  href="/blog/concentration-apps-that-block-websites"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  concentration apps that actually block distracting websites
+                </Link>
+                .
               </p>
             </div>
           </section>

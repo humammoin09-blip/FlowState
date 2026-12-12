@@ -528,6 +528,13 @@ export default function FlowStateVsColdTurkeyPage() {
                   className="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
                 >
                   block YouTube Shorts without blocking lecture videos
+                </Link>{" "}
+                and compare{" "}
+                <Link
+                  href="/blog/concentration-apps-that-block-websites"
+                  className="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  concentration apps that block websites
                 </Link>
                 .
               </p>
