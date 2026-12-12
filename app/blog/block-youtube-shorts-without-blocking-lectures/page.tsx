@@ -617,6 +617,13 @@ export default function BlockYouTubeShortsWithoutBlockingLecturesPage() {
                   className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
                 >
                   how to stop YouTube Shorts while studying
+                </Link>{" "}
+                or read{" "}
+                <Link
+                  href="/blog/youtube-shorts-while-studying-lost-an-hour"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  why opening YouTube for class turns into losing an hour to Shorts
                 </Link>
                 .
               </p>
