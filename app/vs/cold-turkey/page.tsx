@@ -522,7 +522,14 @@ export default function FlowStateVsColdTurkeyPage() {
               </div>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Block YouTube Shorts and addictive algorithmic feeds without breaking your lecture videos or paying a $39 fee. Start your first deep work session in 60 seconds.
+                Block YouTube Shorts and addictive algorithmic feeds without breaking your lecture videos or paying a $39 fee. Start your first deep work session in 60 seconds, or read how to{" "}
+                <Link
+                  href="/blog/block-youtube-shorts-without-blocking-lectures"
+                  className="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  block YouTube Shorts without blocking lecture videos
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
