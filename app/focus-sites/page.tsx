@@ -331,7 +331,21 @@ export default function FocusSitesPage() {
               </h2>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-bold">
-                Ready to leave passive countdown tabs behind? Start using FlowState&apos;s browser-based workspace to block algorithmic feeds, structure your daily sprints, and stay accountable with AI coaching. Choose the timer tailored to your workflow and launch your next distraction-free deep work session in seconds.
+                Ready to leave passive countdown tabs behind? Start using FlowState&apos;s browser-based workspace to block algorithmic feeds, structure your daily sprints, and stay accountable with AI coaching. Choose the timer tailored to your workflow and launch your next distraction-free deep work session in seconds, or read our comparison of{" "}
+                <Link
+                  href="/blog/concentration-apps-that-block-websites"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  concentration apps that block websites
+                </Link>{" "}
+                or launch our{" "}
+                <Link
+                  href="/blog/free-focus-website-timer-rain-sounds"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  free focus website with timer and rain sounds (no download)
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

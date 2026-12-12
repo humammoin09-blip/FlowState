@@ -407,6 +407,30 @@ export default function StudyTimerPage() {
                   <span>study timer guide for medical students</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
+                , or learn how to{" "}
+                <Link
+                  href="/blog/block-youtube-shorts-without-blocking-lectures"
+                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  <span>block YouTube Shorts without blocking lecture videos</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>{" "}
+                or fix the habit of{" "}
+                <Link
+                  href="/blog/youtube-shorts-while-studying-lost-an-hour"
+                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  <span>losing an hour to Shorts after opening YouTube for class</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                , or try our{" "}
+                <Link
+                  href="/blog/free-focus-website-timer-rain-sounds"
+                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  <span>browser focus website with timer and rain sounds</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
                 .
               </p>
 

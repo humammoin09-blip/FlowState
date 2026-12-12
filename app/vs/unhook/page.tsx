@@ -329,7 +329,14 @@ export default function FlowStateVsUnhookPage() {
               </h2>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Keep full-length lectures open while blocking Shorts, Reels, and social feeds automatically during every study block.
+                Keep full-length lectures open while blocking Shorts, Reels, and social feeds automatically during every study block. See our step-by-step{" "}
+                <Link
+                  href="/blog/block-youtube-shorts-without-blocking-lectures"
+                  className="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  guide to blocking YouTube Shorts while keeping class lectures
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

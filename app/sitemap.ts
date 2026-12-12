@@ -72,6 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/blog/concentration-apps-that-block-websites`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/blog/ai-accountability-coach-routine`,
       lastModified: new Date(),
       changeFrequency: "weekly",
@@ -90,7 +96,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/blog/free-focus-website-timer-rain-sounds`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/blog/ai-accountability-coach`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blog/how-to-use-an-ai-accountability-coach`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
@@ -205,6 +223,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/block-youtube-shorts-without-blocking-lectures`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blog/youtube-shorts-while-studying-lost-an-hour`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,

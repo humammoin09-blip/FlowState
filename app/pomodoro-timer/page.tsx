@@ -301,7 +301,14 @@ export default function PomodoroTimerPage() {
               </h2>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Stop fighting dopamine algorithms with fragile willpower. Block distractions automatically during your focus sprints.
+                Stop fighting dopamine algorithms with fragile willpower. Block distractions automatically during your focus sprints, or start right in your browser with our{" "}
+                <Link
+                  href="/blog/free-focus-website-timer-rain-sounds"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  focus website with timer and rain sounds (no download)
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

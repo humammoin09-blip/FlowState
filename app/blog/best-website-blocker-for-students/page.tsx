@@ -615,7 +615,14 @@ export default function BestWebsiteBlockerForStudentsPage() {
               </div>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Join thousands of students using FlowState to block digital distractions, activate surgical allowlists, and build effortless daily study streaks.
+                Join thousands of students using FlowState to block digital distractions, activate surgical allowlists, and build effortless daily study streaks. Need YouTube for class? Learn how to{" "}
+                <Link
+                  href="/blog/block-youtube-shorts-without-blocking-lectures"
+                  className="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 transition-colors"
+                >
+                  block YouTube Shorts without blocking lecture videos
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

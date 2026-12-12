@@ -300,7 +300,21 @@ export default function AdhdFocusTimerPage() {
               </h2>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Launch your Focus Blueprint, turn on hard distraction blocking, and start a guided session in under 60 seconds—completely free.
+                Launch your Focus Blueprint, turn on hard distraction blocking, and start a guided session in under 60 seconds—completely free. Keep losing study blocks to short-form clips? Read{" "}
+                <Link
+                  href="/blog/youtube-shorts-while-studying-lost-an-hour"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  why opening YouTube for a lecture turns into an hour of Shorts and how to stop
+                </Link>
+                , or try our 5-minute routine on{" "}
+                <Link
+                  href="/blog/how-to-use-an-ai-accountability-coach"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  how to use an AI accountability coach to stop procrastinating
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

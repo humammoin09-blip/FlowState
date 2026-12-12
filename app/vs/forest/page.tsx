@@ -426,7 +426,14 @@ export default function FlowStateVsForestPage() {
               </div>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Stop relying on guilt to stay focused. Install FlowState Blocker, set up your syllabus milestones, and experience real cognitive flow.
+                Stop relying on guilt to stay focused. Install FlowState Blocker, set up your syllabus milestones, and experience real cognitive flow—or compare{" "}
+                <Link
+                  href="/blog/concentration-apps-that-block-websites"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  concentration apps that actually block distracting websites
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

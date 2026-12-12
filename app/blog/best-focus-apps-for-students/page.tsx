@@ -462,7 +462,14 @@ export default function BestFocusAppsForStudentsPage() {
               </h2>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                Block YouTube Shorts, plan your Focus Blueprint, and start your first distraction-free Pomodoro session in 60 seconds.
+                Block YouTube Shorts, plan your Focus Blueprint, and start your first distraction-free Pomodoro session in 60 seconds. Looking specifically for apps with built-in site blockers? Compare{" "}
+                <Link
+                  href="/blog/concentration-apps-that-block-websites"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  concentration apps that block distracting websites
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">

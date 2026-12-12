@@ -441,7 +441,14 @@ export default function ConcentrationAppsPage() {
               </h2>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-bold">
-                Stop relying on passive countdown clocks that let distracting tabs ruin your study momentum. Launch FlowState to combine surgical website blocking, ambient focus soundscapes, and an AI accountability coach in one free workspace. Pick the timer mode that fits your workflow and start your first deep work sprint.
+                Stop relying on passive countdown clocks that let distracting tabs ruin your study momentum. Launch FlowState to combine surgical website blocking, ambient focus soundscapes, and an AI accountability coach in one free workspace. Pick the timer mode that fits your workflow and start your first deep work sprint, or compare{" "}
+                <Link
+                  href="/blog/concentration-apps-that-block-websites"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors"
+                >
+                  concentration apps that actually block distracting websites
+                </Link>
+                .
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
