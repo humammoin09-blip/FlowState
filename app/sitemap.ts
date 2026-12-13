@@ -132,6 +132,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/study-timer-landing`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/pomodoro-timer`,
       lastModified: new Date(),
       changeFrequency: "weekly",
