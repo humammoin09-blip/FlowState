@@ -144,6 +144,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/aesthetic-pomodoro-timer`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/concentration-apps`,
       lastModified: new Date(),
       changeFrequency: "weekly",
