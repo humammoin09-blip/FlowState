@@ -258,6 +258,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/blog/timer-for-study`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/blog/block-all-websites-except-chrome`,
       lastModified: new Date(),
       changeFrequency: "weekly",
