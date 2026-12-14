@@ -88,3 +88,4 @@ Whenever you modify any file inside `extension/` (such as `background.js`, `cont
    - *"🚫 Focus Lockdown Active. This site is blocked during your FlowState session. Return to FlowState."*
    - After 3 seconds, it will automatically redirect you back to FlowState.
 6. When your timer completes or you pause/panic quit the session, `FLOWSTATE_LOCKDOWN_END` triggers and all blocking rules are immediately lifted.
+
