@@ -185,7 +185,9 @@ The companion extension enforces distraction blocking while your focus session i
 | `GEMINI_API_KEY` | Yes | Google Gemini API key used by the backend AI Coach route |
 | `NEXT_PUBLIC_GEMINI_API_KEY` | No | Optional client-side Gemini fallback key |
 
+
 ---
+
 
 ## 🤖 AI Coach Setup
 
