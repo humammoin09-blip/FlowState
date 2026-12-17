@@ -186,6 +186,7 @@ The companion extension enforces distraction blocking while your focus session i
 | `NEXT_PUBLIC_GEMINI_API_KEY` | No | Optional client-side Gemini fallback key |
 
 
+
 ---
 
 
