@@ -189,6 +189,7 @@ The companion extension enforces distraction blocking while your focus session i
 ---
 
 
+
 ## 🤖 AI Coach Setup
 
 1. Obtain a Gemini API key from [Google AI Studio](https://aistudio.google.com/).
