@@ -153,6 +153,7 @@ CREATE POLICY "Allow read/write access for tasks" ON public.tasks FOR ALL USING 
 ```
 
 
+
 ### 3. Run Locally
 ```bash
 npm run dev
