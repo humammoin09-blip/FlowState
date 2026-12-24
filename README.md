@@ -152,6 +152,8 @@ CREATE POLICY "Allow read/write access for focus_blueprints" ON public.focus_blu
 CREATE POLICY "Allow read/write access for tasks" ON public.tasks FOR ALL USING (true) WITH CHECK (true);
 ```
 
+
+
 ### 3. Run Locally
 ```bash
 npm run dev
@@ -187,6 +189,7 @@ The companion extension enforces distraction blocking while your focus session i
 
 
 ---
+
 
 
 ## 🤖 AI Coach Setup
